@@ -1,0 +1,8 @@
+# gitleaks (.github/workflows/checks.yml): its default rules, but for what is no secret here.
+# By path and by content, never by commit: a rewritten history changes their ids.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The golang-security skill's examples of what not to do"
+paths = ['''^\.claude/skills/golang-security/references/secrets\.md$''']

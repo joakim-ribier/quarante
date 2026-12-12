@@ -1,0 +1,86 @@
+# The "latest" pre-release: main's last commit, once its checks are green, never without.
+# Published again at each push; the versions are release.yml's. Missed by GitHub: run Checks
+# by hand on main, this one follows.
+name: Latest
+
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One at a time: two publishing at once would delete each other's release.
+concurrency:
+  group: latest
+  cancel-in-progress: false
+
+jobs:
+  # Green checks of main (a push, or run by hand; not the Monday ones), and only if their
+  # commit is still main's last: an older run that ends late must not overwrite a newer one.
+  guard:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      publish: ${{ steps.tip.outputs.publish }}
+    steps:
+      - id: tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKED: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$CHECKED" = "$tip" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::$CHECKED is no longer main's last commit ($tip): its own run publishes"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: guard
+    if: needs.guard.outputs.publish == 'true'
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: ${{ github.event.workflow_run.head_sha }}
+      version: latest
+
+  docker:
+    needs: build
+    if: needs.build.outputs.docker == 'true'
+    uses: ./.github/workflows/docker.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      ref: ${{ github.event.workflow_run.head_sha }}
+      version: latest
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: package
+
+      # The last one deleted first, its tag with it: the new one is on the new commit, with
+      # no file left from before.
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if gh release view latest > /dev/null 2>&1; then gh release delete latest --yes --cleanup-tag; fi
+          gh release create latest package/* --target "$SHA" --prerelease --latest=false \
+            --title "latest (${SHA::7})" --notes "Built from main, commit $SHA. Not a version: replaced at each push."

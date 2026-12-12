@@ -1,0 +1,11 @@
+# One full backup of data/ into backups/ (mk/data.mk), started every night by its timer.
+# Copied from the INSTALL repository by make mk-update. @…@: filled in by make install.
+[Unit]
+Description=@APP@ backup
+
+[Service]
+Type=oneshot
+User=@DEPLOY_USER@
+WorkingDirectory=@DEPLOY_DIR@
+ExecStart=/usr/bin/make --no-print-directory backup
+Nice=10

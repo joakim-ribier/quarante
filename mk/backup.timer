@@ -1,0 +1,12 @@
+# A backup every night at 4:00 (server time); missed (the machine off), done at boot.
+# Copied from the INSTALL repository by make mk-update. @…@: filled in by make install.
+[Unit]
+Description=@APP@ backup, every night
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

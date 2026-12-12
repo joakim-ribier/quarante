@@ -1,0 +1,50 @@
+# The Docker image, published on GitHub's registry (ghcr.io) beside the archives: called by
+# latest.yml and release.yml, for the same commit and under the same version.
+name: Docker
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit or the tag to build
+        required: true
+        type: string
+      version:
+        description: "The image's tag: v1.0.0, or latest for a build of main"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.mod
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: log in to the registry
+        run: echo "$REGISTRY_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+
+      - run: make docker-push VERSION="$IMAGE_VERSION"
+        env:
+          IMAGE_VERSION: ${{ inputs.version }}

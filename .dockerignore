@@ -1,0 +1,5 @@
+# Only what the Dockerfile copies: never .env nor data/.
+*
+!build/linux-*/
+!ui/dist/
+!docker/

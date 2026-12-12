@@ -1,0 +1,23 @@
+# Settings and secrets (make init; .env.*: the one being written while it runs)
+.env
+.env.*
+!.env.example
+
+# The app's data, its cache, the backups
+/data/
+/data.*/
+/cache/
+/backups/
+
+# Builds and dependencies
+/build/
+/dist/
+/ui/dist/
+node_modules/
+
+# Claude Code
+.claude/worktrees/
+.claude/settings.local.json
+
+# macOS
+.DS_Store

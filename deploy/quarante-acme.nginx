@@ -1,0 +1,8 @@
+# Until its certificate is there: port 80 answers Let's Encrypt alone, for this name.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name @DOMAIN@;
+    location /.well-known/acme-challenge/ { root /var/www/letsencrypt; }
+    location / { return 503; }
+}

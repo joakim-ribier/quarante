@@ -1,0 +1,61 @@
+# A version: push a tag, git tag v1.0.0 && git push origin v1.0.0. Checked again, built, then
+# published with the list of what changed. v1.0.0-rc.1: a pre-release.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  build:
+    needs: checks
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: ${{ github.ref_name }}
+      version: ${{ github.ref_name }}
+
+  docker:
+    needs: build
+    if: needs.build.outputs.docker == 'true'
+    uses: ./.github/workflows/docker.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      ref: ${{ github.ref_name }}
+      version: ${{ github.ref_name }}
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the tags, and the commits since the last version
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: package
+
+      # What changed: the feat, fix and perf commits since the last version.
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if last=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$TAG^" 2> /dev/null); then range="$last..$TAG"; else range=$TAG; fi
+          git log --format='- %s' "$range" | sed -nE '/^- (feat|fix|perf)(\([^)]*\))?!?:/p' > notes.md
+          [ -s notes.md ] || echo "No change visible to users." > notes.md
+          options=()
+          case $TAG in *-*) options=(--prerelease --latest=false) ;; esac
+          gh release create "$TAG" package/* --verify-tag --title "$TAG" --notes-file notes.md "${options[@]}"

@@ -1,0 +1,26 @@
+# The API. Listens on this machine only: nginx serves the page and passes /api/ to it
+# (quarante.nginx). Settings: .env and the lines below. @…@: filled in by make install.
+[Unit]
+Description=@APP@
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@DEPLOY_USER@
+WorkingDirectory=@DEPLOY_DIR@
+EnvironmentFile=@DEPLOY_DIR@/.env
+Environment=QUARANTE_ADDR=127.0.0.1:@API_PORT@
+Environment=QUARANTE_DATA=@DEPLOY_DIR@/data
+Environment=QUARANTE_CACHE=@DEPLOY_DIR@/cache
+ExecStart=@DEPLOY_DIR@/dist/bin/@APP@
+Restart=always
+RestartSec=5
+# Its data and cache folders alone may be written; the rest of the system is read-only to it.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=@DEPLOY_DIR@/data @DEPLOY_DIR@/cache
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,62 @@
+# What is published: one archive for each processor (make package), laid out as the server's
+# folder, and their checksums. Built here for both latest.yml and release.yml, so that the
+# two never ship different things. Left as the "package" artifact.
+name: Build
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit or the tag to build
+        required: true
+        type: string
+      version:
+        description: "v1.0.0, or latest for a build of main"
+        required: true
+        type: string
+    outputs:
+      docker:
+        description: "true when the project has a Dockerfile: docker.yml then publishes its image"
+        value: ${{ jobs.package.outputs.docker }}
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      docker: ${{ steps.docker.outputs.found }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.mod
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      # Through env, never pasted in the command: a tag's name is an input like any other.
+      - run: make package VERSION="$PACKAGE_VERSION"
+        env:
+          PACKAGE_VERSION: ${{ inputs.version }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: |
+            build/package/*.tar.gz
+            build/package/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 1
+
+      - id: docker
+        run: if [ -f Dockerfile ]; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
