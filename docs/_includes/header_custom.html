@@ -1,0 +1,21 @@
+{%- comment -%}
+  FR at the root, EN under en/ with the same file name: the switch leads to the same
+  page in the other language, or to its home if there is none.
+{%- endcomment -%}
+{% if page.lang == "en" %}
+  {% assign mirror_path = page.path | remove_first: "en/" %}
+  {% assign home_path = "index.md" %}
+  {% assign current = "EN" %}
+  {% assign other = "FR" %}
+{% else %}
+  {% assign mirror_path = "en/" | append: page.path %}
+  {% assign home_path = "en/index.md" %}
+  {% assign current = "FR" %}
+  {% assign other = "EN" %}
+{% endif %}
+{% assign mirror = site.pages | where: "path", mirror_path | first %}
+{% unless mirror %}{% assign mirror = site.pages | where: "path", home_path | first %}{% endunless %}
+<div class="lang-switch">
+  <span class="lang-chip lang-chip-current">{{ current }}</span>
+  <a href="{{ mirror.url | relative_url }}" class="lang-chip lang-chip-link" hreflang="{{ other | downcase }}">{{ other }}</a>
+</div>

@@ -95,6 +95,7 @@ Development happens in HangAIr, which shows each project's images and notes.
 - Dates are always the server's, read in the `Indian/Reunion` time zone.
 - The notebook's look is custom CSS, its colors the variables of `styles/base.css`. The shadcn/ui components (`components/ui/`) take them through `styles/tailwind.css`, where Tailwind's classes work: nowhere else, the pages have class names of their own.
 - No ESLint yet: `typescript-eslint` does not support TypeScript 7. Before each commit: `npm run clean:code` in `ui/`.
+- The documentation site (`docs/`, `make docs`) is in French and English, its pictures per language in `docs/assets/images/<lang>/`. `make screenshots DEMO=<folder>` takes them again (`ui/scripts/screenshots.mjs`), from a calendar of made-up data in the language of its Settings > Her: never from `data/`.
 
 ### Project-specific rules (they win over the shared rules)
 

@@ -1,0 +1,19 @@
+{%- comment -%}
+  The theme's menu, for the page's language only: the French pages have no `lang`, the
+  English ones `lang: en`. Each page once, in nav_order; no child pages.
+{%- endcomment -%}
+{%- if page.lang == "en" -%}
+  {%- assign nav_pages = site.html_pages | where: "lang", "en" -%}
+{%- else -%}
+  {%- assign nav_pages = site.html_pages | where_exp: "item", "item.lang != 'en'" -%}
+{%- endif -%}
+{%- assign nav_pages = nav_pages | where_exp: "item", "item.nav_order != nil" | sort: "nav_order" -%}
+<nav aria-label="Main" id="site-nav" class="site-nav">
+  <ul class="nav-list">
+    {%- for node in nav_pages -%}
+      <li class="nav-list-item">
+        <a href="{{ node.url | relative_url }}" class="nav-list-link">{{ node.title }}</a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

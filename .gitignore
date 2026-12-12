@@ -61,3 +61,6 @@ build/
 
 # From the shared Makefile (INSTALL)
 /dist/
+
+# The documentation site, built by make docs (jekyll serve).
+docs/_site/

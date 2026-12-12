@@ -1,0 +1,272 @@
+// The notebook's look, on the theme: its hands (Caveat, Special Elite, DM Sans), its
+// dotted paper, a yellow hatching under the titles, polaroid-framed pictures.
+
+$paper: #efe8d8;
+$card: #fffdf7;
+$ink: #23283f;
+$ink-soft: #3a3f5c;
+$accent: #c4402f;
+$mustard: #f2cf66;
+$postit: #f7e08a;
+$mint: #9fd3c1;
+$line: #cfc6b0;
+$hand: "Caveat", cursive;
+$type: "Special Elite", ui-monospace, monospace;
+$text: "DM Sans", system-ui, sans-serif;
+
+body {
+  font-family: $text;
+}
+
+// The pencil's dots, on the paper beside the page.
+.side-bar {
+  background-color: $paper;
+  background-image: radial-gradient(rgba(60, 50, 30, 0.18) 1px, transparent 1.4px);
+  background-size: 20px 20px;
+}
+
+// The name, as the logo writes it.
+.site-title {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15em;
+  color: $ink;
+  font-family: $hand;
+  font-weight: 700;
+  line-height: 1;
+}
+.brand-40 {
+  font-size: 2.6rem;
+}
+.brand-word {
+  font-size: 1.7rem;
+  background: repeating-linear-gradient(-62deg, rgba($mustard, 0.7) 0 5px, transparent 5px 9px) 0 70% / 100% 45% no-repeat;
+}
+.brand-an {
+  margin: 0 0.06em;
+  background: $card;
+  padding: 0 0.12em;
+  border: 1.5px solid $accent;
+  color: $accent;
+  font-family: $type;
+  font-size: 0.7em;
+  font-weight: 400;
+  vertical-align: 0.35em;
+}
+
+// Titles by hand; the main one hatched in yellow, as the calendar's word.
+.main-content {
+  h1,
+  h2,
+  h3 {
+    font-family: $hand;
+    font-weight: 700;
+    color: $ink;
+  }
+  h1 {
+    display: inline-block;
+    font-size: 3rem !important;
+    background: repeating-linear-gradient(-62deg, rgba($mustard, 0.7) 0 5px, transparent 5px 9px) 0 85% / 100% 40% no-repeat;
+  }
+  h2 {
+    font-size: 2.1rem !important;
+    margin-top: 2.2rem;
+  }
+  h3 {
+    font-size: 1.6rem !important;
+  }
+  // The home page's title: the logo, large, its red underline drawn under it.
+  h1.home-title {
+    background: none;
+    padding-bottom: 0.5rem;
+    border-bottom: 4px solid $accent;
+    border-radius: 0 0 40% 60% / 0 0 6px 4px;
+    .brand-40 {
+      font-size: 5.5rem;
+    }
+    .brand-word {
+      font-size: 3rem;
+    }
+  }
+}
+
+// Buttons, menu and labels in the typewriter's letters, as in the app.
+.btn,
+.site-nav .nav-list-link,
+.aux-nav,
+.lang-chip,
+th {
+  font-family: $type;
+  letter-spacing: 0.04em;
+}
+.site-nav .nav-list-link {
+  color: $ink-soft;
+}
+// The page being read: red, underlined in yellow as the app marks its current tab.
+.site-nav .nav-list-link.active {
+  color: $accent;
+  background-image: none;
+  font-weight: 400;
+  text-decoration: underline 3px $mustard;
+  text-underline-offset: 4px;
+}
+.btn-primary {
+  background-color: $ink !important;
+  background-image: none !important;
+  color: $postit !important;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+// A picture of the app: laid on the page like a print, its frame in the picture.
+.main-content img {
+  display: block;
+  margin: 1.2rem auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.main-content .shot-narrow img {
+  max-width: 420px;
+}
+
+// Post-it callouts: a note, and the latest release on the home page.
+.main-content blockquote.note,
+.main-content p.note,
+.main-content blockquote.release,
+.main-content p.release {
+  position: relative;
+  border: none;
+  border-radius: 0;
+  padding: 1.2rem 1.2rem 1rem;
+  color: $ink;
+  transform: rotate(-0.6deg);
+  box-shadow: 0 8px 14px rgba(60, 50, 30, 0.18);
+  &::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 70px;
+    height: 20px;
+    margin-left: -35px;
+    background: rgba($mint, 0.9);
+    transform: rotate(3deg);
+  }
+}
+.main-content blockquote.note,
+.main-content p.note {
+  background: $postit;
+}
+.main-content blockquote.release,
+.main-content p.release {
+  background: #d8eedf;
+}
+
+// The FR / EN switch: two small stamps.
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 1rem;
+}
+.lang-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+}
+.lang-chip-current {
+  border: 1.5px solid $accent;
+  color: $accent;
+}
+.lang-chip-link {
+  border: 1.5px solid $line;
+  color: $ink-soft;
+  &:hover {
+    border-color: $accent;
+    color: $accent;
+    text-decoration: none;
+  }
+}
+
+// The home page's cards, leading to each part.
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.card {
+  display: block;
+  padding: 1rem 1rem 0.9rem;
+  background: $card;
+  border: 1.5px solid $ink;
+  border-radius: 4px;
+  color: $ink-soft !important;
+  text-decoration: none !important;
+  box-shadow: 3px 4px 0 rgba(60, 50, 30, 0.15);
+  transition: transform 0.15s;
+  &:nth-child(odd) {
+    transform: rotate(-0.6deg);
+  }
+  &:nth-child(even) {
+    transform: rotate(0.5deg);
+  }
+  &:hover {
+    transform: rotate(0deg) translateY(-2px);
+  }
+  strong {
+    display: block;
+    font-family: $hand;
+    font-size: 1.5rem;
+    color: $ink;
+  }
+}
+
+// The arrows to the previous and next pages, at the top and bottom of each one.
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  font-family: $type;
+  font-size: 0.85rem;
+  a {
+    color: $ink-soft;
+    text-decoration: none;
+    &:hover {
+      color: $accent;
+    }
+  }
+}
+main .page-nav {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed $line;
+}
+
+// A command in a title: in the title's own letters, not as a code chip.
+.main-content :is(h1, h2, h3) code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+// A command or a file named in a table's first column stays on one line.
+.main-content td:first-child code {
+  white-space: nowrap;
+}
+
+// The theme's rule above its footer, empty here: the arrows already close the page.
+main + hr {
+  display: none;
+}

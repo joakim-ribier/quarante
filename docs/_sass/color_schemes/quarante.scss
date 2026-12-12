@@ -1,0 +1,27 @@
+// The notebook by day (ui/src/styles/base.css): paper, ink, the stamp's red.
+@import "./color_schemes/light";
+
+$color-scheme: light;
+$paper: #efe8d8;
+$card: #fffdf7;
+$ink: #23283f;
+$ink-soft: #3a3f5c;
+$accent: #c4402f;
+$line: #cfc6b0;
+$tag: #e9e3d3;
+
+$body-background-color: $card;
+$sidebar-color: $paper;
+$body-text-color: $ink-soft;
+$body-heading-color: $ink;
+$nav-child-link-color: $ink-soft;
+$link-color: $accent;
+$btn-primary-color: $ink;
+$base-button-color: $card;
+$border-color: $line;
+$search-background-color: $card;
+$search-foreground-color: $ink-soft;
+$search-result-preview-color: $ink-soft;
+$table-background-color: $card;
+$code-background-color: $tag;
+$feedback-color: $paper;

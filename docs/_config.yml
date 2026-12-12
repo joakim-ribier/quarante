@@ -1,0 +1,32 @@
+title: 40 quarANte
+description: A birthday calendar of 40 gift boxes, for a single person
+remote_theme: just-the-docs/just-the-docs
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-sitemap
+
+search_enabled: true
+# The notebook's paper and ink (_sass/color_schemes/quarante.scss).
+color_scheme: quarante
+
+# Every page in the theme's layout: without it, a page with no `layout:` shows with
+# no CSS nor menu.
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+callouts:
+  note:
+    color: yellow
+  release:
+    color: green
+
+aux_links:
+  "GitHub":
+    - "https://github.com/joakim-ribier/quarante"
+
+exclude:
+  - README.md

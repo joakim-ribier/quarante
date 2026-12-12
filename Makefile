@@ -88,3 +88,16 @@ places: ## download the list of towns into CACHE_DIR (once per machine), to name
 .PHONY: places-hint
 places-hint:
 	@test -f $(CACHE_DIR)/cities1000.txt || printf '    (no list of towns: make places once to name where the photos were taken)\n'
+
+##@ Documentation
+
+.PHONY: docs
+docs: ## the documentation site (docs/) locally, rebuilt on every change
+	cd docs && jekyll serve --livereload
+
+# Never from data/: its photos and names are real. The pictures are in the language set
+# for her in DEMO's data (Settings > Her): once a language, with a folder each.
+.PHONY: screenshots
+screenshots: $(UI_DEPS) ## the docs' pictures, from a calendar of made-up data: DEMO=<folder> [ONLY=calendar,…]
+	@test -n "$(DEMO)" || { echo "DEMO=<folder>: a calendar of made-up data (data.json, photos/)"; exit 2; }
+	@cd $(UI_DIR) && node scripts/screenshots.mjs $(abspath $(DEMO)) $(CURDIR)/docs/assets/images $(ONLY)

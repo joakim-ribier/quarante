@@ -1,0 +1,16 @@
+{%- comment -%}
+  The arrows to the previous and next pages, in the menu's order and the
+  page's language: at the top of each page and at its bottom.
+{%- endcomment -%}
+{%- if page.lang == "en" -%}
+  {%- assign pages = site.html_pages | where_exp: "item", "item.lang == 'en'" -%}
+{%- else -%}
+  {%- assign pages = site.html_pages | where_exp: "item", "item.lang != 'en'" -%}
+{%- endif -%}
+{%- assign pages = pages | where_exp: "item", "item.nav_order" | sort: "nav_order" -%}
+{%- assign prev = pages | where_exp: "item", "item.nav_order < page.nav_order" | last -%}
+{%- assign next = pages | where_exp: "item", "item.nav_order > page.nav_order" | first -%}
+<nav class="page-nav" aria-label="Pages">
+  {%- if prev -%}<a class="page-nav-prev" href="{{ prev.url | relative_url }}" rel="prev">← {{ prev.title }}</a>{%- else -%}<span></span>{%- endif -%}
+  {%- if next -%}<a class="page-nav-next" href="{{ next.url | relative_url }}" rel="next">{{ next.title }} →</a>{%- endif -%}
+</nav>
