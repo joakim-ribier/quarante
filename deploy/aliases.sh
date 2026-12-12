@@ -9,3 +9,4 @@ QUARANTE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 . "$QUARANTE_DIR/mk/aliases.sh" quarante "$QUARANTE_DIR"
 
 # quarante's own here, shown by quarante-help: shortcut <name> <make target> "what it does".
+shortcut link link "the secret link to send"

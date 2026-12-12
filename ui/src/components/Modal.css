@@ -1,0 +1,50 @@
+.modal {
+  width: min(820px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px); /* dvh: the part a phone's browser bars leave */
+  padding: 0;
+  border: 0;
+  background: var(--card);
+  box-shadow: 0 24px 60px rgba(var(--shadow), 0.35);
+}
+.modal::backdrop {
+  background: rgba(30, 24, 16, 0.45);
+}
+/* It comes up softly, its backdrop fading in under it. */
+.modal[open] {
+  animation: modal-in 0.3s ease-out;
+}
+.modal[open]::backdrop {
+  animation: modal-fade 0.3s ease-out;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal[open],
+  .modal[open]::backdrop {
+    animation: none;
+  }
+}
+.modal-body {
+  padding: 24px;
+}
+@media (max-width: 479px) {
+  .modal {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .modal-body {
+    padding: 16px;
+  }
+}
+.modal-body > .msg {
+  margin: 0 0 16px;
+}

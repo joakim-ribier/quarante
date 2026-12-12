@@ -87,4 +87,17 @@ Development happens in HangAIr, which shows each project's images and notes.
 
 ## This project
 
-<!-- What quarante is, its architecture, its own commands. -->
+**quarante** ("40 quarANte"): a birthday calendar of 40 gift cases for a single person, opened through a secret link. The admin sets each case's date and activates it: a case opens only once both are done.
+
+### Good to know
+
+- All the data is in one JSON file (`data/data.json`), with the version of its layout (`currentVersion` in `internal/store`): a change of layout raises it and converts the older files.
+- Dates are always the server's, read in the `Indian/Reunion` time zone.
+- The notebook's look is custom CSS, its colors the variables of `styles/base.css`. The shadcn/ui components (`components/ui/`) take them through `styles/tailwind.css`, where Tailwind's classes work: nowhere else, the pages have class names of their own.
+- No ESLint yet: `typescript-eslint` does not support TypeScript 7. Before each commit: `npm run clean:code` in `ui/`.
+
+### Project-specific rules (they win over the shared rules)
+
+- **Storage**: no database.
+- **Mails**: the server writes them, in French or English (`internal/reminder/templates/`): it sends them on its own, with no page open to translate them. Everything else is translated by the front.
+- Nothing new on the server side (route, migration, setting) without asking first.

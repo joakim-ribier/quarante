@@ -16,11 +16,9 @@ COPY docker/start.sh /usr/local/bin/start
 COPY build/linux-$TARGETARCH/ /usr/local/bin/
 COPY ui/dist/ /usr/share/nginx/html/
 
-# The API: for this container's nginx only. Its cache is lost with the container: what it
-# holds can be made again.
+# The API: for this container's nginx only. The list of towns, if any, is in /data.
 ENV QUARANTE_ADDR=127.0.0.1:8081 \
-    QUARANTE_DATA=/data \
-    QUARANTE_CACHE=/tmp/cache
+    QUARANTE_DATA=/data
 
 # Not root. /data: all there is to keep; the volume takes this folder's owner.
 USER 65532:65532

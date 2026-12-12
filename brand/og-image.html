@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- The image a link preview shows (1200 × 630): the page's paper, its title and
+     the hand-written note. Nothing of the gifts: the link travels by message. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Caveat; font-weight: 700; src: url(../ui/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2); }
+  @font-face { font-family: Caveat; font-weight: 500; src: url(../ui/node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff2); }
+  @font-face { font-family: "Special Elite"; src: url(../ui/node_modules/@fontsource/special-elite/files/special-elite-latin-400-normal.woff2); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background-color: #efe8d8;
+    background-image: radial-gradient(rgba(90, 76, 50, .22) 1.6px, transparent 2px),
+      radial-gradient(120% 40% at 50% 0%, rgba(255, 255, 255, .6), transparent 70%);
+    background-size: 28px 28px, auto;
+    color: #1f2233;
+    display: flex; align-items: center; justify-content: center; gap: 72px;
+  }
+  img { width: 300px; height: 300px; transform: rotate(-4deg); filter: drop-shadow(0 18px 26px rgba(60, 48, 30, .28)); }
+  .words { display: flex; flex-direction: column; }
+  h1 { margin: 0; font: 700 150px/1 Caveat; letter-spacing: -2px; }
+  h1 .an { display: inline-block; padding: 0 10px; margin: 0 6px; font: 400 92px/1.1 "Special Elite"; color: #c4402f; border: 5px solid #c4402f; transform: rotate(-3deg) translateY(-16px); }
+  .rule { width: 470px; height: 14px; margin: 6px 0 26px; border-radius: 7px; background: #c4402f; transform: rotate(-1deg); }
+  p { margin: 0; font: 500 52px/1.15 Caveat; color: #3b3f55; }
+</style>
+</head>
+<body>
+  <img src="icon.svg" alt="">
+  <div class="words">
+    <h1>quar<span class="an">AN</span>te</h1>
+    <div class="rule"></div>
+    <p>Une année de petites surprises,<br>rien que pour toi.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* The app's own emoji (lib/emoji.ts): one character, added to each of the page's
+   fonts (main.tsx), so it shows wherever a text does, fields and drawings included.
+   no-inline: inside the stylesheet, the site's CSP would refuse it.
+   Drawn by brand/emoji-an.py. */
+@font-face {
+  font-family: "Caveat";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./emoji-an.woff2?no-inline") format("woff2");
+  unicode-range: U+E040;
+}
+@font-face {
+  font-family: "Caveat";
+  font-weight: 700;
+  font-display: swap;
+  src: url("./emoji-an.woff2?no-inline") format("woff2");
+  unicode-range: U+E040;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./emoji-an.woff2?no-inline") format("woff2");
+  unicode-range: U+E040;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./emoji-an.woff2?no-inline") format("woff2");
+  unicode-range: U+E040;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 600;
+  font-display: swap;
+  src: url("./emoji-an.woff2?no-inline") format("woff2");
+  unicode-range: U+E040;
+}
+@font-face {
+  font-family: "Special Elite";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./emoji-an.woff2?no-inline") format("woff2");
+  unicode-range: U+E040;
+}

@@ -1,0 +1,396 @@
+/* The calendar page. */
+
+.calendar {
+  padding: max(38px, env(safe-area-inset-top)) 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.cal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.cal-header .underline {
+  margin-top: -2px;
+  max-width: 100%;
+}
+.cal-header p {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 310px;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+/* The 40 cases, ten a row: small on a phone, larger on a computer. */
+.case-boxes {
+  --box: 12px;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(10, var(--box));
+  gap: calc(var(--box) / 4);
+}
+@media (min-width: 640px) {
+  .case-boxes {
+    --box: 20px;
+  }
+}
+.case-boxes svg {
+  display: block;
+  width: var(--box);
+  height: var(--box);
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.case-boxes .box {
+  stroke: var(--ink-soft);
+  stroke-width: 1.3;
+  opacity: 0.6;
+}
+.case-boxes .cross {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+
+/* The tear-off calendar: its pages hang from two rings. */
+.tear-off {
+  position: relative;
+  flex: none;
+  width: 84px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transform: rotate(4deg);
+}
+.tear-off .page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 6px;
+  transform-origin: 50% 0;
+}
+.tear-off .page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--card);
+  border: 2.2px solid var(--ink);
+  border-radius: 5px 9px 6px 8px;
+  box-shadow: 0 8px 14px rgba(var(--shadow), 0.22);
+}
+.tear-off .under {
+  position: absolute;
+  inset: 0;
+}
+.tear-off .month {
+  align-self: stretch;
+  min-height: 1.2em;
+  padding: 15px 0 5px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--hatch);
+  border-radius: 5px 9px 0 0;
+  font-family: var(--type);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+.tear-off .day {
+  margin-top: 4px;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 0.95;
+}
+.tear-off .in {
+  padding: 0 4px;
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--ink-soft);
+}
+.tear-off .in .countdown-stamp {
+  font-size: 15px;
+  padding: 1px 6px 0;
+}
+.tear-off .rings {
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+.tear-off .rings i {
+  width: 5px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+}
+/* "patience…", over the page while it swings. */
+.tear-off .patience {
+  position: absolute;
+  z-index: 2;
+  top: -34px;
+  right: -18px;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 24px;
+  white-space: nowrap;
+  color: var(--accent);
+  transform: rotate(-8deg);
+  opacity: 0;
+  pointer-events: none;
+}
+/* A case ready: its page sways now and then, and its words are in red. */
+.tear-off .in.ready {
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tear-off.ready:not(.torn) .page:not(.under) {
+    animation: page-sway 5s ease-in-out infinite;
+  }
+  /* Under the hand, a gentle swing; touched too early, a stronger one. */
+  @media (hover: hover) {
+    .tear-off:hover:not(.nudged, .torn) .page:not(.under) {
+      animation: page-hovered 1.2s ease-in-out;
+    }
+  }
+  .tear-off.nudged .page:not(.under) {
+    animation: page-nudged 0.8s ease-in-out;
+  }
+  .tear-off.nudged .in {
+    animation: line-swell 0.8s ease-in-out;
+  }
+  .tear-off.nudged .patience {
+    animation: patience-written 1.6s ease-out;
+  }
+  .tear-off.torn .page:not(.under) {
+    animation: page-torn 0.9s ease-in forwards;
+  }
+}
+@keyframes page-sway {
+  0%,
+  84%,
+  100% {
+    transform: none;
+  }
+  89% {
+    transform: rotate(-2deg);
+  }
+  94% {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes page-hovered {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: rotate(-1.6deg);
+  }
+  65% {
+    transform: rotate(1deg);
+  }
+}
+/* Too early: it swings a little on its rings and settles back. */
+@keyframes page-nudged {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  55% {
+    transform: rotate(2deg);
+  }
+  80% {
+    transform: rotate(-0.8deg);
+  }
+}
+/* The time left, said a little louder. */
+@keyframes line-swell {
+  40% {
+    transform: scale(1.1);
+  }
+}
+@keyframes patience-written {
+  0% {
+    opacity: 0;
+    transform: rotate(-8deg) translateY(6px);
+  }
+  20%,
+  70% {
+    opacity: 1;
+    transform: rotate(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-8deg) translateY(-6px);
+  }
+}
+/* Its time: pulled, torn off its rings, it falls away. */
+@keyframes page-torn {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(-4deg) translateY(2px);
+  }
+  40% {
+    transform: rotate(5deg) translate(2px, 8px);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(24deg) translate(30px, 120px);
+    opacity: 0;
+  }
+}
+
+/* The post-it pointing to the cases waiting (its paper: base.css). */
+.ready-postit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 20px 20px;
+}
+.ready-postit .words {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ready-postit .big {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: clamp(30px, 9.5vw, 40px);
+  line-height: 0.95;
+}
+.ready-postit .small {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 10px;
+  padding-top: 6px;
+}
+.grid .wide {
+  grid-column: 1 / -1;
+}
+/* On a computer: five columns, so the cases keep their phone proportions. */
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.cal-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+.cal-footer span {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--accent);
+  transform: rotate(-2deg);
+  text-align: center;
+}
+
+/* Where the decorations sit. */
+.cal-header {
+  position: relative;
+}
+.cal-header > :not(.keepsakes) {
+  position: relative;
+  z-index: 1;
+}
+.cal-footer {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.footer-heart {
+  color: var(--accent);
+  opacity: 0.7;
+  transform: rotate(-12deg);
+}
+
+/* The button that turns her pages to night or day (ThemeToggle): in the
+   corner of the window, always within reach. */
+.theme-toggle {
+  position: fixed;
+  z-index: 5;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transition: transform 0.2s ease;
+}
+.theme-toggle:hover {
+  transform: rotate(-12deg) scale(1.06);
+}
+.theme-toggle:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Her memories (MemoriesButton), in the corner across from the theme's button. */
+.memories-btn {
+  position: fixed;
+  z-index: 5;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 60px;
+  height: 60px;
+  transition: transform 0.2s ease;
+}
+.memories-btn:active {
+  transform: scale(0.94) rotate(-6deg);
+}
+.memories-btn .paper {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.memories-btn .picture {
+  fill: var(--postit);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.memories-btn .heart {
+  fill: var(--accent);
+}
+@media (hover: hover) {
+  .memories-btn:hover {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}

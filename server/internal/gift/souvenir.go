@@ -1,0 +1,103 @@
+package gift
+
+import (
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"strconv"
+	"time"
+
+	"github.com/joakim-ribier/quarante/server/internal/apierr"
+	"github.com/joakim-ribier/quarante/server/internal/calendar"
+	"github.com/joakim-ribier/quarante/server/internal/store"
+)
+
+// MakeSouvenir keeps the picture "Mon souvenir" made of open case n, a
+// JPEG: once for all, a second is refused.
+func (s *Service) MakeSouvenir(n int, picture []byte) (VisitorCase, error) {
+	s.filesMu.Lock()
+	defer s.filesMu.Unlock()
+
+	name, err := s.savePhoto(strconv.Itoa(n)+"-souvenir", picture)
+	if err != nil {
+		return VisitorCase{}, err
+	}
+
+	c, err := s.reply(n, func(_ *store.Data, r *store.Reply) error {
+		if r.Souvenir != nil {
+			return &StateError{Code: apierr.SouvenirAlreadyMade}
+		}
+
+		r.Souvenir = &store.Souvenir{File: name, At: s.now()}
+
+		return nil
+	})
+	if err != nil {
+		return VisitorCase{}, errors.Join(err, s.removePhoto(name))
+	}
+
+	return c, nil
+}
+
+// VisitorSouvenir opens the souvenir of case n, while the case is open.
+func (s *Service) VisitorSouvenir(n int) (*os.File, error) {
+	d := s.store.Get()
+
+	c := d.Case(n)
+	if c == nil || stateOf(*c, d.Settings, s.now()) != calendar.Open {
+		return nil, ErrNotFound
+	}
+
+	return s.openSouvenir(c.Reply)
+}
+
+// Souvenir opens the souvenir of case n, for the admin.
+func (s *Service) Souvenir(n int) (*os.File, error) {
+	d := s.store.Get()
+
+	c := d.Case(n)
+	if c == nil {
+		return nil, ErrNotFound
+	}
+
+	return s.openSouvenir(c.Reply)
+}
+
+// KeptSouvenir is the souvenir of case n, for the admin to mail it again:
+// the picture, and when she made it. Refused without her address.
+func (s *Service) KeptSouvenir(n int) ([]byte, time.Time, error) {
+	d := s.store.Get()
+
+	c := d.Case(n)
+	if c == nil || c.Reply.Souvenir == nil {
+		return nil, time.Time{}, ErrNotFound
+	}
+
+	if err := s.checkMailTo(); err != nil {
+		return nil, time.Time{}, err
+	}
+
+	kept := *c.Reply.Souvenir
+
+	f, err := s.openPhoto(kept.File)
+	if err != nil {
+		return nil, time.Time{}, err
+	}
+	defer f.Close() //nolint:errcheck // read only
+
+	picture, err := io.ReadAll(f)
+	if err != nil {
+		return nil, time.Time{}, fmt.Errorf("read souvenir: %w", err)
+	}
+
+	return picture, kept.At, nil
+}
+
+func (s *Service) openSouvenir(r store.Reply) (*os.File, error) {
+	if r.Souvenir == nil {
+		return nil, ErrNotFound
+	}
+
+	return s.openPhoto(r.Souvenir.File)
+}

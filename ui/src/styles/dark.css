@@ -1,0 +1,39 @@
+/* The dark notebook: the same pages at night, hers and the admin's. Dark
+   paper and cards, light ink, a darker post-it; what casts the shadows is
+   black, the pencil's grey light. The root carries the theme (data-theme,
+   lib/theme.ts); a part of the page can too ("Mon souvenir"). */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1b1d27;
+  --card: #262938;
+  --ink: #ebe4d2;
+  --ink-soft: #c5bea9;
+  --pencil: #a39d8c;
+  --postit: #5d4d1f;
+  --mint: #4f8576;
+  --pink: #9b5d6a;
+  --mustard: #8c6c1e;
+  --airmail-blue: #7fa3dc;
+  --shadow: 0, 0, 0;
+  --graphite: 222, 212, 188;
+  --glow: rgba(255, 255, 255, 0.04);
+  --print-blend: normal; /* multiplied, a print would turn black */
+  --on-ink: var(--paper);
+  --on-dim: var(--ink);
+  --field: #1f2230;
+  --line: #4b4c5a;
+  --muted: #8d887a;
+  --rule: rgba(150, 175, 230, 0.16);
+  --red-ink: #e49a8b;
+  --photo-empty: #34374a;
+  --tag: #34374a;
+  --ok-bg: #1f3a2b;
+  --ok-fg: #9fd8b4;
+  --error-bg: #4a2420;
+  --error-fg: #f0a99c;
+  --info-bg: #23304a;
+  --info-fg: #a9c4ea;
+  --env-inside: #2f3244;
+  --env-flap-top: #34374a;
+  --env-flap-bottom: #2b2e3e;
+}

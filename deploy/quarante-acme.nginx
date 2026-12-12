@@ -1,8 +1,10 @@
-# Until its certificate is there: port 80 answers Let's Encrypt alone, for this name.
+# quarante (@DOMAIN@), before its certificate (make install-certificate): port 80
+# answers Let's Encrypt's check alone, from the folder certbot writes in. By its name
+# only: another site of the machine keeps the default.
 server {
     listen 80;
     listen [::]:80;
     server_name @DOMAIN@;
     location /.well-known/acme-challenge/ { root /var/www/letsencrypt; }
-    location / { return 503; }
+    location / { return 404; }
 }

@@ -1,0 +1,114 @@
+// "Mon souvenir": an opened case as a page to keep, with up to three
+// memories of the collage beside the gift (picked in CaptureComposer).
+// Drawn on a canvas from the page's own photos, colours and fonts, in the
+// look of her pages (capturePage), mounted as a print (captureMount);
+// 1080 × 1350, a phone's portrait.
+
+import type { CaseDetail, FramedPhoto, People } from "../api/types";
+import i18n, { type Lang } from "../i18n";
+import { EMOJI_AN } from "./emoji";
+import type { Theme } from "./theme";
+import { APP_NAME } from "./app";
+import { type Box, type CaptureInput, HEIGHT, pageColors, tryLoad, WIDTH } from "./captureKit";
+import { drawMount } from "./captureMount";
+import { drawCapturePage } from "./capturePage";
+import { dayOf } from "./format";
+import { visitOrder, visitRanks } from "./shuffle";
+
+export type { Box, CaptureInput } from "./captureKit";
+
+/** How many memories the picture holds beside the gift. */
+const BESIDE_SLOTS = 3;
+
+/** The memories a capture starts with: the first of this visit's shuffle,
+ *  the ones touching the page on screen. */
+function defaultBeside(memories: FramedPhoto[]): FramedPhoto[] {
+  return visitOrder(memories, (p) => p.url, visitRanks).slice(0, BESIDE_SLOTS);
+}
+
+/** Her photos of the moment, as photos of the strip, framed as she did,
+ *  titled in her language (lang), like the picture they go on. */
+export function momentsOf(detail: CaseDetail, lang: Lang): FramedPhoto[] {
+  const title = i18n.t("moment", { lng: lang });
+  return (detail.reply?.photos ?? []).map((p) => ({ url: p.url, crop: p.crop, title, when: "" }));
+}
+
+/** The photos a capture starts with beside the gift, slot by slot: her
+ *  moments first, then the collage's. */
+export function startingBeside(detail: CaseDetail, memories: FramedPhoto[], lang: Lang): (FramedPhoto | null)[] {
+  const start = [...momentsOf(detail, lang), ...defaultBeside(memories)];
+  return Array.from({ length: BESIDE_SLOTS }, (_, i) => start[i] ?? null);
+}
+
+/** The capture of an opened case, signed by its sender and dated today,
+ *  with memories beside and her word under it, in her language. */
+export function captureInputOf(detail: CaseDetail, people: People, beside: (FramedPhoto | null)[], word: string): CaptureInput {
+  const { n, date, title, message, photo, photoCrop, openedAt } = detail;
+  const { sender, recipient, startDate: birthday, lang } = people;
+  const madeOn = dayOf(new Date().toISOString());
+  return { n, date, title, message, sender, recipient, birthday, photo, photoCrop, openedAt, beside, word: word.trim(), madeOn, lang };
+}
+
+/** The picture drawn, and where its memory slots are on it. */
+export interface DrawnCase {
+  canvas: HTMLCanvasElement;
+  slots: Box[];
+}
+
+/** A drawn page as the JPEG to keep. */
+export function toJpeg(canvas: HTMLCanvasElement): Promise<Blob> {
+  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("export"))), "image/jpeg", 0.92));
+}
+
+/** A blank canvas of the picture's size. */
+function newCanvas(): [HTMLCanvasElement, CanvasRenderingContext2D] {
+  const canvas = document.createElement("canvas");
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no canvas");
+  return [canvas, ctx];
+}
+
+/** Draws the page of an opened case in this style, mounted as a print
+ *  (captureMount). */
+export async function drawCase(input: CaptureInput, theme: Theme): Promise<DrawnCase> {
+  const [page, pageCtx] = newCanvas();
+  const [canvas, ctx] = newCanvas();
+
+  // The app's own emoji is a file of its own, loaded only if asked for.
+  const letters = `a${EMOJI_AN}`;
+  await Promise.all([
+    document.fonts.load('700 40px "Caveat"', letters),
+    document.fonts.load('500 40px "Caveat"', letters),
+    document.fonts.load('400 20px "Special Elite"'),
+  ]);
+  const slots = Array.from({ length: BESIDE_SLOTS }, (_, i) => input.beside[i] ?? null);
+  const [gift, ...images] = await Promise.all([tryLoad(input.photo), ...slots.map((m) => tryLoad(m?.url))]);
+  const beside = slots.map((memory, i) => (memory && images[i] ? { memory, img: images[i] } : null));
+
+  const colors = pageColors(theme);
+  const boxes = drawCapturePage(pageCtx, colors, input, { gift, beside });
+  return { canvas, slots: drawMount(ctx, colors, page, input, boxes) };
+}
+
+/** On a phone, opens its share sheet (Photos, messages…); on a computer,
+ *  or where files cannot be shared, downloads the picture. */
+export async function shareCapture(blob: Blob, n: number): Promise<void> {
+  const file = new File([blob], `40-quarante-case-${n}.jpg`, { type: "image/jpeg" });
+  const isPhone = window.matchMedia("(pointer: coarse)").matches;
+  if (isPhone && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: APP_NAME });
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") throw e; // closing the sheet is fine
+    }
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = file.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

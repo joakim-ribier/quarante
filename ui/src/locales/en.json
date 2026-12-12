@@ -1,0 +1,574 @@
+{
+  "common": {
+    "case": "Box {{n}}",
+    "for": "For {{name}}",
+    "moment": "The moment",
+    "wait": "Just a moment…",
+    "retry": "Try again",
+    "close": "Close",
+    "oops": "Oops",
+    "errors": {
+      "unexpected": "Unexpected error.",
+      "offline": "No connection. Try again in a moment.",
+      "tooBig": "File too large.",
+      "tooManyTries": "Too many tries: try again in a minute.",
+      "restarting": "The server is restarting: try again in a moment.",
+      "bad_request": "Invalid request.",
+      "not_found": "Not found.",
+      "server_error": "Server error.",
+      "link_invalid": "This link isn't valid.",
+      "origin_refused": "This request comes from another site: it is refused.",
+      "too_many_requests": "Too many requests at once, try again a little later.",
+      "login_required": "Please log in.",
+      "password_wrong": "Wrong password.",
+      "admin_too_many_tries": "Too many tries. Try again in a quarter of an hour.",
+      "visitor_too_many_tries": "Too many tries, try again later.",
+      "photo_missing": "No photo.",
+      "original_missing": "No original photo.",
+      "image_missing": "No image.",
+      "upload_invalid": "Photo too large or unreadable.",
+      "photo_unreadable": "Unreadable photo.",
+      "test_address_invalid": "Invalid test address.",
+      "mail_address_missing": "First write her email address, in Settings.",
+      "case_not_ready": "The box isn't ready yet: the email would lead her to a closed box.",
+      "mail_disabled": "The server doesn't send emails: QUARANTE_SMTP_* in its .env.",
+      "mail_not_sent": "The email wasn't sent: the server's logs say why.",
+      "field_required": "$t(fields.{{field}}): required.",
+      "field_too_long": "$t(fields.{{field}}): too long.",
+      "date_invalid": "Invalid date.",
+      "time_invalid": "Invalid time.",
+      "color_invalid": "Invalid colour.",
+      "background_invalid": "Invalid background.",
+      "lang_invalid": "Invalid language.",
+      "position_invalid": "Invalid position.",
+      "source_invalid": "Invalid fingerprint.",
+      "crop_invalid": "Invalid framing.",
+      "photo_too_big": "Photo too large ({{max}} MB maximum).",
+      "photo_not_jpeg": "The photo must be a JPEG.",
+      "photo_invalid": "Photo unreadable or too big.",
+      "original_too_big": "Original photo too large ({{max}} MB maximum).",
+      "original_format_unknown": "Original photo in an unknown format (JPEG, PNG, WebP, HEIC or AVIF).",
+      "memory_duplicate": "This photo is already in the collage.",
+      "reply_photos_full": "Already {{max}} photos: remove one first.",
+      "reply_photo_duplicate": "This photo is already there.",
+      "souvenir_already_made": "Your keepsake of this box is already made.",
+      "title_required_while_active": "Deactivate the box before erasing its title.",
+      "date_required_while_active": "Deactivate the box before erasing its date.",
+      "title_required_to_activate": "Give the gift a title before activating the box.",
+      "date_required_to_activate": "Choose a date before activating the box.",
+      "case_not_movable": "The gift of box {{n}} cannot move: it is activated or already open.",
+      "case_same": "Choose another box.",
+      "case_already_opened": "She has already opened this box.",
+      "mail_address_invalid": "Invalid email address.",
+      "sender_name_invalid": "Invalid sender name: one line, {{max}} characters at most."
+    },
+    "fields": {
+      "recipient": "For whom",
+      "sender": "From",
+      "subtitle": "Subtitle",
+      "note": "The note",
+      "signature": "Signature",
+      "initials": "Initials",
+      "title": "Title",
+      "when": "Date",
+      "message": "Message",
+      "kind": "Type",
+      "word": "Your note"
+    },
+    "format": {
+      "firstDay": "1",
+      "hour": "{{h}}:00",
+      "hourMinutes": "{{h}}:{{m}}",
+      "daysLeft": "D-{{days}}",
+      "hoursLeft": "H-{{hours}}",
+      "readyLine_one": "Box {{list}} is ready, open it.",
+      "readyLine_other": "Boxes {{list}} are ready, open them."
+    },
+    "capture": {
+      "number": "No.{{n}}",
+      "gift": "my gift"
+    },
+    "progressBar": {
+      "percent": "{{percent}}%"
+    },
+    "frameEditor": {
+      "stuck": "The photo fills the frame exactly: zoom in (scroll wheel or slider) to move it.",
+      "help": "Drag the photo to place it, zoom with the scroll wheel or the slider.",
+      "zoom": "Zoom",
+      "rotate": "Rotate ↻",
+      "recenter": "Recenter",
+      "paper": "Notebook's frame",
+      "remove": "Remove",
+      "confirmRemove": "Yes, remove",
+      "keep": "Keep",
+      "cancel": "Cancel",
+      "ok": "OK"
+    },
+    "status": {
+      "photo": "photo",
+      "message": "message",
+      "reply": "her reply",
+      "replyPhotos_one": "her reply ({{count}} photo)",
+      "replyPhotos_other": "her reply ({{count}} photos)",
+      "openedOn": "Opened on {{date}}",
+      "opened": "Opened",
+      "ready": "Ready, not opened yet",
+      "lateEmpty": "Date passed, empty",
+      "late": "Date passed, to activate",
+      "waiting": "Activated, waiting for its date",
+      "empty": "Empty",
+      "todo": "Not activated"
+    },
+    "upload": {
+      "added_one": "{{count}} photo added.",
+      "added_other": "{{count}} photos added.",
+      "duplicates_one": "{{count}} photo was already there, left out.",
+      "duplicates_other": "{{count}} photos were already there, left out.",
+      "failed_one": "{{count}} photo couldn't be sent: {{names}}",
+      "failed_other": "{{count}} photos couldn't be sent: {{names}}",
+      "none": "No photo sent."
+    }
+  },
+  "visitor": {
+    "shell": {
+      "badLink": "This link doesn't work",
+      "askLink": "Ask for your secret link to be sent again."
+    },
+    "calendar": {
+      "title": "Calendar",
+      "grid": "The {{total}} boxes"
+    },
+    "memoryPile": {
+      "label": "Our memories",
+      "next": "Another memory"
+    },
+    "themeToggle": {
+      "notebook": "Notebook",
+      "dark": "Dark notebook",
+      "label": "{{current}} style: switch to {{next}} style"
+    },
+    "keepsakes": {
+      "cinema": "CINEMA",
+      "show": "ADMIT ONE · 9 PM SHOW",
+      "seat": "ROW F · SEAT 12",
+      "table": "TABLE 7 · 2 COVERS",
+      "champagne": "Champagne x2",
+      "mains": "Mains x2",
+      "dessert": "Dessert for 2",
+      "total": "TOTAL",
+      "birthday": "Happy birthday",
+      "thanks": "THANK YOU, SEE YOU SOON"
+    },
+    "progress": {
+      "label": "Progress",
+      "count_one": "{{count}} box opened out of {{total}}",
+      "count_other": "{{count}} boxes opened out of {{total}}",
+      "toOpen": "open me!",
+      "inDays_other": "in {{count}} days",
+      "inDays_one": "tomorrow",
+      "soon": "soon…",
+      "openCase": "Open box {{n}}",
+      "nextOn": "Next box on {{date}}",
+      "patience": "patience…",
+      "nextSoon": "Next box soon"
+    },
+    "postit": {
+      "waiting_one": "A box is waiting for you!",
+      "waiting_other": "Boxes are waiting for you!"
+    },
+    "caseCard": {
+      "open": "Box {{n}}, opened: {{title}}",
+      "ready": "Box {{n}}, ready to open",
+      "go": "Open me!",
+      "soon": "soon",
+      "opensOn": "Box {{n}}, opens on {{date}}",
+      "lockedUntil": "Box {{n}}, locked until {{date}}",
+      "lockedSoon": "Box {{n}}, soon"
+    },
+    "caseSheet": {
+      "close": "Close the box"
+    },
+    "envelope": {
+      "label": "Box {{n}}, sealed envelope",
+      "hint": "Touch the seal to open",
+      "unseal": "Break the seal and open",
+      "open": "Open",
+      "skip": "Skip"
+    },
+    "caseOpened": {
+      "openedOn": "Opened on {{date}}",
+      "notOpened": "Not opened yet",
+      "photoHint": "Your keepsake photo here",
+      "letter": "{{sender}}'s note",
+      "notifiedTo": "Opening reported to {{sender}}",
+      "notified": "Opening reported",
+      "back": "Back to the boxes"
+    },
+    "replyHeart": {
+      "send": "Send a heart",
+      "takeBack": "Take your heart back"
+    },
+    "replyWord": {
+      "placeholder": "What do you think? A thank-you, a thought…",
+      "label": "Your note",
+      "left_one": "{{count}} character left",
+      "left_other": "{{count}} characters left",
+      "over": "{{count}} too many",
+      "shown": "Write my note under the picture"
+    },
+    "souvenir": {
+      "button": "My keepsake",
+      "title": "Your keepsake",
+      "alt": "Your keepsake of box {{n}}",
+      "download": "Download",
+      "downloadFailed": "The download didn't work, try again."
+    },
+    "composer": {
+      "alt": "The keepsake picture of box {{n}}",
+      "failed": "The picture couldn't be made.",
+      "frameSlot": "Frame your photo in place {{place}}",
+      "removeSlot": "Remove the photo from place {{place}}",
+      "dropHere": "Drop a photo here",
+      "dayPicture": "Day picture",
+      "nightPicture": "Night picture",
+      "place": "Touch a photo to place it.",
+      "frame": "Touch yours on the picture to frame it.",
+      "another": "+ Another one ({{added}}/{{max}})",
+      "addMoments": "+ Your photos of the moment",
+      "add": "Add “{{title}}”",
+      "addThis": "Add this photo",
+      "makeFailed": "Your keepsake couldn't be made, try again.",
+      "once": "Once made, it stays as it is, and it comes to you by email.",
+      "make": "Make my keepsake",
+      "previous": "Previous photos",
+      "next": "Next photos"
+    },
+    "momentEditor": {
+      "title": "Frame your photo"
+    }
+  },
+  "admin": {
+    "shared": {
+      "cases": "Boxes",
+      "caseN": "Box {{n}}",
+      "untitled": "Untitled",
+      "untitledBand": "untitled",
+      "undated": "No date",
+      "title": "Title",
+      "save": "Save",
+      "saved": "Saved.",
+      "cancel": "Cancel",
+      "preview": "Preview",
+      "framePhoto": "Frame the photo",
+      "photoSaved": "Photo saved.",
+      "emojis": "Add an emoji: {{field}}"
+    },
+    "login": {
+      "title": "Admin · Log in",
+      "password": "Password",
+      "enter": "Enter",
+      "note": "Where the surprises are made.",
+      "list": "Gifts"
+    },
+    "top": {
+      "settings": "Settings",
+      "logout": "Log out",
+      "toDay": "Switch to day",
+      "toNight": "Switch to night"
+    },
+    "link": {
+      "heading": "The secret link",
+      "help": "Her secret access, no password needed. Send it to her by text message.",
+      "renewWarning": "The old link will stop working, and her phones already logged in will be logged out: you will have to send her the new one.",
+      "confirmRenew": "Yes, change the link",
+      "keep": "Keep it",
+      "copy": "Copy the link",
+      "copied": "Copied!",
+      "copyByHand": "Copy the link:",
+      "open": "See the calendar",
+      "renew": "Change the link",
+      "renewed": "New link ready: copy it and send it to her again."
+    },
+    "cases": {
+      "title": "Admin · Boxes",
+      "heading": "Boxes · {{opened}} / {{total}} opened",
+      "filter": "Filter",
+      "filters": {
+        "all": "All",
+        "todo": "Upcoming",
+        "open": "Opened"
+      },
+      "display": "Display",
+      "views": {
+        "grid": "Grid",
+        "list": "List"
+      }
+    },
+    "grid": {
+      "legend": "Colours",
+      "statuses": {
+        "todo": "Not activated",
+        "late": "Late",
+        "waiting": "Activated",
+        "ready": "Ready",
+        "open": "Opened"
+      },
+      "tile": "{{name}}: {{status}}",
+      "empty": "empty",
+      "undated": "no date"
+    },
+    "nav": {
+      "label": "Other boxes"
+    },
+    "edit": {
+      "title": "Admin · Box {{n}}",
+      "back": "All the boxes"
+    },
+    "gift": {
+      "heading": "The gift",
+      "titlePlaceholder": "A bouquet of flowers",
+      "message": "Your note",
+      "kind": "Type",
+      "kinds": {
+        "now": "To give by hand, now",
+        "voucher": "Voucher",
+        "later": "Coming soon"
+      },
+      "kindFree": "Type, free text",
+      "kindPlaceholder": "Or another one, to write",
+      "opens": "Opens on",
+      "at": "at",
+      "onDay": "no. {{numbers}}",
+      "commonTime": "Shared time ({{time}})",
+      "timeHelp": "By default, the box opens at the time shared by all boxes, chosen in Settings › Calendar."
+    },
+    "photo": {
+      "heading": "The photo",
+      "open": "Choose a picture",
+      "sending": "Sending the photo",
+      "saved": "Photo saved. Frame it.",
+      "help": "Click the photo to frame, change or remove it.",
+      "none": "No photo yet",
+      "choose": "Choose a photo",
+      "change": "Another photo"
+    },
+    "drawings": {
+      "heading": "The catalogue of drawings",
+      "help": "No photo, or no idea? One click puts the drawing in the box. You can change it whenever you like.",
+      "choose": "Choose a drawing",
+      "change": "A drawing",
+      "sending": "Sending the drawing",
+      "saved": "Drawing saved.",
+      "names": {
+        "flowers": "Flowers",
+        "chocolates": "Chocolates",
+        "breakfast": "Breakfast in bed",
+        "dinner": "Candlelit dinner",
+        "spa": "A massage",
+        "books": "A book",
+        "cinema": "The cinema",
+        "tape": "A playlist",
+        "suitcase": "A weekend away",
+        "voucher": "A voucher",
+        "letter": "A letter",
+        "champagne": "Champagne"
+      }
+    },
+    "opening": {
+      "heading": "The opening",
+      "notified": "Reminder mail sent on {{date}}.",
+      "forgetTitle": "Forget the opening of box {{n}}?",
+      "forgetWarning": "The date she opened it ({{date}}) is lost, and the box closes again on her calendar: she will have to open it once more. The gift, her reply and her keepsake stay. Only for testing.",
+      "forgetAction": "Forget the opening",
+      "forgotten": "Opening forgotten.",
+      "openedOn": "Opened on {{date}}.",
+      "forget": "Forget the opening (test)",
+      "readyNow": "She can open it right now.",
+      "opensOn": "She will be able to open it on {{date}}.",
+      "opensOnAt": "She will be able to open it on {{date}} at {{time}}.",
+      "deactivate": "Deactivate",
+      "deactivated": "Box deactivated.",
+      "needTitle": "Give the gift a title to be able to activate the box.",
+      "needDate": "Choose a date to be able to activate the box. Without a date, it shows “soon”.",
+      "canActivate": "Activate the box when the gift is ready. Before its date and time, it stays closed, with a countdown.",
+      "activate": "Activate",
+      "activated": "Box activated."
+    },
+    "mails": {
+      "heading": "Her mails",
+      "help": "Send them to her again: the reminder {{reminder}} once the box is ready, and her keepsake once made.",
+      "reminderLast": "of the last box",
+      "reminderOf": "“Box {{n}} is waiting for you”",
+      "resendReminder": "Resend the reminder",
+      "reminderResent": "Reminder resent.",
+      "resendSouvenir": "Resend her keepsake",
+      "souvenirResent": "Keepsake resent."
+    },
+    "date": {
+      "pick": "Choose a date",
+      "named": "{{label}}: {{day}}"
+    },
+    "time": {
+      "hour": "Hour",
+      "minutes": "Minutes"
+    },
+    "move": {
+      "heading": "Move the gift",
+      "help": "Put it in another box. If that one has a gift already, the two are exchanged. The dates do not move.",
+      "activeHelp": "This box is activated: deactivate it first to move its gift.",
+      "to": "To box…",
+      "action": "Move",
+      "dragHelp": "To move a gift, drag its box onto another: the two are exchanged, the dates do not move.",
+      "pick": "Drop it on a box",
+      "into": "Put in box {{n}}",
+      "swapWith": "Exchange with box {{n}}",
+      "fixed": "Box {{n}} is activated: deactivate it first",
+      "moved": "Gift moved from box {{from}} to box {{to}}.",
+      "arrived": "The gift is now in box {{n}}.",
+      "swapped": "Gifts of boxes {{from}} and {{to}} exchanged."
+    },
+    "reset": {
+      "heading": "Empty the box",
+      "help": "Erase everything: the gift, the date, the photo (deleted from the server), the activation, the opening, her reply and her keepsake. The photos of her reply stay in the collage.",
+      "confirmTitle": "Empty box {{n}}?",
+      "word": "empty",
+      "warning": "Everything in it is erased, its photo deleted from the server, her reply and her keepsake too (her photos stay in the collage).",
+      "alreadyOpen": "She has already opened it: on her calendar, it becomes an empty box again.",
+      "done": "Box emptied."
+    },
+    "confirm": {
+      "type": "Type “{{word}}” to confirm"
+    },
+    "reply": {
+      "souvenir": "Her keepsake",
+      "souvenirMade": "Made on {{date}}",
+      "souvenirBig": "See her keepsake full size",
+      "heading": "Her reply",
+      "on": "On {{date}}",
+      "heartOnly": "A heart, without a word.",
+      "photoBig": "See her photo of the moment {{n}} full size"
+    },
+    "preview": {
+      "title": "Admin · Preview of box {{n}}",
+      "nothingSent": ": nothing is opened or sent",
+      "replay": "Replay",
+      "edit": "Edit",
+      "noTitle": "This box has no title yet.",
+      "capture": "Keepsake picture"
+    },
+    "settings": {
+      "title": "Admin · Settings",
+      "tabs": {
+        "elle": "Her",
+        "toi": "From you",
+        "calendrier": "Calendar",
+        "mails": "Mails",
+        "souvenirs": "Collage",
+        "originaux": "Originals"
+      },
+      "texts": {
+        "recipient": "For whom",
+        "sender": "From",
+        "subtitle": "Subtitle",
+        "note": "The handwritten line",
+        "signature": "Signature at the bottom of the calendar",
+        "initials": "Wax seal initials"
+      },
+      "noteHelp": "Handwritten above the boxes. Empty, it disappears.",
+      "notePlaceholder": "A year of little surprises, just for you.",
+      "birthday": "Her birthday (at the top of the calendar)",
+      "lang": "Her language",
+      "langHelp": "Her mails and her keepsakes are in this language. Her calendar follows her browser's language.",
+      "langs": {
+        "fr": "Français",
+        "en": "English"
+      },
+      "openTime": "Boxes' opening time",
+      "openTimeHelp": "On its date, an activated box opens at this time (Réunion time). Each box can have its own.",
+      "accent": "Accent colour",
+      "background": "Calendar background",
+      "backgrounds": {
+        "paper": "Dotted paper",
+        "collage": "Collage of memories"
+      },
+      "backgroundHelp": "The collage's photos are managed in the “Collage” tab."
+    },
+    "mail": {
+      "noMail": "The server does not send mail: it needs QUARANTE_SMTP_* in its .env.",
+      "address": "Her email address",
+      "addressPlaceholder": "Empty: no reminder mail",
+      "addressHelp": "When an activated box opens, a mail tells her: its number and a button to open it, nothing of the gift. Only one per box.",
+      "sender": "Sender's name",
+      "senderHelp": "What she sees in her inbox. No first name (Gmail would see it as spoofing), and to change rarely: a steady sender avoids spam. Empty: “Your 40th birthday calendar”.",
+      "senderSaved": "Sender's name saved.",
+      "testAddress": "Test address",
+      "testPlaceholder": "Your address, to receive them yourself",
+      "testReminder": "Test the reminder",
+      "testSouvenir": "Test the keepsake",
+      "testReminderSent": "Test reminder sent to {{to}}.",
+      "testSouvenirSent": "Test keepsake sent to {{to}}.",
+      "testHelp": "Box 1: its reminder, and her keepsake as she would make it now (her note, her photos or the collage's), with “[Test]” in the subject. Nothing is saved."
+    },
+    "memories": {
+      "heading": "The collage",
+      "help": "Memory photos, as polaroids all over the background, around the calendar, when the “Collage” background is chosen (on a computer). Each photo shows once, shuffled at each visit: with more photos than places, the background changes every time. Here, from newest to oldest (date taken). Click a photo to frame it. The photos of her replies are added too.",
+      "towns": "Places: {{n, number}} towns known. The town where a photo was taken is found by itself, when it is added.",
+      "noTowns": "Places: the list of towns is not installed, the photos added will have no town. Everything else works without it; to install it, see the README.",
+      "sending": "Sending…",
+      "add": "Add photos ({{n}})",
+      "clear": "Remove all",
+      "progress": "Sending the photo",
+      "progressOf": "Sending photo {{n}} of {{total}}",
+      "shown": "Photos shown",
+      "all": "All ({{n}})",
+      "untitled": "Untitled ({{n}})",
+      "allTitled": "All the photos have a title or a date.",
+      "frameN": "Frame photo {{n}}",
+      "clearTitle": "Remove all?",
+      "clearWord": "remove",
+      "clearAction_one": "Remove the photo",
+      "clearAction_other": "Remove the {{count}} photos",
+      "clearWarning_one": "The collage's photo will be deleted from the server, with its title and framing. There is no going back, except from a backup.",
+      "clearWarning_other": "The collage's {{count}} photos will be deleted from the server, with their titles and framings. There is no going back, except from a backup.",
+      "cleared": "Collage emptied.",
+      "unreadable": "unreadable"
+    },
+    "memoryEditor": {
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "useTitle": "Title “{{title}}”",
+      "useWhen": "When “{{when}}”",
+      "when": "When",
+      "titlePlaceholder": "Cassis",
+      "whenPlaceholder": "summer 2019",
+      "takenUnknown": "Date and place taken unknown.",
+      "taken": "Taken {{what}}.",
+      "takenDay": "on {{date}}",
+      "takenTown": "in {{place}}"
+    },
+    "originals": {
+      "heading": "The originals",
+      "help": "The photos of her replies and of the collage are kept as taken, in full quality, to make an album at the end (the boxes' photos only serve their box).",
+      "allKept_one": "The photo has its original.",
+      "allKept_other": "All {{count}} photos have their original.",
+      "someKept_one": "{{count}} photo of {{total}} has its original.",
+      "someKept_other": "{{count}} photos of {{total}} have their original.",
+      "lookHelp": "Those sent before originals were kept are below. Choose their original photos (on your phone or your computer, several at once): they are recognised and attached, once you agree.",
+      "comparing": "Comparing photos…",
+      "sending": "Sending originals ({{n}}/{{total}})…",
+      "attached_one": "{{count}} original attached.",
+      "attached_other": "{{count}} originals attached.",
+      "failed": "{{text}} Failed: {{names}}.",
+      "look": "Find the originals",
+      "zip": "Download all (zip)",
+      "missing": "Without original ({{n}})",
+      "found": "Found",
+      "noneFound": "No original recognised",
+      "unread": "Unreadable here: {{names}}. iPhone HEIC photos can be compared in Safari.",
+      "attach": "Attach ({{n}})",
+      "exact": "the same file",
+      "alike": "alike",
+      "reply": "Her reply {{n}}"
+    }
+  }
+}

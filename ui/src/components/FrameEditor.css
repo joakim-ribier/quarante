@@ -1,0 +1,121 @@
+/* A photo being framed: its polaroid beside the tools; on a phone, centred
+   above them. */
+
+.frame-editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+.frame-editor .tools {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 639px) {
+  .frame-editor {
+    gap: 14px;
+  }
+  .frame-editor > .frame-polaroid {
+    margin: 0 auto;
+    width: min(280px, 100%);
+  }
+}
+
+.frame-polaroid {
+  position: relative;
+  width: min(320px, 100%);
+  margin: 0;
+  padding: 12px 12px 40px;
+  background: var(--card);
+  box-shadow: 0 2px 6px rgba(var(--shadow), 0.25);
+}
+.frame-polaroid .framed {
+  width: 100%;
+}
+/* The caption as the collage writes it, at the editor's size. */
+.frame-polaroid figcaption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 6px;
+  text-align: center;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 30px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.framed.draggable {
+  cursor: grab;
+  touch-action: none;
+}
+.framed.draggable:active {
+  cursor: grabbing;
+}
+
+.frame-help {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.frame-zoom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.frame-zoom > span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.frame-zoom input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+}
+
+/* The buttons on one grid: "Pivoter" / "Recentrer" in halves; under a rule,
+   what changes the photo on the left half, the way out on the right. On a
+   phone, each pair on its own line. */
+.framing-btns,
+.frame-actions .btns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.frame-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.frame-editor .tools .btn {
+  padding-inline: 8px;
+}
+@media (max-width: 479px) {
+  .frame-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The frame, on or off. */
+.frame-paper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.frame-paper input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}

@@ -1,0 +1,20 @@
+/* The picture kept, the button under it as wide. On a wider screen the
+   window is as wide as the picture (4:5), as tall as the screen allows
+   with the button under it; on a phone, as wide as any window. */
+.souvenir-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.souvenir-view .composer-picture img {
+  width: 100%;
+  max-height: none;
+}
+@media (min-width: 480px) {
+  .modal:has(.souvenir-view) {
+    width: fit-content;
+  }
+  .souvenir-view {
+    width: min(calc(100vw - 80px), 640px, calc((100dvh - 180px) * 0.8));
+  }
+}

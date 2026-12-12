@@ -6,3 +6,10 @@ useDefault = true
 [[allowlists]]
 description = "The golang-security skill's examples of what not to do"
 paths = ['''^\.claude/skills/golang-security/references/secrets\.md$''']
+
+[[allowlists]]
+description = "The Makefile's development settings: names of variables, no value"
+condition = "AND"
+paths = ['''^Makefile$''']
+regexTarget = "line"
+regexes = ['''DEV_API_ENV\s*=''']

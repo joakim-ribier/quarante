@@ -1,9 +1,12 @@
-# @APP@ on the Internet (@DOMAIN@): HTTPS only. Port 80 answers Let's Encrypt's renewals
-# and sends everything else to HTTPS. By its name only: another site keeps the default.
+# quarante on the Internet (@DOMAIN@): HTTPS only. Port 80 answers Let's Encrypt's
+# renewals and sends everything else to HTTPS. By its name only: another site of the
+# machine keeps the default.
 server {
     listen 80;
     listen [::]:80;
     server_name @DOMAIN@;
+    # Without the secret link's token (quarante-limits.nginx).
+    access_log /var/log/nginx/access.log quarante;
     location /.well-known/acme-challenge/ { root /var/www/letsencrypt; }
     location / { return 301 https://@DOMAIN@$request_uri; }
 }
@@ -13,32 +16,68 @@ server {
     listen [::]:443 ssl;
     http2 on;
     server_name @DOMAIN@;
+    # Without the secret link's token (quarante-limits.nginx).
+    access_log /var/log/nginx/access.log quarante;
 
     ssl_certificate /etc/letsencrypt/live/@DOMAIN@/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/@DOMAIN@/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:quarante:10m;
 
+    # Server-wide headers (no location sets one of its own: add_header there would drop
+    # these). HTTPS for a year. What the page may load and run: its own scripts, styles
+    # and fonts, never an inline script; images drawn in the page (data:, blob:: the
+    # capture); never inside another site's frame.
     add_header Strict-Transport-Security "max-age=31536000" always;
-    # What the page may load and run: its own scripts, styles and fonts, never an inline
-    # script; images drawn in the page (data:, blob:); never inside another site's frame.
     add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" always;
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy no-referrer always;
 
-    root @DEPLOY_DIR@/dist/ui;
-    location / {
-        try_files $uri /index.html;
-        # The share image's full address (index.html's og:image).
-        sub_filter '__ORIGIN__' 'https://$host';
-        sub_filter_once off;
-    }
-    # Each request says the site's name (the origin check), the protocol (Secure cookies)
-    # and the visitor's address (the limit on logins).
+    # A photo: 8 MiB at most for the pages (gift.MaxPhotoBytes) and its original,
+    # 40 MiB at most (gift.MaxOriginalBytes), and the form.
+    client_max_body_size 50m;
+
+    # Each request to the API says the protocol (X-Forwarded-Proto) and the visitor's
+    # address (X-Real-IP).
     location /api/ {
         proxy_pass http://127.0.0.1:@API_PORT@;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    # The logins, paced (quarante-limits.nginx).
+    location ~ ^/api/(admin|visitor)/login$ {
+        limit_req zone=quarante_login burst=5 nodelay;
+        proxy_pass http://127.0.0.1:@API_PORT@;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    # The page: index.html checked again on every load (a deploy shows at once); its
+    # scripts and styles are named by their content: kept a year. By expires, not
+    # add_header, which would drop the server's headers.
+    location / {
+        root @DEPLOY_DIR@/dist/ui;
+        try_files $uri /index.html;
+        expires -1;
+        # The preview image's full address (index.html's og:image).
+        sub_filter '__ORIGIN__' 'https://$host';
+        sub_filter_once off;
+    }
+
+    # The manifest by its type: nginx's own list may not know .webmanifest.
+    location = /site.webmanifest {
+        root @DEPLOY_DIR@/dist/ui;
+        types { }
+        default_type application/manifest+json;
+    }
+
+    location /assets/ {
+        root @DEPLOY_DIR@/dist/ui;
+        expires 1y;
     }
 }

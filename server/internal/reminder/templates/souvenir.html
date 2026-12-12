@@ -1,0 +1,20 @@
+{{template "top" .}}
+      <p style="margin:6px 0 0;font-family:'Bradley Hand','Segoe Print','Caveat',Georgia,serif;font-style:italic;font-size:34px;line-height:1.15;color:#1f2233;">
+        {{template "souvenir.html.title" .}}
+      </p>
+      <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:16px auto 0;">
+        <tr><td width="110" height="4" style="background:#c4402f;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td></tr>
+      </table>
+      <p style="margin:22px 0 0;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8f8870;">{{template "souvenir.html.print" .}}</p>
+      <!-- The souvenir itself, as a print laid on the card. -->
+      <table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px auto 0;max-width:360px;">
+        <tr><td style="padding:10px;background:#ffffff;border:1px solid #e3dac6;box-shadow:0 6px 16px rgba(60,48,30,.22);">
+          <img src="cid:souvenir" width="340" alt="{{template "souvenir.subject" .}}" style="display:block;width:100%;max-width:340px;height:auto;border:0;">
+        </td></tr>
+      </table>
+      <p style="margin:22px 0 26px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.55;color:#3b3f55;">
+        {{template "souvenir.html.body" .}}
+      </p>
+{{template "button" .}}
+{{template "signature" .}}
+{{template "bottom" .}}

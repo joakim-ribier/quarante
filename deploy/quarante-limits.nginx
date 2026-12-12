@@ -1,0 +1,14 @@
+# What quarante.nginx needs of the http context (/etc/nginx/conf.d/).
+# The login attempts' pace, per address: 10 a
+# minute, a few more at once (quarante.nginx). A password tried by the thousand is not.
+limit_req_zone $binary_remote_addr zone=quarante_login:1m rate=10r/m;
+limit_req_status 429;
+
+# The access log without what follows "?" in an address: the visitor's secret link
+# (/?k=…, /case/3?k=…) would be written there in clear.
+map $request_uri $quarante_path {
+    default $request_uri;
+    "~^(?<quarante_before>[^?]*)\?" $quarante_before;
+}
+log_format quarante '$remote_addr - [$time_local] "$request_method $quarante_path $server_protocol" '
+                    '$status $body_bytes_sent "$http_user_agent"';

@@ -1,0 +1,9 @@
+/* The wax seal. */
+
+.wax {
+  flex: none;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+}
+.wax {
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}

@@ -1,0 +1,32 @@
+{{/* Her mails' words in English. The markup around them is the same in
+     every language (../*.html, ../*.txt). */}}
+
+{{define "sender"}}Your 40th birthday calendar{{end}}
+{{define "test"}}[Test] {{end}}
+{{/* .Month writes the month's English name. */}}
+{{define "day"}}{{.Day}} {{.Month}} {{.Year}}{{end}}
+
+{{/* Every mail: layout.html, and the end of the text. */}}
+{{define "html.to"}}For {{.Recipient}}{{end}}
+{{define "html.fallback"}}The button doesn't work? This link opens the box:{{end}}
+{{define "html.private"}}{{if .HasKey}}This link opens your boxes for you alone: keep it to yourself.{{else}}This link works on the devices you have already opened your calendar on.{{end}}{{end}}
+{{define "text.private"}}{{if .HasKey}}This link opens your boxes for you alone: keep it to yourself.{{else}}This link works on the devices you have already opened your calendar on.{{end}}{{end}}
+
+{{/* The case's reminder: case.html, case.txt. */}}
+{{define "case.subject"}}{{if .IsLast}}The last box is waiting for you{{else}}Box {{.N}} is waiting for you{{end}}{{end}}
+{{define "case.preview"}}Open it whenever you like: it's all yours.{{end}}
+{{define "case.action"}}Open the box{{end}}
+{{define "case.html.title"}}{{if .IsLast}}The last box{{else}}Box&nbsp;{{.N}}{{end}}<br>is waiting for you{{end}}
+{{define "case.html.body"}}{{if .IsLast}}The very last of the forty.<br>It's waiting for you behind its seal.{{else}}Behind its seal, a little something<br>just for you.{{end}}{{end}}
+{{define "case.text.body"}}{{if .IsLast}}The last box is waiting for you: the very last of the forty.{{else}}Box {{.N}} is waiting for you: behind its seal, a little something just for you.{{end}}{{end}}
+{{define "case.text.link"}}Open it here: {{.URL}}{{end}}
+
+{{/* Her keepsake: souvenir.html, souvenir.txt. */}}
+{{define "souvenir.subject"}}Your keepsake of box {{.N}}{{end}}
+{{define "souvenir.preview"}}Your print, to keep, print out and frame.{{end}}
+{{define "souvenir.action"}}See the box again{{end}}
+{{define "souvenir.html.title"}}Your keepsake<br>of box&nbsp;{{.N}}{{end}}
+{{define "souvenir.html.print"}}Print {{.N}}&nbsp;/&nbsp;{{.Total}} · {{template "day" .Made}}{{end}}
+{{define "souvenir.html.body"}}To keep, print out and frame:<br>it's attached too.{{end}}
+{{define "souvenir.text.body"}}Here is your keepsake of box {{.N}} (print {{.N}} / {{.Total}}, {{template "day" .Made}}), attached: to keep, print out and frame.{{end}}
+{{define "souvenir.text.link"}}See the box again: {{.URL}}{{end}}

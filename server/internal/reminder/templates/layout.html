@@ -1,0 +1,69 @@
+{{/* What every mail shares: the page, its notebook card, the footer. A
+     mail: tables and inline styles; no web fonts (most clients drop them),
+     the hand is the device's own where it has one (Bradley Hand on Apple's),
+     Georgia's italic elsewhere. The words are the language's
+     (<lang>/words.tmpl). */}}
+{{define "top"}}<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>{{.Mark}}{{.Subject}}</title>
+</head>
+<body style="margin:0;padding:0;background:#efe8d8;-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{.Preview}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#efe8d8;">
+<tr><td align="center" style="padding:36px 14px 28px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:460px;">
+    <tr><td align="center" style="padding-bottom:10px;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8f8870;">
+      40&nbsp;<span style="color:#c4402f;">·</span>&nbsp;quarANte
+    </td></tr>
+    <!-- The tape holding the card. -->
+    <tr><td align="center" style="font-size:0;line-height:0;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="96" height="18" style="background:#f2d77c;opacity:.9;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+    </td></tr>
+    <tr><td style="background:#fbf8f1;border:1px solid #ddd3bd;border-radius:4px;padding:30px 26px 32px;text-align:center;box-shadow:0 8px 22px rgba(60,48,30,.16);">
+      {{if .Recipient}}<p style="margin:0 0 6px;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8f8870;">{{template "html.to" .}}</p>{{end}}
+{{end}}
+
+{{define "signature"}}
+      {{if .Sender}}
+      <p style="margin:28px 0 0;font-family:'Bradley Hand','Segoe Print','Caveat',Georgia,serif;font-style:italic;font-size:22px;line-height:1.2;color:#c4402f;">{{.Sender}}</p>
+      {{end}}
+{{end}}
+
+{{define "button"}}
+      <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+        <tr><td align="center" style="border-radius:4px;background:#1f2233;">
+          <a href="{{.URL}}" style="display:inline-block;padding:15px 30px;font-family:'Courier New',Courier,monospace;font-size:15px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:#f6dc84;text-decoration:none;">{{.Action}}</a>
+        </td></tr>
+      </table>
+{{end}}
+
+{{define "progress"}}
+      <!-- How far the forty go: n of 40. -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px;">
+        <tr>
+          <td width="{{.Percent}}%" height="6" style="background:#c4402f;border-radius:3px 0 0 3px;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="background:#e6dcc6;border-radius:0 3px 3px 0;font-size:0;line-height:0;">&nbsp;</td>
+        </tr>
+      </table>
+      <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8f8870;">{{.N}}&nbsp;/&nbsp;{{.Total}}</p>
+{{end}}
+
+{{define "bottom"}}
+    </td></tr>
+    <tr><td align="center" style="padding:22px 10px 0;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:1.6;color:#8f8870;">
+      {{template "html.fallback" .}}<br>
+      <a href="{{.URL}}" style="color:#8f8870;word-break:break-all;">{{.URL}}</a><br><br>
+      {{template "html.private" .}}
+    </td></tr>
+    {{if .Host}}<tr><td align="center" style="padding:18px 10px 0;font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.08em;color:#a59e85;">&copy;&nbsp;{{.Host}}</td></tr>{{end}}
+  </table>
+</td></tr>
+</table>
+</body>
+</html>
+{{end}}

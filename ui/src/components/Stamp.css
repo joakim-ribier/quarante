@@ -1,0 +1,19 @@
+/* The postage stamp and its postmark. */
+
+.stamp-wrap {
+  position: absolute;
+  display: block;
+  z-index: 1;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+.stamp-wrap > svg:first-child {
+  display: block;
+}
+.postmark {
+  position: absolute;
+  left: 30px;
+  top: 18px;
+  width: 112px;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}

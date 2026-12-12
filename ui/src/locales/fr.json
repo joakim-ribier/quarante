@@ -1,0 +1,574 @@
+{
+  "common": {
+    "case": "Case {{n}}",
+    "for": "Pour {{name}}",
+    "moment": "Le moment",
+    "wait": "Un instant…",
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "oops": "Oups",
+    "errors": {
+      "unexpected": "Erreur inattendue.",
+      "offline": "Pas de connexion. Réessaie dans un instant.",
+      "tooBig": "Fichier trop lourd.",
+      "tooManyTries": "Trop d'essais : réessaie dans une minute.",
+      "restarting": "Le serveur redémarre : réessaie dans un instant.",
+      "bad_request": "Requête invalide.",
+      "not_found": "Introuvable.",
+      "server_error": "Erreur du serveur.",
+      "link_invalid": "Ce lien n'est pas valide.",
+      "origin_refused": "Cette demande vient d'un autre site : elle est refusée.",
+      "too_many_requests": "Trop de demandes d'un coup, réessaie un peu plus tard.",
+      "login_required": "Connexion requise.",
+      "password_wrong": "Mot de passe incorrect.",
+      "admin_too_many_tries": "Trop d'essais. Réessaie dans un quart d'heure.",
+      "visitor_too_many_tries": "Trop d'essais, réessaie plus tard.",
+      "photo_missing": "Photo absente.",
+      "original_missing": "Photo d'origine absente.",
+      "image_missing": "Image absente.",
+      "upload_invalid": "Photo trop lourde ou illisible.",
+      "photo_unreadable": "Photo illisible.",
+      "test_address_invalid": "Adresse d'essai invalide.",
+      "mail_address_missing": "Écris d'abord son adresse mail, dans Réglages.",
+      "case_not_ready": "La case n'est pas encore prête : le mail lui ouvrirait une case fermée.",
+      "mail_disabled": "Le serveur n'envoie pas de mail : QUARANTE_SMTP_* dans son .env.",
+      "mail_not_sent": "Le mail n'est pas parti : la raison est dans les journaux du serveur.",
+      "field_required": "$t(fields.{{field}}) : à remplir.",
+      "field_too_long": "$t(fields.{{field}}) : trop long.",
+      "date_invalid": "Date invalide.",
+      "time_invalid": "Heure invalide.",
+      "color_invalid": "Couleur invalide.",
+      "background_invalid": "Fond invalide.",
+      "lang_invalid": "Langue invalide.",
+      "position_invalid": "Position invalide.",
+      "source_invalid": "Empreinte invalide.",
+      "crop_invalid": "Cadrage invalide.",
+      "photo_too_big": "Photo trop lourde ({{max}} Mo maximum).",
+      "photo_not_jpeg": "La photo doit être un JPEG.",
+      "photo_invalid": "Photo illisible ou trop grande.",
+      "original_too_big": "Photo d'origine trop lourde ({{max}} Mo maximum).",
+      "original_format_unknown": "Photo d'origine d'un format inconnu (JPEG, PNG, WebP, HEIC ou AVIF).",
+      "memory_duplicate": "Cette photo est déjà dans le pêle-mêle.",
+      "reply_photos_full": "Déjà {{max}} photos : retires-en une d'abord.",
+      "reply_photo_duplicate": "Cette photo y est déjà.",
+      "souvenir_already_made": "Ton souvenir de cette case est déjà fait.",
+      "title_required_while_active": "Désactive la case avant d'effacer son titre.",
+      "date_required_while_active": "Désactive la case avant d'effacer sa date.",
+      "title_required_to_activate": "Donne un titre au cadeau avant d'activer la case.",
+      "date_required_to_activate": "Choisis une date avant d'activer la case.",
+      "case_not_movable": "Le cadeau de la case {{n}} ne peut pas bouger : elle est activée ou déjà ouverte.",
+      "case_same": "Choisis une autre case.",
+      "case_already_opened": "Elle a déjà ouvert cette case.",
+      "mail_address_invalid": "Adresse mail invalide.",
+      "sender_name_invalid": "Nom d'expéditeur invalide : une ligne, {{max}} caractères au plus."
+    },
+    "fields": {
+      "recipient": "Pour qui",
+      "sender": "De la part de",
+      "subtitle": "Sous-titre",
+      "note": "Le mot",
+      "signature": "Signature",
+      "initials": "Initiales",
+      "title": "Titre",
+      "when": "Date",
+      "message": "Message",
+      "kind": "Type",
+      "word": "Ton mot"
+    },
+    "format": {
+      "firstDay": "1er",
+      "hour": "{{h}} h",
+      "hourMinutes": "{{h}} h {{m}}",
+      "daysLeft": "J-{{days}}",
+      "hoursLeft": "H-{{hours}}",
+      "readyLine_one": "La numéro {{list}} est prête, ouvre-la.",
+      "readyLine_other": "Les numéros {{list}} sont prêtes, ouvre-les."
+    },
+    "capture": {
+      "number": "n°{{n}}",
+      "gift": "mon cadeau"
+    },
+    "progressBar": {
+      "percent": "{{percent}} %"
+    },
+    "frameEditor": {
+      "stuck": "La photo remplit pile le cadre : zoome (molette ou curseur) pour pouvoir la déplacer.",
+      "help": "Fais glisser la photo pour la placer, zoome avec la molette ou le curseur.",
+      "zoom": "Zoom",
+      "rotate": "Pivoter ↻",
+      "recenter": "Recentrer",
+      "paper": "Cadre du carnet",
+      "remove": "Retirer",
+      "confirmRemove": "Oui, retirer",
+      "keep": "Garder",
+      "cancel": "Annuler",
+      "ok": "OK"
+    },
+    "status": {
+      "photo": "photo",
+      "message": "message",
+      "reply": "sa réponse",
+      "replyPhotos_one": "sa réponse ({{count}} photo)",
+      "replyPhotos_other": "sa réponse ({{count}} photos)",
+      "openedOn": "Ouverte le {{date}}",
+      "opened": "Ouverte",
+      "ready": "Prête, pas encore ouverte",
+      "lateEmpty": "Date passée, vide",
+      "late": "Date passée, à activer",
+      "waiting": "Activée, attend sa date",
+      "empty": "Vide",
+      "todo": "Pas activée"
+    },
+    "upload": {
+      "added_one": "{{count}} photo ajoutée.",
+      "added_other": "{{count}} photos ajoutées.",
+      "duplicates_one": "{{count}} photo était déjà là, laissée de côté.",
+      "duplicates_other": "{{count}} photos étaient déjà là, laissées de côté.",
+      "failed_one": "{{count}} photo n'a pas pu être envoyée : {{names}}",
+      "failed_other": "{{count}} photos n'ont pas pu être envoyées : {{names}}",
+      "none": "Aucune photo envoyée."
+    }
+  },
+  "visitor": {
+    "shell": {
+      "badLink": "Ce lien ne marche pas",
+      "askLink": "Demande qu’on te renvoie ton lien secret."
+    },
+    "calendar": {
+      "title": "Calendrier",
+      "grid": "Les {{total}} cases"
+    },
+    "memoryPile": {
+      "label": "Nos souvenirs",
+      "next": "Un autre souvenir"
+    },
+    "themeToggle": {
+      "notebook": "Carnet",
+      "dark": "Carnet sombre",
+      "label": "Style {{current}} : passer au style {{next}}"
+    },
+    "keepsakes": {
+      "cinema": "CINÉMA",
+      "show": "ENTRÉE · SÉANCE 21 H",
+      "seat": "RANG F · PLACE 12",
+      "table": "TABLE 7 · 2 COUVERTS",
+      "champagne": "Champagne x2",
+      "mains": "Plats x2",
+      "dessert": "Dessert à 2",
+      "total": "TOTAL",
+      "birthday": "Bon anniversaire",
+      "thanks": "MERCI ET À BIENTÔT"
+    },
+    "progress": {
+      "label": "Progression",
+      "count_one": "{{count}} case ouverte sur {{total}}",
+      "count_other": "{{count}} cases ouvertes sur {{total}}",
+      "toOpen": "à ouvrir !",
+      "inDays_other": "dans {{count}} jours",
+      "inDays_one": "demain",
+      "soon": "bientôt…",
+      "openCase": "Ouvrir la case {{n}}",
+      "nextOn": "Prochaine case le {{date}}",
+      "patience": "patience…",
+      "nextSoon": "Prochaine case bientôt"
+    },
+    "postit": {
+      "waiting_one": "Une case t'attend !",
+      "waiting_other": "Des cases t'attendent !"
+    },
+    "caseCard": {
+      "open": "Case {{n}}, ouverte : {{title}}",
+      "ready": "Case {{n}}, prête à ouvrir",
+      "go": "À ouvrir !",
+      "soon": "bientôt",
+      "opensOn": "Case {{n}}, s'ouvre le {{date}}",
+      "lockedUntil": "Case {{n}}, verrouillée jusqu'au {{date}}",
+      "lockedSoon": "Case {{n}}, bientôt"
+    },
+    "caseSheet": {
+      "close": "Fermer la case"
+    },
+    "envelope": {
+      "label": "Case {{n}}, enveloppe fermée",
+      "hint": "Touche le cachet pour ouvrir",
+      "unseal": "Briser le cachet et ouvrir",
+      "open": "Ouvrir",
+      "skip": "Passer"
+    },
+    "caseOpened": {
+      "openedOn": "Ouverte le {{date}}",
+      "notOpened": "Pas encore ouverte",
+      "photoHint": "Ta photo souvenir ici",
+      "letter": "Le mot de {{sender}}",
+      "notifiedTo": "Ouverture signalée à {{sender}}",
+      "notified": "Ouverture signalée",
+      "back": "Retour aux cases"
+    },
+    "replyHeart": {
+      "send": "Envoyer un cœur",
+      "takeBack": "Retirer ton cœur"
+    },
+    "replyWord": {
+      "placeholder": "Et toi, tu en dis quoi ? Un merci, une remarque…",
+      "label": "Ton mot",
+      "left_one": "{{count}} caractère restant",
+      "left_other": "{{count}} caractères restants",
+      "over": "{{count}} en trop",
+      "shown": "Écrire mon mot sous l'image"
+    },
+    "souvenir": {
+      "button": "Mon souvenir",
+      "title": "Ton souvenir",
+      "alt": "Ton souvenir de la case {{n}}",
+      "download": "Télécharger",
+      "downloadFailed": "Le téléchargement n'a pas marché, réessaie."
+    },
+    "composer": {
+      "alt": "L'image souvenir de la case {{n}}",
+      "failed": "L'image n'a pas pu être faite.",
+      "frameSlot": "Cadrer ta photo de la place {{place}}",
+      "removeSlot": "Enlever la photo de la place {{place}}",
+      "dropHere": "Dépose une photo ici",
+      "dayPicture": "Image de jour",
+      "nightPicture": "Image de nuit",
+      "place": "Touche une photo pour la poser.",
+      "frame": "Touche la tienne sur l'image pour la cadrer.",
+      "another": "+ Une autre ({{added}}/{{max}})",
+      "addMoments": "+ Tes photos du moment",
+      "add": "Ajouter « {{title}} »",
+      "addThis": "Ajouter cette photo",
+      "makeFailed": "Ton souvenir n'a pas pu être fait, réessaie.",
+      "once": "Une fois fait, il reste tel quel, et il t'arrive par mail.",
+      "make": "Faire mon souvenir",
+      "previous": "Photos précédentes",
+      "next": "Photos suivantes"
+    },
+    "momentEditor": {
+      "title": "Cadrer ta photo"
+    }
+  },
+  "admin": {
+    "shared": {
+      "cases": "Cases",
+      "caseN": "Case {{n}}",
+      "untitled": "Sans titre",
+      "untitledBand": "sans titre",
+      "undated": "Sans date",
+      "title": "Titre",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "cancel": "Annuler",
+      "preview": "Aperçu",
+      "framePhoto": "Cadrer la photo",
+      "photoSaved": "Photo enregistrée.",
+      "emojis": "Ajouter un émoji : {{field}}"
+    },
+    "login": {
+      "title": "Admin · Connexion",
+      "password": "Mot de passe",
+      "enter": "Entrer",
+      "note": "Ici, on prépare les surprises.",
+      "list": "Cadeaux"
+    },
+    "top": {
+      "settings": "Réglages",
+      "logout": "Sortir",
+      "toDay": "Passer de jour",
+      "toNight": "Passer de nuit"
+    },
+    "link": {
+      "heading": "Le lien secret",
+      "help": "Son accès secret, sans mot de passe. Envoie-le-lui par SMS.",
+      "renewWarning": "L'ancien lien ne marchera plus, et ses téléphones déjà connectés seront déconnectés : il faudra lui renvoyer le nouveau.",
+      "confirmRenew": "Oui, changer le lien",
+      "keep": "Garder",
+      "copy": "Copier le lien",
+      "copied": "Copié !",
+      "copyByHand": "Copie le lien :",
+      "open": "Voir le calendrier",
+      "renew": "Changer le lien",
+      "renewed": "Nouveau lien prêt : copie-le et renvoie-le-lui."
+    },
+    "cases": {
+      "title": "Admin · Cases",
+      "heading": "Les cases · {{opened}} / {{total}} ouvertes",
+      "filter": "Filtrer",
+      "filters": {
+        "all": "Toutes",
+        "todo": "À venir",
+        "open": "Ouvertes"
+      },
+      "display": "Affichage",
+      "views": {
+        "grid": "Grille",
+        "list": "Liste"
+      }
+    },
+    "grid": {
+      "legend": "Couleurs",
+      "statuses": {
+        "todo": "Pas activée",
+        "late": "En retard",
+        "waiting": "Activée",
+        "ready": "Prête",
+        "open": "Ouverte"
+      },
+      "tile": "{{name}} : {{status}}",
+      "empty": "vide",
+      "undated": "sans date"
+    },
+    "nav": {
+      "label": "Autres cases"
+    },
+    "edit": {
+      "title": "Admin · Case {{n}}",
+      "back": "Toutes les cases"
+    },
+    "gift": {
+      "heading": "Le cadeau",
+      "titlePlaceholder": "Un bouquet de fleurs",
+      "message": "Ton mot",
+      "kind": "Type",
+      "kinds": {
+        "now": "À offrir en main propre, maintenant",
+        "voucher": "Bon à valoir",
+        "later": "À venir"
+      },
+      "kindFree": "Type, texte libre",
+      "kindPlaceholder": "Ou un autre, à écrire",
+      "opens": "S'ouvre le",
+      "at": "à",
+      "onDay": "n° {{numbers}}",
+      "commonTime": "Heure commune ({{time}})",
+      "timeHelp": "Par défaut, la case s'ouvre à l'heure commune à toutes les cases, choisie dans Réglages › Calendrier."
+    },
+    "photo": {
+      "heading": "La photo",
+      "open": "Choisir une image",
+      "sending": "Envoi de la photo",
+      "saved": "Photo enregistrée. Cadre-la.",
+      "help": "Clique sur la photo pour la cadrer, la changer ou la retirer.",
+      "none": "Pas encore de photo",
+      "choose": "Choisir une photo",
+      "change": "Autre photo"
+    },
+    "drawings": {
+      "heading": "Le catalogue de dessins",
+      "help": "Pas de photo, ou pas d'idée ? Un clic met le dessin dans la case. Tu pourras le changer quand tu veux.",
+      "choose": "Choisir un dessin",
+      "change": "Un dessin",
+      "sending": "Envoi du dessin",
+      "saved": "Dessin enregistré.",
+      "names": {
+        "flowers": "Un bouquet",
+        "chocolates": "Des chocolats",
+        "breakfast": "Petit-déj au lit",
+        "dinner": "Dîner aux chandelles",
+        "spa": "Un massage",
+        "books": "Un livre",
+        "cinema": "Un ciné",
+        "tape": "Une playlist",
+        "suitcase": "Un week-end",
+        "voucher": "Un bon pour…",
+        "letter": "Une lettre",
+        "champagne": "Un apéro chic"
+      }
+    },
+    "opening": {
+      "heading": "L'ouverture",
+      "notified": "Mail de rappel envoyé le {{date}}.",
+      "forgetTitle": "Oublier l'ouverture de la case {{n}} ?",
+      "forgetWarning": "La date de son ouverture ({{date}}) est perdue, et la case se referme sur son calendrier : elle devra l'ouvrir à nouveau. Le cadeau, sa réponse et son souvenir restent. À n'utiliser que pour tester.",
+      "forgetAction": "Oublier l'ouverture",
+      "forgotten": "Ouverture oubliée.",
+      "openedOn": "Ouverte le {{date}}.",
+      "forget": "Oublier l'ouverture (test)",
+      "readyNow": "Elle peut l'ouvrir dès maintenant.",
+      "opensOn": "Elle pourra l'ouvrir le {{date}}.",
+      "opensOnAt": "Elle pourra l'ouvrir le {{date}} à {{time}}.",
+      "deactivate": "Désactiver",
+      "deactivated": "Case désactivée.",
+      "needTitle": "Donne un titre au cadeau pour pouvoir activer la case.",
+      "needDate": "Choisis une date pour pouvoir activer la case. Sans date, elle affiche « bientôt ».",
+      "canActivate": "Active la case quand le cadeau est prêt. Avant sa date et son heure, elle reste fermée, avec un compte à rebours.",
+      "activate": "Activer",
+      "activated": "Case activée."
+    },
+    "mails": {
+      "heading": "Ses mails",
+      "help": "Les lui renvoyer : le rappel {{reminder}}, une fois la case prête, et son souvenir, une fois fait.",
+      "reminderLast": "de la dernière case",
+      "reminderOf": "« La case {{n}} t'attend »",
+      "resendReminder": "Renvoyer le rappel",
+      "reminderResent": "Rappel renvoyé.",
+      "resendSouvenir": "Renvoyer son souvenir",
+      "souvenirResent": "Souvenir renvoyé."
+    },
+    "date": {
+      "pick": "Choisir une date",
+      "named": "{{label}} : {{day}}"
+    },
+    "time": {
+      "hour": "Heure",
+      "minutes": "Minutes"
+    },
+    "move": {
+      "heading": "Déplacer le cadeau",
+      "help": "Le mettre dans une autre case. Si elle a déjà un cadeau, les deux s'échangent. Les dates ne bougent pas.",
+      "activeHelp": "Cette case est activée : désactive-la d'abord pour déplacer son cadeau.",
+      "to": "Vers la case…",
+      "action": "Déplacer",
+      "dragHelp": "Pour déplacer un cadeau, fais glisser sa case sur une autre : les deux s'échangent, les dates ne bougent pas.",
+      "pick": "Lâche-le sur une case",
+      "into": "Mettre dans la case {{n}}",
+      "swapWith": "Échanger avec la case {{n}}",
+      "fixed": "Case {{n}} activée : désactive-la d'abord",
+      "moved": "Cadeau déplacé de la case {{from}} à la case {{to}}.",
+      "arrived": "Le cadeau est maintenant dans la case {{n}}.",
+      "swapped": "Cadeaux des cases {{from}} et {{to}} échangés."
+    },
+    "reset": {
+      "heading": "Vider la case",
+      "help": "Tout effacer : le cadeau, la date, la photo (supprimée du serveur), l'activation, l'ouverture, sa réponse et son souvenir. Les photos de sa réponse restent dans le pêle-mêle.",
+      "confirmTitle": "Vider la case {{n}} ?",
+      "word": "vider",
+      "warning": "Tout ce qu'elle contient est effacé, sa photo supprimée du serveur, sa réponse et son souvenir aussi (ses photos restent dans le pêle-mêle).",
+      "alreadyOpen": "Elle l'a déjà ouverte : sur son calendrier, elle redevient une case vide.",
+      "done": "Case vidée."
+    },
+    "confirm": {
+      "type": "Tape « {{word}} » pour confirmer"
+    },
+    "reply": {
+      "souvenir": "Son souvenir",
+      "souvenirMade": "Fait le {{date}}",
+      "souvenirBig": "Voir son souvenir en grand",
+      "heading": "Sa réponse",
+      "on": "Le {{date}}",
+      "heartOnly": "Un cœur, sans un mot.",
+      "photoBig": "Voir sa photo du moment {{n}} en grand"
+    },
+    "preview": {
+      "title": "Admin · Aperçu case {{n}}",
+      "nothingSent": " : rien n'est ouvert ni envoyé",
+      "replay": "Rejouer",
+      "edit": "Modifier",
+      "noTitle": "Cette case n'a pas encore de titre.",
+      "capture": "Image souvenir"
+    },
+    "settings": {
+      "title": "Admin · Réglages",
+      "tabs": {
+        "elle": "Elle",
+        "toi": "De ta part",
+        "calendrier": "Calendrier",
+        "mails": "Mails",
+        "souvenirs": "Pêle-mêle",
+        "originaux": "Originaux"
+      },
+      "texts": {
+        "recipient": "Pour qui",
+        "sender": "De la part de",
+        "subtitle": "Sous-titre",
+        "note": "Le mot manuscrit",
+        "signature": "Signature en bas du calendrier",
+        "initials": "Initiales du cachet de cire"
+      },
+      "noteHelp": "Écrit à la main au-dessus des cases. Vide, il disparaît.",
+      "notePlaceholder": "Une année de petites surprises, rien que pour toi.",
+      "birthday": "Son anniversaire (en haut du calendrier)",
+      "lang": "Sa langue",
+      "langHelp": "Ses mails et ses souvenirs sont dans cette langue. Son calendrier, lui, suit la langue de son navigateur.",
+      "langs": {
+        "fr": "Français",
+        "en": "English"
+      },
+      "openTime": "Heure d'ouverture des cases",
+      "openTimeHelp": "Le jour de sa date, une case activée s'ouvre à cette heure (heure de la Réunion). Chaque case peut avoir la sienne.",
+      "accent": "Couleur d'accent",
+      "background": "Fond du calendrier",
+      "backgrounds": {
+        "paper": "Papier pointillé",
+        "collage": "Pêle-mêle de souvenirs"
+      },
+      "backgroundHelp": "Les photos du pêle-mêle se gèrent dans l'onglet « Pêle-mêle »."
+    },
+    "mail": {
+      "noMail": "Le serveur n'envoie pas de mail : il lui faut QUARANTE_SMTP_* dans son .env.",
+      "address": "Son adresse mail",
+      "addressPlaceholder": "Vide : pas de mail de rappel",
+      "addressHelp": "Quand une case activée s'ouvre, un mail le lui dit : son numéro et un bouton pour l'ouvrir, rien du cadeau. Un seul par case.",
+      "sender": "Nom de l'expéditeur",
+      "senderHelp": "Ce qu'elle voit dans sa boîte mail. Sans prénom (Gmail y verrait une usurpation), et à changer rarement : un expéditeur stable évite les spams. Vide : « Ton calendrier des 40 ans ».",
+      "senderSaved": "Nom d'expéditeur enregistré.",
+      "testAddress": "Adresse d'essai",
+      "testPlaceholder": "Ton adresse, pour les recevoir toi-même",
+      "testReminder": "Essai du rappel",
+      "testSouvenir": "Essai du souvenir",
+      "testReminderSent": "Rappel d'essai envoyé à {{to}}.",
+      "testSouvenirSent": "Souvenir d'essai envoyé à {{to}}.",
+      "testHelp": "La case 1 : son rappel, et son souvenir tel qu'elle le ferait maintenant (son mot, ses photos ou celles du pêle-mêle), avec « [Essai] » dans l'objet. Rien n'est enregistré."
+    },
+    "memories": {
+      "heading": "Le pêle-mêle",
+      "help": "Des photos souvenirs, en polaroïds sur tout le fond, autour du calendrier, quand le fond « Pêle-mêle » est choisi (sur ordinateur). Chaque photo apparaît une fois, mélangées à chaque visite : avec plus de photos que de places, le fond change à chaque fois. Ici, de la plus récente à la plus ancienne (date de prise de vue). Clique sur une photo pour la cadrer. Les photos de ses réponses s'y ajoutent aussi.",
+      "towns": "Lieux des photos : {{n, number}} villes connues. La ville où une photo a été prise est trouvée toute seule, à l'ajout.",
+      "noTowns": "Lieux des photos : la liste des villes n'est pas installée, les photos ajoutées n'auront pas de nom de ville. Le reste marche sans ; pour l'installer, voir le README.",
+      "sending": "Envoi…",
+      "add": "Ajouter des photos ({{n}})",
+      "clear": "Tout retirer",
+      "progress": "Envoi de la photo",
+      "progressOf": "Envoi de la photo {{n}} sur {{total}}",
+      "shown": "Photos montrées",
+      "all": "Toutes ({{n}})",
+      "untitled": "Sans titre ({{n}})",
+      "allTitled": "Toutes les photos ont un titre ou une date.",
+      "frameN": "Cadrer la photo {{n}}",
+      "clearTitle": "Tout retirer ?",
+      "clearWord": "retirer",
+      "clearAction_one": "Retirer les {{count}} photos",
+      "clearAction_other": "Retirer les {{count}} photos",
+      "clearWarning_one": "Les {{count}} photos du pêle-mêle seront supprimées du serveur, avec leurs titres et leurs cadrages. On ne peut pas revenir en arrière, sauf depuis une sauvegarde.",
+      "clearWarning_other": "Les {{count}} photos du pêle-mêle seront supprimées du serveur, avec leurs titres et leurs cadrages. On ne peut pas revenir en arrière, sauf depuis une sauvegarde.",
+      "cleared": "Pêle-mêle vidé.",
+      "unreadable": "illisible"
+    },
+    "memoryEditor": {
+      "prev": "Photo précédente",
+      "next": "Photo suivante",
+      "useTitle": "Titre « {{title}} »",
+      "useWhen": "Quand « {{when}} »",
+      "when": "Quand",
+      "titlePlaceholder": "Cassis",
+      "whenPlaceholder": "été 2019",
+      "takenUnknown": "Date et lieu de prise de vue inconnus.",
+      "taken": "Prise {{what}}.",
+      "takenDay": "le {{date}}",
+      "takenTown": "à {{place}}"
+    },
+    "originals": {
+      "heading": "Les originaux",
+      "help": "Les photos de ses réponses et du pêle-mêle sont gardées telles que prises, en pleine qualité, pour en faire un album à la fin (celles des cases servent seulement à leur case).",
+      "allKept_one": "Les {{count}} photos ont leur original.",
+      "allKept_other": "Les {{count}} photos ont leur original.",
+      "someKept_one": "{{count}} photo sur {{total}} a son original.",
+      "someKept_other": "{{count}} photos sur {{total}} ont leur original.",
+      "lookHelp": "Celles envoyées avant que les originaux soient gardés sont plus bas. Choisis leurs photos d'origine (sur ton téléphone ou ton ordinateur, plusieurs d'un coup) : elles sont reconnues et associées, après ton accord.",
+      "comparing": "Comparaison des photos…",
+      "sending": "Envoi des originaux ({{n}}/{{total}})…",
+      "attached_one": "{{count}} original associé.",
+      "attached_other": "{{count}} originaux associés.",
+      "failed": "{{text}} Échec : {{names}}.",
+      "look": "Retrouver les originaux",
+      "zip": "Télécharger tout (zip)",
+      "missing": "Sans original ({{n}})",
+      "found": "Retrouvés",
+      "noneFound": "Aucun original reconnu",
+      "unread": "Illisibles ici : {{names}}. Les photos HEIC d'iPhone se comparent dans Safari.",
+      "attach": "Associer ({{n}})",
+      "exact": "le même fichier",
+      "alike": "ressemblante",
+      "reply": "Sa réponse {{n}}"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+/* A case over the calendar (Sheet). */
+
+/* The calendar behind holds still while a case is open. */
+html.sheet-open {
+  overflow: hidden;
+}
+
+/* Below the admin's preview bar, if any (admin.css). */
+.sheet {
+  position: fixed;
+  inset: var(--preview-bar, 0px) 0 0;
+  z-index: 30;
+}
+.sheet-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+/* The calendar dimmed and a little blurred, as under a sheet of tracing
+   paper. */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--shadow), 0.42);
+  backdrop-filter: blur(3px);
+  animation: sheet-fade 0.3s ease-out both;
+}
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Over the envelope's opening too (EnvelopeOpening.css). */
+.sheet-close {
+  position: fixed;
+  z-index: 4;
+  top: calc(var(--preview-bar, 0px) + max(16px, env(safe-area-inset-top)));
+  right: max(16px, env(safe-area-inset-right));
+  animation: sheet-fade 0.3s ease-out both;
+}
+
+/* The case, as wide as the calendar's page, in the middle of the screen
+   while it fits; longer, it scrolls. Touches on its empty margins go
+   through to the scroller: they close it. */
+.sheet-body {
+  max-width: 600px;
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+.sheet-body > * {
+  pointer-events: auto;
+}
+
+/* Closing: all fades but the polaroid, which flies back into its card;
+   without one (the envelope), the whole case fades, whatever shows in it
+   meanwhile. */
+.sheet.closing :is(.sheet-backdrop, .sheet-close) {
+  animation: sheet-out 0.3s ease-in forwards;
+}
+.sheet.flying .case-page > :not(.polaroid) {
+  animation: sheet-out 0.25s ease-in forwards;
+}
+.sheet.fading .sheet-body {
+  animation: sheet-out 0.3s ease-in forwards;
+}
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet * {
+    animation: none !important;
+  }
+}
+
+/* The lines straight on the dimmed calendar, lit to be read. */
+.sheet .facts div {
+  color: var(--on-dim);
+  text-shadow: 0 1px 4px rgba(var(--shadow), 0.7);
+}

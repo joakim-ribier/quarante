@@ -1,0 +1,26 @@
+/* A polaroid's window: the photo moves and turns inside it. */
+.framed {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 276 / 262;
+  background: var(--photo-empty);
+}
+.framed img {
+  display: block;
+  user-select: none;
+}
+/* The photo is on its way: the buttons' wheel. Not at once, it would flicker. */
+.framed.loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(34px, 40%);
+  aspect-ratio: 1;
+  border: 3px solid var(--pencil);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation:
+    busy-spin 0.7s linear infinite,
+    busy-appear 0.2s 0.3s backwards;
+}

@@ -1,0 +1,57 @@
+/* Her word, handwritten on a dashed line; under it, what is left to write
+   and whether it goes on the picture. */
+
+.reply-word {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* As tall as what she wrote, two lines at least: her whole word in sight
+   (without field-sizing, three lines). */
+.reply-word textarea {
+  width: 100%;
+  resize: none;
+  field-sizing: content;
+  min-height: calc(2lh + 12px);
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(var(--graphite), 0.45);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.reply-word textarea::placeholder {
+  color: rgba(var(--graphite), 0.6);
+}
+.reply-word textarea:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+/* What is left to write, discreet, under the line on the right. */
+.reply-word-left {
+  align-self: flex-end;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.reply-word-left.over {
+  color: var(--accent);
+}
+.reply-word-shown {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.reply-word-shown input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}

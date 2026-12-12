@@ -1,0 +1,303 @@
+/* A case in the grid, in its three looks. */
+
+/* Hover (and press on a phone): opened cards straighten and lift, the
+   envelope hops, a locked ticket lifts, darkens its dashes and rattles its
+   padlock. */
+.polaroid-mini,
+.ticket {
+  transform: rotate(var(--r, 0deg));
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+@media (hover: hover) {
+  .polaroid-mini:hover {
+    z-index: 2;
+    transform: rotate(0deg) translateY(-6px) scale(1.06);
+    box-shadow:
+      0 16px 24px rgba(var(--shadow), 0.3),
+      0 2px 4px rgba(var(--shadow), 0.3);
+  }
+  .envelope.tremble:hover {
+    animation: hop 0.45s ease-in-out infinite alternate;
+  }
+  .envelope:hover .wax {
+    transform: scale(1.1) rotate(-6deg);
+  }
+  .ticket:hover {
+    z-index: 2;
+    transform: rotate(var(--r, 0deg)) translateY(-5px) scale(1.04);
+    background: color-mix(in srgb, var(--card) 85%, transparent);
+    border-color: var(--ink-soft);
+    box-shadow: 0 10px 16px rgba(var(--shadow), 0.18);
+  }
+  .ticket:hover .date svg {
+    animation: rattle 0.6s ease-in-out;
+  }
+}
+.polaroid-mini:active {
+  transform: rotate(0deg) scale(0.97);
+}
+.envelope:active {
+  transform: scale(0.96);
+}
+.ticket .date svg {
+  transform-origin: 50% 20%;
+}
+/* A touch on a locked case: the ticket shakes its head. */
+.ticket:active {
+  animation: nope 0.4s ease-in-out;
+}
+@keyframes nope {
+  0%,
+  100% {
+    transform: rotate(var(--r, 0deg)) translateX(0);
+  }
+  25% {
+    transform: rotate(var(--r, 0deg)) translateX(-5px);
+  }
+  50% {
+    transform: rotate(var(--r, 0deg)) translateX(4px);
+  }
+  75% {
+    transform: rotate(var(--r, 0deg)) translateX(-2px);
+  }
+}
+@keyframes hop {
+  from {
+    transform: rotate(-3deg) translateY(0) scale(1.04);
+  }
+  to {
+    transform: rotate(3deg) translateY(-4px) scale(1.07);
+  }
+}
+@keyframes rattle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-18deg);
+  }
+  40% {
+    transform: rotate(14deg);
+  }
+  60% {
+    transform: rotate(-9deg);
+  }
+  80% {
+    transform: rotate(5deg);
+  }
+}
+
+/* An opened case: a polaroid. */
+.polaroid-mini {
+  position: relative;
+  display: block;
+  height: 112px;
+  padding: 5px 5px 0;
+  background: var(--card);
+  box-shadow:
+    0 7px 14px rgba(var(--shadow), 0.28),
+    0 1px 2px rgba(var(--shadow), 0.3);
+}
+.polaroid-mini .photo {
+  position: relative;
+  display: block;
+  height: 62px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+.polaroid-mini .photo .framed {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  translate: 0 -50%;
+}
+.polaroid-mini .num {
+  left: -7px;
+  top: -9px;
+  transform: rotate(-7deg);
+}
+.polaroid-mini .name {
+  display: block;
+  padding: 4px 1px 0;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+/* Narrow on a phone: a third line for the title, taken on the photo. */
+@media (max-width: 639px) {
+  .polaroid-mini .photo {
+    height: 56px;
+  }
+  .polaroid-mini .name {
+    font-size: 14.5px;
+    line-height: 0.95;
+    -webkit-line-clamp: 3;
+  }
+}
+.polaroid-mini.wide {
+  display: flex;
+  gap: 12px;
+  height: 110px;
+  padding: 7px;
+}
+.polaroid-mini.wide .photo {
+  height: auto;
+  width: 42%;
+  flex: none;
+}
+.polaroid-mini.wide .name {
+  align-self: center;
+  font-size: 28px;
+  padding: 0;
+}
+
+/* A ready case: the opening's envelope, small (drawn.css draws its lines and
+   its flap), its seal on the flap's tip. */
+.envelope {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  height: 112px;
+  padding-bottom: 7px;
+  background: var(--card);
+}
+.envelope .flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 50%;
+}
+.envelope .wax {
+  z-index: 1;
+}
+.envelope .num {
+  z-index: 1;
+  left: -7px;
+  top: -9px;
+  transform: rotate(-7deg);
+}
+.envelope .go {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+}
+@media (max-width: 639px) {
+  .envelope .go {
+    font-size: 17px;
+  }
+}
+/* The last case, low and wide: the words beside the seal. */
+.envelope.wide {
+  justify-content: center;
+  height: 96px;
+  padding: 0;
+}
+.envelope.wide .go {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  font-size: 30px;
+}
+
+@keyframes tremble {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+.tremble {
+  animation: tremble 2.6s ease-in-out infinite;
+}
+
+/* A locked case: a dashed ticket. */
+.ticket {
+  position: relative;
+  isolation: isolate; /* its doodle goes behind its words, not behind it */
+  cursor: pointer; /* the hand too: it reacts, even if it does not open yet */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 112px;
+  border: 2px dashed var(--muted);
+  background: color-mix(in srgb, var(--card) 35%, transparent);
+}
+.ticket .num {
+  font-family: var(--type);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--pencil);
+}
+.ticket .date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+.ticket.wide {
+  height: 96px;
+}
+
+/* An activated case: its countdown stamped in red ink. */
+.ticket.scheduled {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--muted));
+  gap: 6px;
+}
+.ticket .date.small {
+  font-size: 15px;
+  gap: 4px;
+}
+.countdown-stamp {
+  padding: 1px 7px 0;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font-family: var(--type);
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  transform: rotate(-5deg);
+  font-variant-numeric: tabular-nums;
+  mix-blend-mode: var(--print-blend);
+}
+.countdown-stamp.soon {
+  animation: stamp-beat 1s ease-in-out infinite;
+}
+@keyframes stamp-beat {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+  50% {
+    transform: rotate(-5deg) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown-stamp.soon {
+    animation: none;
+  }
+}

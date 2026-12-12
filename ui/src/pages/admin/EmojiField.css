@@ -1,0 +1,76 @@
+/* The gift in the field's corner, and the block of emojis it opens, held to it
+   (CSS anchor positioning): above it when there is no room below. */
+.emoji-control {
+  display: grid;
+  position: relative;
+  anchor-scope: --emojis;
+}
+.field .emoji-control :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding-right: 46px;
+}
+.emoji-toggle {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  anchor-name: --emojis;
+}
+/* Clear of the corner that resizes a message. */
+textarea + .emoji-toggle {
+  top: 2px;
+  bottom: auto;
+}
+.emoji-toggle:hover,
+.emoji-control:has(:popover-open) .emoji-toggle {
+  color: var(--accent);
+}
+
+.emojis {
+  position-anchor: --emojis;
+  position-area: bottom span-left;
+  position-try-fallbacks: flip-block;
+  margin: 6px 0 6px 8px; /* never against the edge of a phone */
+  padding: 10px;
+  overflow: visible;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 10px 24px rgba(var(--shadow), 0.35);
+}
+.emojis:popover-open {
+  display: grid;
+  grid-template-columns: repeat(6, 40px);
+  gap: 2px;
+}
+.emojis button {
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+}
+.emojis button:hover {
+  background: var(--postit);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .emojis button {
+    transition: transform 0.12s;
+  }
+  .emojis button:hover {
+    transform: scale(1.2) rotate(-6deg);
+  }
+}

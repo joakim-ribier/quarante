@@ -1,0 +1,12 @@
+{{if .Recipient}}{{.Recipient}},
+
+{{end}}{{template "souvenir.text.body" .}}
+
+{{template "souvenir.text.link" .}}
+{{if .Sender}}
+{{.Sender}}
+{{end}}
+{{template "text.private" .}}
+{{if .Host}}
+© {{.Host}}
+{{end}}

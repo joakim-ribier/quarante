@@ -1,0 +1,13 @@
+.drag-ghost {
+  position: fixed;
+  z-index: 10;
+  width: 90px;
+  padding: 5px 5px 14px;
+  background: var(--card);
+  transform: translate(-50%, -50%) rotate(-4deg);
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(var(--shadow), 0.45);
+}
+.drag-ghost .framed {
+  width: 100%;
+}

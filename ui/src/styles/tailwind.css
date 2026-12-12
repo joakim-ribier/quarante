@@ -1,0 +1,39 @@
+/* Tailwind, for the shadcn/ui components (src/components/ui): their colours are
+   the notebook's, so they follow its day and its night. Without Tailwind's
+   reset, which would undo the notebook's pages; and not in a layer, or the
+   pages' own rules for a button would win over the components' classes. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+
+/* Nowhere else: the pages' own class names (grid, wide…) are not Tailwind's. */
+@source "../components/ui";
+
+@theme inline {
+  --font-sans: var(--text);
+  --font-hand: var(--hand);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--ink);
+  --color-field: var(--field);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #fff;
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--postit);
+  --color-accent-foreground: var(--ink);
+  --color-border: var(--line);
+  --color-ring: var(--airmail-blue);
+}
+
+/* What the reset did for these components alone. */
+:where([data-slot^="select"], [data-slot^="popover"], [data-slot="calendar"] :is(button, table, th, td)) {
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+  background: none;
+}
+
+/* A list open locks the page's scroll, and Radix widens the body's margin by the
+   scrollbar it thinks gone. Its room is always kept (base.css): the page would
+   jump sideways. Its own rule is !important. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+}

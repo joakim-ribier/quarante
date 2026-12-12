@@ -1,23 +1,63 @@
-# Settings and secrets (make init; .env.*: the one being written while it runs)
+# If you prefer the allow list template instead of the deny list, see community template:
+# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
+#
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Code coverage profiles and other test artifacts
+*.out
+coverage.html
+coverage.txt
+coverage.xml
+*.coverprofile
+profile.cov
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# env file
 .env
+
+# Editor/IDE
+# .idea/
+# .vscode/
+
+# Quarante
+# Front: dependencies and build
+node_modules/
+ui/dist/
+# Local data (data.json holds the secrets, photos/ the gifts)
+data/
+data-demo/
+backups/
+server/data/
+# Built binaries (build/: for the server, make build-linux)
+bin/
+build/
+# macOS
+.DS_Store
+# Claude Code: its worktrees and local settings
+.claude/worktrees/
+.claude/settings.local.json
+# What can be downloaded again (make places)
+/cache/
+# make init, while it runs: the .env being written
 .env.*
 !.env.example
 
-# The app's data, its cache, the backups
-/data/
+# Written by the shared Makefile (mk/)
 /data.*/
-/cache/
-/backups/
 
-# Builds and dependencies
-/build/
+# From the shared Makefile (INSTALL)
 /dist/
-/ui/dist/
-node_modules/
-
-# Claude Code
-.claude/worktrees/
-.claude/settings.local.json
-
-# macOS
-.DS_Store

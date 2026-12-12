@@ -1,0 +1,14 @@
+{{if .Recipient}}{{.Recipient}},
+
+{{end}}{{template "case.text.body" .}}
+
+{{template "case.text.link" .}}
+
+{{.N}} / {{.Total}}
+{{if .Sender}}
+{{.Sender}}
+{{end}}
+{{template "text.private" .}}
+{{if .Host}}
+© {{.Host}}
+{{end}}

@@ -1,0 +1,46 @@
+{{/* Her mails' words in French. The markup around them is the same in
+     every language (../*.html, ../*.txt). */}}
+
+{{define "sender"}}Ton calendrier des 40 ans{{end}}
+{{define "test"}}[Essai] {{end}}
+{{define "day"}}{{if eq .Day 1}}1er{{else}}{{.Day}}{{end}} {{template "month" .Month}} {{.Year}}{{end}}
+{{define "month"}}
+{{- if eq . 1}}janvier
+{{- else if eq . 2}}février
+{{- else if eq . 3}}mars
+{{- else if eq . 4}}avril
+{{- else if eq . 5}}mai
+{{- else if eq . 6}}juin
+{{- else if eq . 7}}juillet
+{{- else if eq . 8}}août
+{{- else if eq . 9}}septembre
+{{- else if eq . 10}}octobre
+{{- else if eq . 11}}novembre
+{{- else}}décembre
+{{- end}}
+{{- end}}
+
+{{/* Every mail: layout.html, and the end of the text. */}}
+{{define "html.to"}}Pour {{.Recipient}}{{end}}
+{{define "html.fallback"}}Le bouton ne marche pas&nbsp;? Ce lien t'ouvre la case&nbsp;:{{end}}
+{{define "html.private"}}{{if .HasKey}}Ce lien n'ouvre tes cases qu'à toi&nbsp;: garde-le pour toi.{{else}}Ce lien marche sur les appareils où tu as déjà ouvert ton calendrier.{{end}}{{end}}
+{{define "text.private"}}{{if .HasKey}}Ce lien n'ouvre tes cases qu'à toi : garde-le pour toi.{{else}}Ce lien marche sur les appareils où tu as déjà ouvert ton calendrier.{{end}}{{end}}
+
+{{/* The case's reminder: case.html, case.txt. */}}
+{{define "case.subject"}}{{if .IsLast}}La dernière case t'attend{{else}}La case {{.N}} t'attend{{end}}{{end}}
+{{define "case.preview"}}Ouvre-la quand tu veux : elle est rien qu'à toi.{{end}}
+{{define "case.action"}}Ouvrir la case{{end}}
+{{define "case.html.title"}}{{if .IsLast}}La dernière case{{else}}La case n°&nbsp;{{.N}}{{end}}<br>t'attend{{end}}
+{{define "case.html.body"}}{{if .IsLast}}La toute dernière des quarante.<br>Elle t'attend derrière son sceau.{{else}}Derrière son sceau, un petit quelque chose<br>rien que pour toi.{{end}}{{end}}
+{{define "case.text.body"}}{{if .IsLast}}La dernière case t'attend : la toute dernière des quarante.{{else}}La case n° {{.N}} t'attend : derrière son sceau, un petit quelque chose rien que pour toi.{{end}}{{end}}
+{{define "case.text.link"}}Ouvre-la ici : {{.URL}}{{end}}
+
+{{/* Her souvenir: souvenir.html, souvenir.txt. */}}
+{{define "souvenir.subject"}}Ton souvenir de la case {{.N}}{{end}}
+{{define "souvenir.preview"}}Ton tirage, à garder, à imprimer, à encadrer.{{end}}
+{{define "souvenir.action"}}Revoir la case{{end}}
+{{define "souvenir.html.title"}}Ton souvenir<br>de la case n°&nbsp;{{.N}}{{end}}
+{{define "souvenir.html.print"}}Tirage {{.N}}&nbsp;/&nbsp;{{.Total}} · {{template "day" .Made}}{{end}}
+{{define "souvenir.html.body"}}À garder, à imprimer, à encadrer&nbsp;:<br>il est aussi en pièce jointe.{{end}}
+{{define "souvenir.text.body"}}Voici ton souvenir de la case n° {{.N}} (tirage {{.N}} / {{.Total}}, {{template "day" .Made}}), en pièce jointe : à garder, à imprimer, à encadrer.{{end}}
+{{define "souvenir.text.link"}}Revoir la case : {{.URL}}{{end}}

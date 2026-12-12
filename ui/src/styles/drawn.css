@@ -1,0 +1,242 @@
+/* The look of her pages, whatever their paper: the notebook's lines drawn
+   by hand. Borders become two pen strokes, slightly apart, wobbled by the
+   SVG filters of PageStyle; the post-it is coloured in with a yellow
+   pencil. Under data-style only, which PageStyle sets on her pages (and
+   the admin's preview of them): the admin's own pages stay as they are. */
+
+/* Two strokes around a box: one firm, one lighter and a little off, as a
+   hand going over its line again. Each box picks its own pair below. */
+[data-style] :is(.ticket, .countdown-stamp) {
+  border-color: transparent;
+}
+[data-style] .ticket::before,
+[data-style] .ticket::after,
+[data-style] .letter::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid var(--pencil);
+  border-radius: 4px 9px 5px 8px;
+}
+[data-style] .ticket::before {
+  inset: 0;
+  filter: url(#sketch-pen);
+}
+[data-style] .ticket::after {
+  inset: 3px -2px -1px 2px;
+  border-width: 1.2px;
+  opacity: 0.55;
+  filter: url(#sketch-pen-2);
+}
+[data-style] .grid > :nth-child(3n) .ticket::before {
+  filter: url(#sketch-pen-3);
+  border-radius: 8px 3px 9px 4px;
+}
+[data-style] .grid > :nth-child(2n) .ticket::after {
+  filter: url(#sketch-pen);
+  inset: -2px 2px 2px -3px;
+}
+
+/* A locked case: its number written by hand. */
+[data-style] .ticket {
+  background: transparent;
+}
+[data-style] .ticket .num {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 38px;
+  color: var(--ink-soft);
+}
+[data-style] .ticket.scheduled::before,
+[data-style] .ticket.scheduled::after {
+  border-color: var(--accent);
+}
+@media (hover: hover) {
+  [data-style] .ticket:hover {
+    border-color: transparent;
+  }
+}
+
+/* Red ink: the countdowns. */
+[data-style] .countdown-stamp {
+  border-color: var(--accent);
+  filter: url(#sketch-pen);
+}
+
+/* The letter: outlined in pencil. */
+[data-style] .letter::after {
+  inset: -4px;
+  border-width: 2px;
+  border-color: var(--ink-soft);
+  border-radius: 3px 7px 4px 6px;
+  opacity: 0.6;
+  filter: url(#sketch-pen-2);
+}
+
+/* The polaroids, drawn by hand as on her keepsake (captureKit): no shadow
+   but a pencil's, hatched along the right and bottom edges; an inked
+   outline; the photo's window drawn round. */
+[data-style] :is(.polaroid-mini, .polaroid, .memory, .env, .envelope) {
+  --hatch-depth: 7px;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  [data-style] .polaroid-mini:hover {
+    box-shadow: none;
+  }
+}
+[data-style] :is(.polaroid-mini, .polaroid, .memory, .env, .envelope)::before,
+[data-style] :is(.polaroid-mini, .polaroid, .memory, .env, .envelope)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+[data-style] :is(.polaroid-mini, .polaroid, .memory, .env, .envelope)::before {
+  inset: var(--hatch-depth) calc(-1 * var(--hatch-depth)) calc(-1 * var(--hatch-depth)) var(--hatch-depth);
+  background: repeating-linear-gradient(-55deg, rgba(var(--graphite), 0.45) 0 1.3px, transparent 1.3px 5px);
+  clip-path: polygon(
+    calc(100% - var(--hatch-depth)) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(100% - var(--hatch-depth)),
+    calc(100% - var(--hatch-depth)) calc(100% - var(--hatch-depth))
+  );
+  filter: url(#sketch-pen-2);
+}
+[data-style] :is(.polaroid-mini, .polaroid, .memory, .env, .envelope)::after {
+  inset: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 3px 7px 4px 6px;
+  filter: url(#sketch-pen);
+}
+[data-style] :is(.polaroid, .memory, .env) {
+  --hatch-depth: 10px;
+}
+[data-style] :is(.polaroid-mini .photo, .polaroid .photo, .memory .framed) {
+  outline: 1.5px solid var(--ink);
+  outline-offset: -1px;
+}
+
+/* The opening's envelope, drawn as the polaroids are (above): its pencil
+   shadow behind it, its ink outline over the pocket and the flap, under
+   the seal (EnvelopeOpening.css draws the rest by hand). */
+[data-style] .env::before {
+  z-index: -1;
+}
+[data-style] .env::after {
+  z-index: 4;
+}
+
+/* An envelope's flap, the opening's and the grid's: its two edges inked, a
+   little in from its fold. */
+[data-style] :is(.env-flap, .envelope .flap) {
+  background:
+    linear-gradient(to top right, transparent calc(50% + 3px), var(--ink) calc(50% + 3px) calc(50% + 5.5px), transparent calc(50% + 5.5px))
+      left / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent calc(50% + 3px), var(--ink) calc(50% + 3px) calc(50% + 5.5px), transparent calc(50% + 5.5px))
+      right / 50% 100% no-repeat,
+    linear-gradient(180deg, var(--env-flap-top), var(--env-flap-bottom));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: url(#sketch-pen);
+}
+
+/* The post-its (the cases waiting): their paper torn by hand,
+   coloured in yellow pencil, outlined in ink. */
+[data-style] .postit {
+  background: transparent;
+  box-shadow: none;
+  isolation: isolate;
+}
+[data-style] .postit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--postit);
+  filter: url(#sketch-pen-3);
+  box-shadow: 0 10px 18px rgba(var(--shadow), 0.2);
+}
+[data-style] .postit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid var(--ink);
+  border-radius: 4px 10px 6px 8px;
+  background: repeating-linear-gradient(-58deg, rgba(201, 164, 58, 0.4) 0 2px, transparent 2px 7px);
+  filter: url(#sketch-pen);
+}
+
+/* The title: "quarante" highlighted in yellow pencil. */
+[data-style] .title-40 .word {
+  position: relative;
+  isolation: isolate;
+}
+[data-style] .title-40 .word::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -8px;
+  right: -10px;
+  bottom: -2px;
+  height: 44%;
+  background: var(--hatch);
+  filter: url(#sketch-pen);
+}
+
+/* The tear-off calendar's pages, outlined in a wobbling pen. */
+[data-style] .tear-off .page::before {
+  filter: url(#sketch-pen);
+}
+
+/* The ink doodles, wobbling like the rest. */
+[data-style] .doodle {
+  filter: url(#sketch-pen);
+}
+
+/* The doodles of the margins (MarginDoodles): beside the page on a
+   computer; on a phone, only those with room, at the page's edge. */
+.margin-doodles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.margin-doodles .doodle {
+  opacity: 0.7;
+  color: var(--ink);
+}
+.margin-doodles .red .doodle {
+  color: var(--accent);
+}
+.margin-doodles .sun .doodle {
+  color: #d9a521;
+}
+.margin-doodles > span {
+  position: absolute;
+}
+.margin-doodles .wide-only {
+  display: none;
+}
+@media (min-width: 820px) {
+  .margin-doodles .wide-only {
+    display: block;
+  }
+}
+.page:has(> .margin-doodles) {
+  position: relative;
+}
+/* On the collage, its photos fill the margins already. */
+.page.on-collage > .margin-doodles {
+  display: none;
+}
+
+/* The filters' own SVG takes no room: inline, it would push the page down
+   by a line. */
+.sketch-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}

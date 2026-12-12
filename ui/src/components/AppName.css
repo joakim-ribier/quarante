@@ -1,0 +1,39 @@
+/* The app's name: sizes in em, so it follows the text around it. */
+.app-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+  font-family: var(--hand);
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.app-name .app-40 {
+  font-size: 1.35em;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  display: inline-block;
+  transform: rotate(-4deg);
+}
+.app-word {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--hand);
+  font-weight: 700;
+}
+.app-word .an {
+  display: inline-block;
+  margin: 0 0.1em;
+  padding: 0 0.1em 0.02em;
+  border: max(1.5px, 0.05em) solid var(--accent);
+  background: color-mix(in srgb, var(--card) 50%, transparent);
+  color: var(--accent);
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 0.54em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  transform: rotate(-6deg) translateY(0.04em);
+}

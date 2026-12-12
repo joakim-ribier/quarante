@@ -1,0 +1,999 @@
+/* The admin: same paper, plainer pages, made for a phone. */
+
+.admin {
+  padding: max(16px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.admin-top .brand {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+}
+.admin-tabs {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+.admin-tabs a {
+  min-height: 44px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  font-family: var(--type);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+}
+.admin-tabs a.active {
+  border-bottom-color: var(--accent);
+}
+/* The moon (or the sun) stays round, however little room is left. */
+.admin-top .round-btn {
+  flex: none;
+}
+/* On a phone the brand shrinks: brand, tabs and "Sortir" keep one line. */
+@media (max-width: 479px) {
+  .admin-top {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .admin-top .brand {
+    font-size: 22px;
+  }
+  .admin-top .round-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .admin-top .btn {
+    padding-inline: 7px;
+  }
+  .admin-tabs {
+    gap: 0;
+  }
+  .admin-tabs a {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  /* Buttons and chips fill their rows, rather than leave them ragged. */
+  .admin :is(.btns, .chips) > * {
+    flex: 1 1 auto;
+  }
+  .admin .settings-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  /* The cases' filters, then their views: each a full row of equal chips. */
+  .admin .case-bar > .chips {
+    flex: 1 1 100%;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+}
+/* A case's head: back, its number, its state; the number keeps its size on a phone. */
+.case-head {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px 12px;
+}
+.case-head .brand {
+  font-size: 34px;
+}
+.case-head .badge {
+  margin-left: auto;
+}
+
+.card {
+  background: var(--card);
+  box-shadow:
+    0 4px 12px rgba(var(--shadow), 0.18),
+    0 1px 2px rgba(var(--shadow), 0.2);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card h2 {
+  margin: 0;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}
+.card .help {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field > span,
+.field > label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.field input,
+.field textarea {
+  font: inherit;
+  font-size: 16px; /* 16 px: iOS does not zoom in */
+  color: var(--ink);
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--field);
+}
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.field .help {
+  font-size: 13px;
+}
+.field input[type="color"] {
+  padding: 4px;
+  width: 88px;
+}
+/* An hour: its two lists as one (TimeField). */
+.field .time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* A day and an hour, as wide as the other fields: one above the other on a
+   phone, side by side on a computer. */
+.field .when {
+  display: grid;
+  gap: 8px;
+}
+.field .when button {
+  width: 100%;
+  min-width: 0;
+}
+.field .when .at {
+  display: none;
+}
+@media (min-width: 640px) {
+  .field .when {
+    grid-template-columns: minmax(max-content, 1fr) auto 1fr;
+    align-items: center;
+  }
+  .field .when .at {
+    display: inline;
+  }
+}
+.field .row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.field .row input[type="email"] {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.field .row input[type="date"],
+.field .row input[type="time"] {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* A chip looks like the small light buttons ("Sortir"); pressed, a post-it. */
+.chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--type);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.chip[aria-pressed="true"],
+.chip.active {
+  border-color: var(--ink);
+  background: var(--postit);
+}
+
+.msg {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.msg.error {
+  background: var(--error-bg);
+  color: var(--error-fg);
+}
+.msg.ok {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.msg.info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+
+/* The list of cases */
+.case-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.case-rows a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 12px;
+  background: var(--card);
+  box-shadow: 0 2px 6px rgba(var(--shadow), 0.15);
+}
+.case-rows .seal {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  font-size: 16px;
+}
+.case-rows .seal.off {
+  background: #b9b2a0;
+}
+.case-rows .what {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.case-rows .title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.case-rows .title.empty {
+  font-weight: 400;
+  color: var(--muted);
+  font-style: italic;
+}
+.case-rows .date {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.case-rows .row-photo {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.badge {
+  flex: none;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-family: var(--type);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--tag);
+  color: var(--pencil);
+}
+.badge.waiting {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.badge.late {
+  background: var(--error-bg);
+  color: var(--error-fg);
+}
+.badge.ready {
+  background: var(--postit);
+  color: var(--ink);
+}
+.badge.open {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* The cases as the calendar's grid: a band of the status's colour on top. */
+.case-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.case-grid .wide {
+  grid-column: 1 / -1;
+}
+@media (min-width: 640px) {
+  .case-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.case-tile {
+  --band: #b9b2a0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 116px;
+  padding: 6px 6px 0;
+  background: var(--card);
+  border-top: 6px solid var(--band);
+  box-shadow: 0 2px 6px rgba(var(--shadow), 0.18);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    opacity 0.15s;
+}
+.case-grid .wide .case-tile {
+  height: 84px;
+}
+@media (hover: hover) {
+  .case-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(var(--shadow), 0.25);
+  }
+}
+.case-tile.empty {
+  background: transparent;
+  box-shadow: none;
+  border-top-color: transparent;
+  outline: 2px dashed var(--line);
+  outline-offset: -2px;
+}
+.case-tile.dimmed {
+  opacity: 0.25;
+}
+/* A gift held over the cases (useGiftDrag): where it comes from, where it may
+   go, and the activated ones, which keep theirs. */
+.case-tile.held,
+.case-rows a.held {
+  opacity: 0.35;
+}
+.case-tile.fixed,
+.case-rows a.fixed {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+.case-tile.drop-here,
+.case-rows a.drop-here {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+/* The two exchanging their gifts, when the server is slow to answer: the
+   buttons' wheel (base.css), larger. Nothing at first, it would flicker. */
+.case-tile[aria-busy="true"],
+.case-rows a[aria-busy="true"] {
+  position: relative;
+}
+.case-tile[aria-busy="true"]::after,
+.case-rows a[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 34px;
+  height: 34px;
+  border: 4px solid var(--accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation:
+    busy-spin 0.7s linear infinite,
+    busy-appear 0.2s 0.3s backwards;
+}
+.case-tile[aria-busy="true"] > *,
+.case-rows a[aria-busy="true"] > * {
+  opacity: 0.3;
+  transition: opacity 0.2s 0.3s;
+}
+.drag-ghost .held-title,
+.drag-ghost .held-hint {
+  display: block;
+  text-align: center;
+}
+.drag-ghost .held-title {
+  padding-top: 5px;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+}
+.drag-ghost .held-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--accent);
+}
+/* A finger scrolls the page: it moves a gift from its case's own page. */
+@media (pointer: coarse) {
+  .drag-help {
+    display: none;
+  }
+}
+.move-row {
+  flex-wrap: nowrap;
+}
+/* "Sans date", under the month (DateField). */
+.date-none {
+  padding: 0 12px 12px;
+}
+.case-tile .tile-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  opacity: 0.35;
+}
+.case-tile .tile-n,
+.case-tile .tile-title,
+.case-tile .tile-when {
+  position: relative;
+}
+/* She replied: a heart in the corner, full if she sent one. */
+.case-tile .tile-reply {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--type);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--accent);
+}
+/* It has its message: a letter in the other corner. */
+.case-tile .tile-letter {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  line-height: 0;
+  opacity: 0.7;
+}
+
+.reply-view h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reply-view blockquote {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--postit);
+  transform: rotate(-0.6deg);
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  white-space: pre-line;
+}
+.reply-view .reply-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 4px 0;
+}
+/* Her souvenir, whole, at a reading size. */
+.reply-view .reply-souvenir {
+  display: block;
+  width: min(100%, 420px);
+}
+.reply-view .reply-souvenir img {
+  display: block;
+  width: 100%;
+  box-shadow: 0 6px 18px rgba(var(--shadow), 0.3);
+}
+.reply-view .memory-polaroid {
+  padding-bottom: 16px;
+  transform: rotate(2deg);
+}
+.reply-view .memory-polaroid:nth-child(2) {
+  transform: rotate(-2deg);
+}
+/* The title: two short lines at most, cut with an ellipsis. */
+.case-tile .tile-title {
+  max-width: 100%;
+  text-align: center;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.case-tile .tile-n {
+  font-family: var(--type);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink);
+}
+.case-tile .tile-when {
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+.case-tile .countdown-stamp {
+  font-size: 14px;
+}
+.status-todo {
+  --band: #b9b2a0;
+}
+.status-late {
+  --band: #c4402f;
+}
+.status-waiting {
+  --band: #3d6bb3;
+}
+.status-ready {
+  --band: #e8b923;
+}
+.status-open {
+  --band: #2f8a55;
+}
+
+.case-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.case-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.case-legend li::before {
+  content: "";
+  width: 14px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--band);
+}
+
+/* Photo */
+.photo-box {
+  width: min(320px, 100%);
+  margin: 0 auto;
+  padding: 28px 16px;
+  background-size: cover;
+  background-position: center;
+  border: 1.5px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.photo-box.filled {
+  border: 0;
+}
+.memory-polaroid.case-photo {
+  width: min(240px, 100%);
+  margin: 0 auto;
+}
+.case-photo .memory-words-band {
+  height: 30px;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.cropper {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #1b1d29;
+  display: flex;
+  flex-direction: column;
+}
+.cropper .area {
+  position: relative;
+  flex: 1;
+}
+.cropper .tools {
+  padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--paper);
+}
+.cropper input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Over the case's sheet (Sheet.css), always at hand. */
+/* The bar keeps one line, of a known height: her case's sheet opens
+   below it (Sheet.css). */
+:root:has(.preview-banner) {
+  --preview-bar: 52px;
+}
+.preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--preview-bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--postit);
+  font-size: 14px;
+}
+
+/* The notebook's title and its post-it in the middle of the screen, the
+   copyright still at the bottom. */
+.login {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+}
+.login-sheet {
+  position: relative;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.login-sheet > :not(.workbench) {
+  position: relative;
+  z-index: 1;
+}
+.login-note {
+  margin: 4px 0 30px;
+  font-family: var(--hand);
+  font-size: 26px;
+  color: var(--ink-soft);
+  transform: rotate(-1deg);
+}
+/* The password on a post-it (its paper: base.css). */
+.login-postit {
+  z-index: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 24px 24px;
+}
+.login-postit .field > span {
+  font-family: var(--hand);
+  font-size: 24px;
+  font-weight: 700;
+}
+.login-postit .field input {
+  border: 2px solid var(--ink);
+  background: var(--card);
+}
+.login > .copyright {
+  margin-top: 0;
+}
+
+.preview-banner .link-btn {
+  min-height: 36px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+}
+@media (max-width: 479px) {
+  .preview-banner .note-more {
+    display: none;
+  }
+}
+
+.back {
+  align-self: flex-start;
+}
+.case-nav-admin {
+  justify-content: space-between;
+}
+
+/* The collage's photos, in the settings */
+.memories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+.memories li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* On hover: the polaroid at its size on the collage, over its tile. */
+.memories .memory-zoom {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+/* A memory as a polaroid: in the list, a button to frame it. */
+.memory-polaroid {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 6px 6px 4px;
+  border: 0;
+  background: var(--card);
+  box-shadow: 0 2px 6px rgba(var(--shadow), 0.25);
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+@media (hover: hover) {
+  .memory-polaroid:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 6px 14px rgba(var(--shadow), 0.3);
+  }
+}
+.memory-polaroid.selected {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.memory-polaroid .framed {
+  width: 100%;
+}
+.memory-words-band {
+  display: block;
+  height: 22px;
+  padding: 0 2px;
+  text-align: center;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.memory-words-band.missing {
+  font-weight: 500;
+  color: var(--ink-soft);
+  opacity: 0.55;
+}
+/* minmax(0, …): the two fields share a phone's width instead of overflowing it. */
+.memory-words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.memory-words input {
+  width: 100%;
+}
+.memory-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--type);
+  letter-spacing: 0.06em;
+}
+.memory-nav .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 8px 0;
+}
+
+/* The day the photo was taken, and its month to write in one click. */
+.frame-editor .taken {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.frame-editor .taken .link {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Asking before what cannot be undone. */
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.confirm h2 {
+  margin: 0;
+}
+.confirm .help {
+  margin: 0;
+}
+.memories-filter {
+  margin-bottom: 12px;
+}
+
+/* The originals: photos still missing theirs, and the pairs found. */
+.originals h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+}
+.originals-grid {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+.originals-grid li {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.originals-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--paper);
+}
+.originals-pairs {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.originals-pairs label {
+  display: grid;
+  grid-template-columns: auto 64px 64px 1fr;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.originals-pairs img,
+.originals-noview {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--paper);
+}
+.originals-noview {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.originals-pairs span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.originals-pairs small {
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+/* The catalogue of drawings, as polaroids to take one from (DrawingPicker). */
+.drawings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.drawings-head h2 {
+  margin: 0;
+}
+.drawings {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 18px 14px;
+}
+.drawings .memory-polaroid {
+  width: 100%;
+}
+.drawings img {
+  display: block;
+  width: 100%;
+}
+/* While one is sent: the others step back. */
+.drawings .memory-polaroid:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.drawings .memory-polaroid.selected:disabled {
+  opacity: 1;
+}
+/* The bar says it: no wheel under its name. */
+.drawings .memory-polaroid[aria-busy="true"]::after {
+  display: none;
+}
+/* In sight wherever the catalogue is scrolled. */
+.drawings-state:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 12px -16px 0;
+  padding: 10px 16px;
+  background: var(--card);
+}

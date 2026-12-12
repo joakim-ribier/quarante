@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1309.5" viewBox="0 0 920 873">
+<defs>
+<pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+<circle cx="15" cy="15" r="1.7" fill="#3c321e" opacity="0.22"/>
+</pattern>
+<radialGradient id="light" r="0.75">
+<stop offset="0" stop-color="#f7f1e3"/>
+<stop offset="1" stop-color="#e9dec8"/>
+</radialGradient>
+<filter id="hand" x="-5%" y="-5%" width="112%" height="112%">
+<feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feDropShadow in="d" dx="11" dy="10" stdDeviation="0" flood-color="#3c321e" flood-opacity="0.17"/>
+</filter>
+</defs>
+<rect width="100%" height="100%" fill="url(#light)"/>
+<rect width="100%" height="100%" fill="url(#dots)"/>
+<g stroke="#23283f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M56.0 342.8C44.0 332.0 28.4 322.4 32.0 309.2C35.4 296.5 50.7 297.2 56.0 310.9C61.3 297.2 76.6 296.5 80.0 309.2C83.6 322.4 68.0 332.0 56.0 342.8Z" fill="#c4402f"/>
+<path d="M862.0 129.0C852.0 120.0 839.0 112.0 842.0 101.0C844.8 90.4 857.6 91.0 862.0 102.4C866.4 91.0 879.2 90.4 882.0 101.0C885.0 112.0 872.0 120.0 862.0 129.0Z" fill="#f2cf66"/>
+<path d="M872.0 579.0C862.0 570.0 849.0 562.0 852.0 551.0C854.8 540.4 867.6 541.0 872.0 552.4C876.4 541.0 889.2 540.4 892.0 551.0C895.0 562.0 882.0 570.0 872.0 579.0Z" fill="#f4b6c2"/>
+<path d="M46.0 707.1C37.0 699.0 25.3 691.8 28.0 681.9C30.5 672.4 42.0 672.9 46.0 683.2C50.0 672.9 61.5 672.4 64.0 681.9C66.7 691.8 55.0 699.0 46.0 707.1Z" fill="#9fd3c1"/>
+<path d="M89 150h30M104 135v30M93 139l22 22M115 139l-22 22" stroke="#f2cf66" stroke-width="5" fill="none"/>
+<path d="M861 290h30M876 275v30M865 279l22 22M887 279l-22 22" stroke="#9fd3c1" stroke-width="5" fill="none"/>
+<path d="M791 770h30M806 755v30M795 759l22 22M817 759l-22 22" stroke="#a9c4ea" stroke-width="5" fill="none"/>
+<path d="M105 800h30M120 785v30M109 789l22 22M131 789l-22 22" stroke="#f4b6c2" stroke-width="5" fill="none"/>
+<g transform="rotate(30 44 500)">
+<path d="M24 506c4 -22 18 -14 20 -6s16 16 20 -6" stroke="#a9c4ea" stroke-width="7" fill="none"/>
+</g>
+<g transform="rotate(-70 880 425)">
+<path d="M860 431c4 -22 18 -14 20 -6s16 16 20 -6" stroke="#c4402f" stroke-width="7" fill="none"/>
+</g>
+<g transform="rotate(10 200 70)">
+<path d="M180 76c4 -22 18 -14 20 -6s16 16 20 -6" stroke="#9fd3c1" stroke-width="7" fill="none"/>
+</g>
+<g transform="rotate(60 700 66)">
+<path d="M680 72c4 -22 18 -14 20 -6s16 16 20 -6" stroke="#f2cf66" stroke-width="7" fill="none"/>
+</g>
+</g>
+<g filter="url(#hand)" stroke="#23283f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150 262q160 -140 410 -76" fill="none" stroke-dasharray="4 22" stroke-width="8"/>
+<path d="M596 178l206 -88l-78 176l-40 -62z" fill="#fffdf7"/>
+<path d="M684 204l118 -114l-146 92l4 66z" fill="#a9c4ea"/>
+<path d="M366 344v-54q0 -30 30 -30h128q30 0 30 30v54" fill="none" stroke="#7a4a2e" stroke-width="20"/>
+<path d="M366 344v-54q0 -30 30 -30h128q30 0 30 30v54" fill="none"/>
+<rect x="176" y="338" width="568" height="396" rx="34" fill="#f2cf66"/>
+<path d="M256 338h54v396h-54zM610 338h54v396h-54z" fill="#b9743f"/>
+<rect x="252" y="452" width="62" height="48" rx="8" fill="#fffdf7"/>
+<rect x="606" y="452" width="62" height="48" rx="8" fill="#fffdf7"/>
+<g transform="rotate(-12 406 452)">
+<circle cx="406" cy="462" r="54" fill="#a9c4ea"/>
+<path d="M370 478q20 -44 36 -14q18 -28 36 14z" fill="#fffdf7"/>
+</g>
+<g transform="rotate(8 522 470)">
+<rect x="474" y="430" width="96" height="70" rx="6" fill="#fffdf7"/>
+<path d="M474 430h32v70h-32z" fill="#a9c4ea"/>
+<path d="M538 430h32v70h-32z" fill="#c4402f"/>
+</g>
+<path d="M462.0 671.3C435.0 647.0 399.9 625.4 408.0 595.7C415.6 567.1 450.1 568.7 462.0 599.5C473.9 568.7 508.4 567.1 516.0 595.7C524.1 625.4 489.0 647.0 462.0 671.3Z" fill="#c4402f"/>
+<path d="M680 720L702.5 660M688.3333333333334 720L710.8333333333334 666.6666666666666M696.6666666666666 720L719.1666666666666 673.3333333333334M705 720L727.5 680M713.3333333333334 720L735.8333333333334 686.6666666666666M721.6666666666666 720L744.1666666666666 693.3333333333334" fill="none" stroke="#23283f" stroke-width="3.5" opacity="0.3"/>
+<rect x="206" y="730" width="50" height="26" rx="8" fill="#23283f"/>
+<rect x="664" y="730" width="50" height="26" rx="8" fill="#23283f"/>
+</g>
+</svg>

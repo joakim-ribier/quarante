@@ -1,0 +1,47 @@
+.progress-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* In a window, above what it sends. */
+.modal-body > .progress-bar {
+  margin-bottom: 18px;
+}
+.bar-text {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--type);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.bar-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(var(--shadow), 0.12);
+  box-shadow: inset 0 1px 2px rgba(var(--shadow), 0.2);
+}
+/* The accent, striped, the stripes running while it sends. */
+.bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.25s ease-out;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 8px, transparent 8px 16px) 0 0 / 22.6px 22.6px,
+    var(--accent);
+  animation: bar-run 0.8s linear infinite;
+}
+@keyframes bar-run {
+  to {
+    background-position:
+      22.6px 0,
+      0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    animation: none;
+  }
+}

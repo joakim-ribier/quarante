@@ -1,0 +1,513 @@
+/* Ink doodles, the hand-written note, and the keepsakes under the header. */
+
+.doodle {
+  flex: none;
+  color: var(--ink);
+  opacity: 0.55;
+}
+
+/* Behind a locked case's number and date, which stay readable over it. */
+.case-doodle {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  margin: auto;
+  height: 74px;
+  width: min(74px, 94%);
+  fill: none;
+  stroke: rgb(var(--graphite));
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.32;
+}
+
+.hand-note {
+  margin: -8px 0 -12px;
+  padding-left: 6px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.05;
+  color: var(--ink-soft);
+  transform: rotate(-1.5deg);
+}
+.hand-note span {
+  max-width: 290px;
+}
+.hand-note-arrow {
+  transform: translateY(16px) rotate(18deg);
+}
+.hand-note {
+  position: relative;
+}
+.earrings {
+  position: absolute;
+  /* Left of the bill, which comes down this far. */
+  right: 104px;
+  top: 50%;
+  translate: 0 -50%;
+  filter: drop-shadow(0 2px 2px rgba(var(--shadow), 0.3));
+  pointer-events: none;
+}
+
+/* The gift's tag (GiftTag): cardboard, two corners cut, a hole for its string.
+   Its colours are the cardboard's, by day and at night, as the cinema
+   ticket's. */
+.gift-tag {
+  position: relative;
+  /* Pulled in: lower, the title would run over the bill. */
+  margin: -12px 0 -14px 10px;
+  transform: rotate(-3.5deg);
+  /* Here and not on the card: the shadow goes round its cut corners. */
+  filter: drop-shadow(0 3px 4px rgba(var(--shadow), 0.28));
+}
+.tag-card {
+  position: relative;
+  padding: 4px 14px 6px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: 280px;
+  color: #3b2a14;
+  background:
+    radial-gradient(circle at 23px 50%, #f6ead2 5.5px, #a67c45 5.5px 8.5px, transparent 9px),
+    repeating-linear-gradient(93deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 4px), #d8b581;
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+.tag-for {
+  font-family: var(--hand);
+  font-weight: 700;
+  padding-right: 6px; /* its last letter leans out */
+  font-size: 28px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tag-date {
+  font-family: var(--type);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tag-string {
+  position: absolute;
+  left: -22px;
+  top: calc(50% - 40px);
+  pointer-events: none;
+}
+.ink-blot {
+  position: absolute;
+  right: -40px;
+  bottom: -26px;
+  color: #2b3157;
+  opacity: 0.88;
+  pointer-events: none;
+}
+[data-theme="dark"] .ink-blot {
+  color: #56639a;
+}
+
+.keepsakes {
+  position: absolute;
+  z-index: 0;
+  top: -30px;
+  right: -62px;
+  width: 220px;
+  height: 170px;
+  pointer-events: none;
+}
+.cinema-ticket {
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  transform: rotate(14deg);
+  filter: drop-shadow(0 3px 4px rgba(var(--shadow), 0.22));
+}
+/* Small on a phone, between the cinema ticket and the title; on a computer,
+   between the tag and the ticket. */
+.paper-plane {
+  position: absolute;
+  top: 82px;
+  right: 92px;
+  width: 110px;
+  height: auto;
+}
+.paper-plane .plane {
+  filter: drop-shadow(0 4px 3px rgba(var(--shadow), 0.3));
+}
+@media (min-width: 640px) {
+  .paper-plane {
+    top: 14px;
+    right: 190px;
+    width: 200px;
+  }
+}
+/* The rose lies along the bill, its stem slipped under it. */
+.rose {
+  position: absolute;
+  top: 186px;
+  right: 146px;
+  transform: rotate(-30deg);
+  filter: drop-shadow(0 3px 3px rgba(var(--shadow), 0.3));
+}
+/* The bill lies under the subtitle's right side. */
+.restaurant-bill {
+  position: absolute;
+  top: 172px;
+  right: 34px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 3px 4px rgba(var(--shadow), 0.2));
+}
+
+/* Without a subtitle, the cases come up to where they lie. */
+.cal-header:not(:has(> p)) :is(.restaurant-bill, .rose) {
+  display: none;
+}
+
+/* The collage: polaroids piled over the whole window, fixed behind the
+   page. The calendar lies on them as an opaque sheet (calendar.css). */
+.collage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.collage .memory {
+  position: absolute;
+}
+/* Its photos come in quietly: a wheel in each would turn all around her page. */
+.collage .framed.loading::after {
+  display: none;
+}
+.memory {
+  width: 170px;
+  margin: 0;
+  padding: 9px 9px 30px;
+  background: var(--card);
+  box-shadow:
+    0 8px 16px rgba(var(--shadow), 0.25),
+    0 1px 2px rgba(var(--shadow), 0.3);
+  transform: rotate(var(--r));
+}
+.memory .tape {
+  top: -9px;
+  width: 56px;
+  margin-left: -28px;
+  height: 18px;
+}
+.memory .framed {
+  width: 100%;
+}
+/* The words on the polaroid's bottom band, by hand, on one line. */
+.memory {
+  position: relative;
+}
+.memory figcaption {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 5px;
+  /* As wide as its words, written from the first one (memory-words), and the
+     room their slanted ends take. */
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 12px);
+  margin-inline: auto;
+  padding-inline: 4px;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 22px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A photo arriving: a pencil goes round its card then its window, the photo
+   comes up inside, and its words are written. --drawn is how far round the
+   pencil is. */
+@property --drawn {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+.memory.arriving {
+  animation: memory-card 0.3s 0.5s backwards;
+}
+.memory.arriving::after,
+.memory.arriving .framed {
+  mask-image: conic-gradient(from -45deg, #000 var(--drawn), transparent 0);
+}
+.memory.arriving::after {
+  animation: pencil-round 0.55s ease-in-out backwards;
+}
+.memory.arriving .framed {
+  animation:
+    pencil-round 0.45s 0.3s ease-in-out backwards,
+    memory-card 0.25s 0.75s backwards;
+}
+.memory.arriving .framed img {
+  animation: memory-photo 0.5s 0.75s ease-out backwards;
+}
+.memory.arriving::before,
+.memory.arriving .tape {
+  animation: memory-fade 0.25s 0.8s backwards;
+}
+.memory.arriving figcaption {
+  animation: memory-words 0.6s 0.75s linear backwards;
+}
+@keyframes pencil-round {
+  from {
+    --drawn: 0%;
+  }
+}
+@keyframes memory-card {
+  from {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+@keyframes memory-photo {
+  from {
+    opacity: 0;
+    filter: grayscale(1) blur(3px);
+  }
+}
+@keyframes memory-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes memory-words {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The pile of memories (MemoryPile): bigger polaroids; the top one slides out of
+   the screen, which cuts it (.sheet-scroll). A touch beside the pile closes
+   it. */
+.sheet-body > .memory-pile-wrap {
+  pointer-events: none;
+}
+.memory-pile-wrap > * {
+  pointer-events: auto;
+}
+.memory-pile-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+  padding-block: 40px;
+}
+.memory-pile {
+  display: grid;
+  width: min(290px, 76vw);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.memory-pile .memory {
+  grid-area: 1 / 1;
+  width: 100%;
+  padding: 12px 12px 42px;
+  /* Each on a layer of its own: its pencil lines are drawn once, not at each
+     step of its way. */
+  will-change: translate, rotate, scale;
+  transition: scale 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.memory-pile .thrown {
+  pointer-events: none;
+}
+/* Those under come forward as the top one slides (--forward, 0 to 1). */
+.memory-pile .under-1 {
+  scale: calc(0.94 + 0.06 * var(--forward, 0));
+}
+.memory-pile .under-2 {
+  scale: calc(0.88 + 0.06 * var(--forward, 0));
+}
+.memory-pile.held .memory {
+  transition: none;
+}
+.memory-pile .memory figcaption {
+  bottom: 7px;
+  font-size: 23px;
+  line-height: 30px;
+}
+/* The first one is drawn on the bare paper; the others then come under it. */
+.memory-pile.starting .under {
+  animation: memory-fade 0.3s 1.4s backwards;
+}
+@media (min-width: 700px) {
+  .memory-pile {
+    width: min(400px, 52vh);
+  }
+}
+.pile-next {
+  min-height: 44px;
+  padding: 0 16px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--type);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-dim);
+  text-shadow: 0 1px 4px rgba(var(--shadow), 0.6);
+}
+
+/* A page laid on the collage (CollagePage). */
+.collage-wrap {
+  position: relative;
+}
+
+/* Over the collage, the page is the same paper as the table, flat: opaque,
+   so the page stays readable, its edges fading into the photos.
+   700 px: COLLAGE_MIN_WIDTH. */
+@media (min-width: 700px) {
+  .page.on-collage {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(var(--graphite), 0.22) 1.1px, transparent 1.4px);
+    background-size: 20px 20px;
+  }
+  /* The fade: paper beyond each side, from opaque to clear, under the
+     page's content (the calendar's ticket overhangs). */
+  .page.on-collage::before,
+  .page.on-collage::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    width: 48px;
+    pointer-events: none;
+  }
+  .page.on-collage::before {
+    right: 100%;
+    background: linear-gradient(to left, var(--paper), transparent);
+  }
+  .page.on-collage::after {
+    left: 100%;
+    background: linear-gradient(to right, var(--paper), transparent);
+  }
+}
+
+/* The kiss, pressed on the paper beside the signature. */
+.kiss {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  translate: 0 -40%;
+  transform: rotate(-14deg);
+  opacity: 0.8;
+  mix-blend-mode: var(--print-blend);
+  pointer-events: none;
+}
+
+/* On a phone, smaller: the bill slips out of the page, less so on a wider
+   one, the rose beside it, and the earrings after the note's arrow. The words
+   leave them room. */
+@media (max-width: 639px) {
+  .keepsakes {
+    --slip: clamp(0px, (100vw - 360px) * 0.6, 64px);
+  }
+  .restaurant-bill {
+    top: 168px;
+    right: calc(4px + var(--slip));
+    transform: rotate(-9deg) scale(0.68);
+    transform-origin: top right;
+  }
+  .rose {
+    top: 176px;
+    right: calc(88px + var(--slip));
+    transform: rotate(-30deg) scale(0.6);
+    transform-origin: top right;
+  }
+  .cal-header .keepsakes ~ p {
+    max-width: min(310px, 100% - 48px);
+  }
+  .hand-note {
+    padding-right: 42px;
+  }
+  .earrings {
+    right: -14px;
+    width: 58px;
+    height: 53px;
+  }
+}
+
+/* The tools around the admin's way in (Workbench): around the login's sheet on
+   a wide screen; narrower (a phone, a tablet), the spool over the title and
+   the scissors and the pencil by the post-it. */
+.workbench {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.workbench svg {
+  position: absolute;
+  filter: drop-shadow(0 3px 4px rgba(var(--shadow), 0.25));
+}
+.wb-spool {
+  top: -10px;
+  right: -170px;
+  transform: rotate(8deg);
+}
+.wb-list {
+  top: 250px;
+  left: -200px;
+  transform: rotate(-9deg);
+}
+.wb-tape {
+  top: 160px;
+  right: -150px;
+  transform: rotate(-12deg);
+}
+.wb-pencil {
+  bottom: -40px;
+  left: 30px;
+  transform: rotate(-4deg);
+}
+.wb-scissors {
+  z-index: 2;
+  bottom: -26px;
+  right: -96px;
+  transform: rotate(-24deg);
+}
+@media (max-width: 999px) {
+  .wb-list,
+  .wb-tape {
+    display: none;
+  }
+  .wb-spool {
+    top: -96px;
+    right: 0;
+    transform: rotate(8deg) scale(0.7);
+    transform-origin: top right;
+  }
+  .wb-scissors {
+    bottom: -38px;
+    right: -8px;
+    transform: rotate(-24deg) scale(0.7);
+  }
+  .wb-pencil {
+    bottom: -44px;
+    left: 0;
+    transform: rotate(-4deg) scale(0.8);
+    transform-origin: left center;
+  }
+}
