@@ -7,6 +7,8 @@
 [![Checks](https://github.com/joakim-ribier/quarante/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/joakim-ribier/quarante/actions/workflows/checks.yml)
 [![Latest](https://github.com/joakim-ribier/quarante/actions/workflows/latest.yml/badge.svg?branch=main)](https://github.com/joakim-ribier/quarante/releases/tag/latest)
 
+📖 **[Documentation](https://joakim-ribier.github.io/quarante/en/)** ([en français](https://joakim-ribier.github.io/quarante/)): every screen, installation, configuration, backups.
+
 "40 quarANte": a birthday calendar of 40 gift boxes, for a single person. She opens it through
 a secret link, and discovers each gift on its day. Whoever gives them fills the boxes from
 `/admin`, sets their dates and activates them: a box opens only once both are done.
