@@ -10,12 +10,10 @@
 import type { FramedPhoto } from "../../api/types";
 import { useArrivals } from "../../hooks/useArrivals";
 import { useViewport } from "../../hooks/useViewport";
+import { COLLAGE_MIN_WIDTH } from "../../lib/look";
 import { visitOrder, visitRanks } from "../../lib/shuffle";
 import { MemoryPolaroid } from "./MemoryPolaroid";
 import "./decor.css";
-
-/** Below this width there is no room around the page (see calendar.css). */
-const COLLAGE_MIN_WIDTH = 700;
 
 /** Half the calendar sheet's width (.page's max-width). */
 const SHEET_HALF = 300;

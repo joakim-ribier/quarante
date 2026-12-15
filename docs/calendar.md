@@ -72,6 +72,10 @@ Sur ordinateur, si le fond « Pêle-mêle » est choisi, tes photos entourent le
 polaroïds, chacune à sa place. Sur tout écran, le bouton en bas à gauche les ouvre en pile, à
 feuilleter une à une.
 
+Sur ordinateur, elle peut aussi prendre ce tas à la souris et le lancer sur la page : les photos
+s'éparpillent en vrac par-dessus le calendrier. Elle les prend, les pousse, les lance ; un clic en
+montre une en grand. La croix ou Échap les range dans leur tas. Ses souvenirs se lancent de même.
+
 <div class="shot-narrow" markdown="1">
 ![La pile de photos souvenirs ouverte sur téléphone]({{ '/assets/images/fr/memories.png' | relative_url }})
 </div>

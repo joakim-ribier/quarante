@@ -1,13 +1,16 @@
 // Two little polaroids in the corner of the window lead to her memories
-// (MemoriesView).
+// (MemoriesView); dragged onto the page, they spread there (usePileThrow).
 
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { usePileThrow } from "../../hooks/usePileThrow";
+import type { Point } from "../../lib/table";
 
-export function MemoriesButton() {
+export function MemoriesButton({ onThrow }: { onThrow: (at: Point, speed: Point) => void }) {
   const { t } = useTranslation("visitor");
+  const thrown = usePileThrow(onThrow);
   return (
-    <Link to="/memories" className="round-btn memories-btn" aria-label={t("memoryPile.label")}>
+    <Link to="/memories" className="round-btn memories-btn" aria-label={t("memoryPile.label")} title={t("memoryPile.hint")} {...thrown}>
       {/* In the day's colours at night too: on white paper, they show on the dark. */}
       <svg data-theme="notebook" width="46" height="46" viewBox="0 0 58 58" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
         <g transform="rotate(13 33 30)">

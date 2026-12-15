@@ -3,6 +3,10 @@
 
 import { isLastCase } from "./app";
 
+/** Below this width there is no room around the page (see calendar.css):
+ *  no collage, nor photos thrown on the table (usePileThrow). */
+export const COLLAGE_MIN_WIDTH = 700;
+
 const TILTS = [-2.2, 1.6, -1.2, 2.4, -1.8, 1.1];
 const TAPES = ["#9fd3c1", "#f4b6c2", "#f2cf66", "#a9c4ea"];
 /** The stand-in photos' gradients: three colours, top left to bottom right. */

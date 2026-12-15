@@ -1,0 +1,128 @@
+/* Her photos thrown on the table (Table), over the calendar dimmed as under
+   a sheet (Sheet.css). */
+
+html.table-open {
+  overflow: hidden;
+}
+.table {
+  position: fixed;
+  inset: var(--preview-bar, 0px) 0 0;
+  z-index: 30;
+  overflow: hidden;
+  user-select: none;
+}
+.table-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--shadow), 0.42);
+  backdrop-filter: blur(3px);
+  animation: table-in 0.3s ease-out both;
+}
+/* A layer of their own: the one taken last goes over the others, under the
+   rest. */
+.table-photos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+/* Placed by its middle (Table sets translate and rotate). */
+.table-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  will-change: translate, rotate;
+}
+.table-photo .memory {
+  transition:
+    scale 0.15s ease-out,
+    box-shadow 0.15s ease-out;
+}
+/* Lifted off the table while in hand. */
+.table-photo.held {
+  cursor: grabbing;
+}
+.table-photo.held .memory {
+  scale: 1.05;
+  box-shadow:
+    0 18px 30px rgba(var(--shadow), 0.35),
+    0 2px 4px rgba(var(--shadow), 0.3);
+}
+.table .memory.kept {
+  padding: 0;
+}
+.table-hint {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  margin: 0;
+  padding: 6px 14px;
+  background: var(--card);
+  box-shadow: 0 3px 8px rgba(var(--shadow), 0.28);
+  font-family: var(--type);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  pointer-events: none;
+  animation: table-in 0.3s 0.6s ease-out both;
+}
+.table .sheet-close {
+  z-index: 3;
+}
+/* One on its own, big and whole; a click puts it back down. */
+.table-big {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: rgba(var(--shadow), 0.35);
+  cursor: zoom-out;
+  animation: table-in 0.2s ease-out both;
+}
+.table-big .memory {
+  width: min(460px, 62vh);
+  padding: 14px 14px 48px;
+  animation: table-big 0.25s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.table-big .memory.kept {
+  width: min(520px, 64vh);
+  padding: 0;
+}
+.table-big .memory figcaption {
+  bottom: 9px;
+  font-size: 26px;
+  line-height: 32px;
+}
+/* Tidied: what is not a photo fades as they fly back. */
+.table.leaving :is(.table-backdrop, .table-hint, .sheet-close) {
+  animation: table-out 0.3s 0.15s ease-in forwards;
+}
+@keyframes table-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes table-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes table-big {
+  from {
+    scale: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .table,
+  .table * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

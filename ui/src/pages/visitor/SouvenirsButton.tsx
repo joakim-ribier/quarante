@@ -1,11 +1,20 @@
 // A little souvenir card above her memories' button leads to her souvenirs
-// (SouvenirsView). Greyed while she has made none: it says they will come.
+// (SouvenirsView); dragged onto the page, they spread there (usePileThrow).
+// Greyed while she has made none: it says they will come.
 
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { usePileThrow } from "../../hooks/usePileThrow";
+import type { Point } from "../../lib/table";
 
-export function SouvenirsButton({ count }: { count: number }) {
+interface Props {
+  count: number;
+  onThrow: (at: Point, speed: Point) => void;
+}
+
+export function SouvenirsButton({ count, onThrow }: Props) {
   const { t } = useTranslation("visitor");
+  const thrown = usePileThrow(onThrow);
   const icon = (
     // In the day's colours at night too, as the memories' button.
     <svg data-theme="notebook" width="44" height="44" viewBox="0 0 58 58" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
@@ -26,7 +35,13 @@ export function SouvenirsButton({ count }: { count: number }) {
     );
   }
   return (
-    <Link to="/souvenirs" className="round-btn souvenirs-btn" aria-label={t("souvenirPile.label")}>
+    <Link
+      to="/souvenirs"
+      className="round-btn souvenirs-btn"
+      aria-label={t("souvenirPile.label")}
+      title={t("souvenirPile.hint")}
+      {...thrown}
+    >
       {icon}
     </Link>
   );

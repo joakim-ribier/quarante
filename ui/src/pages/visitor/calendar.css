@@ -402,6 +402,12 @@
   stroke: var(--ink);
   stroke-width: 1.2;
 }
+/* Taken by the mouse, on its way to the table (usePileThrow). */
+:is(.memories-btn, .souvenirs-btn).held {
+  cursor: grabbing;
+  transform: rotate(-8deg) scale(1.12);
+  box-shadow: 0 12px 22px rgba(var(--shadow), 0.35);
+}
 /* None made yet: there, but greyed. */
 .souvenirs-btn:disabled {
   cursor: default;

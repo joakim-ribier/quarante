@@ -75,6 +75,10 @@ On a computer, with the "Collage of memories" background, your photos lie around
 polaroids, each in its place. On any screen, the button at the bottom left opens them as a
 pile, to go through one by one.
 
+On a computer, she may also take that pile with the mouse and throw it onto the page: the photos
+spread in a heap over the calendar. She takes them, pushes them, throws them; a click shows one
+big. The cross or Escape puts them back in their pile. Her keepsakes are thrown the same way.
+
 <div class="shot-narrow" markdown="1">
 ![The pile of memories opened on a phone]({{ '/assets/images/en/memories.png' | relative_url }})
 </div>

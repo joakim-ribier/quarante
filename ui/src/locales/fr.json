@@ -151,12 +151,19 @@
     },
     "memoryPile": {
       "label": "Nos souvenirs",
-      "next": "Un autre souvenir"
+      "next": "Un autre souvenir",
+      "hint": "Clique pour les voir une à une, ou fais glisser le tas sur la page pour les étaler"
     },
     "souvenirPile": {
       "label": "Mes souvenirs",
       "none": "Mes souvenirs : aucun pour l'instant, ils viendront avec ceux que tu fais",
-      "picture": "Mon souvenir de la case {{n}}"
+      "picture": "Mon souvenir de la case {{n}}",
+      "hint": "Clique pour les voir un à un, ou fais glisser le tas sur la page pour les étaler"
+    },
+    "table": {
+      "hint": "Prends-les, pousse-les, lance-les. Un clic : en regarder une.",
+      "tidy": "Ranger les photos dans leur tas",
+      "putDown": "Reposer la photo"
     },
     "themeToggle": {
       "notebook": "Carnet",

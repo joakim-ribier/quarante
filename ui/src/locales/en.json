@@ -151,12 +151,19 @@
     },
     "memoryPile": {
       "label": "Our memories",
-      "next": "Another memory"
+      "next": "Another memory",
+      "hint": "Click to see them one by one, or drag the pile onto the page to spread them"
     },
     "souvenirPile": {
       "label": "My keepsakes",
       "none": "My keepsakes: none yet, they will come with those you make",
-      "picture": "My keepsake of box {{n}}"
+      "picture": "My keepsake of box {{n}}",
+      "hint": "Click to see them one by one, or drag the pile onto the page to spread them"
+    },
+    "table": {
+      "hint": "Take them, push them, throw them. A click: look at one.",
+      "tidy": "Put the photos back in their pile",
+      "putDown": "Put the photo down"
     },
     "themeToggle": {
       "notebook": "Notebook",
