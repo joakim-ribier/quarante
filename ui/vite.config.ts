@@ -19,6 +19,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["src/setupTests.ts"],
+    // Above the 5 s a query may wait (setupTests): a slow test says what it waited for.
+    testTimeout: 15000,
     // React's production build cannot be tested, and a shell may ask for it.
     env: { NODE_ENV: "test" },
   },

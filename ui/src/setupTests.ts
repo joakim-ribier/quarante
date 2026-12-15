@@ -2,7 +2,7 @@
 // language is English). What jsdom lacks is given here, as little as the
 // pages need; it lays nothing out: sizes and places are not for these tests.
 
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
 // Someone on a computer, by day, who asks for less motion: no animation to wait for.
@@ -37,5 +37,9 @@ HTMLCanvasElement.prototype.getContext = () => null;
 
 const { setLang } = await import("./i18n");
 setLang("fr");
+
+// A CI runner is slower than a laptop, most of all on a file's first render
+// (its modules loaded then): 1 s, the default, failed there for no bug.
+configure({ asyncUtilTimeout: 5000 });
 
 afterEach(cleanup);

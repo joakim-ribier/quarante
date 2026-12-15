@@ -21,7 +21,7 @@ describe("the collage", () => {
 
     const first = render(<Collage photos={photos} openable={[1]} />);
     expect(shown()).toBe(0);
-    await waitFor(() => expect(drawn()).toBe(photos.length), { timeout: 4000 });
+    await waitFor(() => expect(drawn()).toBe(photos.length));
     first.unmount();
 
     render(<Collage photos={photos} openable={[1]} />);
