@@ -35,6 +35,15 @@ type calendarPage struct {
 	Cases  []gridCase `json:"cases"`
 	// Memories are the collage's photos; empty on the paper background.
 	Memories []framedPhoto `json:"memories"`
+	// Souvenirs are the pictures she made of her open cases, by number.
+	Souvenirs []keptSouvenir `json:"souvenirs"`
+}
+
+// keptSouvenir is the souvenir of case N, in her calendar's pile of them.
+type keptSouvenir struct {
+	N   int       `json:"n"`
+	URL string    `json:"url"`
+	At  time.Time `json:"at"`
 }
 
 // framedPhoto is a photo of the collage, for the visitor.
@@ -162,12 +171,16 @@ func toReply(prefix string, n int, r store.Reply, photoIDs []string) *reply {
 
 	out := &reply{Heart: r.Heart, Word: r.Word, Photos: photos, At: r.At}
 	if r.Souvenir != nil {
-		// A case reset may get another: its time tells them apart.
-		url := prefix + "/souvenirs/" + strconv.Itoa(n) + "?v=" + strconv.FormatInt(r.Souvenir.At.Unix(), 10)
-		out.Souvenir = &souvenir{URL: url, At: r.Souvenir.At}
+		out.Souvenir = &souvenir{URL: souvenirURL(prefix, n, r.Souvenir.At), At: r.Souvenir.At}
 	}
 
 	return out
+}
+
+// souvenirURL is the address of case n's souvenir. A case reset may get
+// another: its time tells them apart.
+func souvenirURL(prefix string, n int, at time.Time) string {
+	return prefix + "/souvenirs/" + strconv.Itoa(n) + "?v=" + strconv.FormatInt(at.Unix(), 10)
 }
 
 // memoryURL is the address of a photo of the collage. A memory's file
@@ -204,6 +217,7 @@ func toCalendarPage(cal gift.Calendar, prefix string) calendarPage {
 		NextAt:      instant(cal.NextAt),
 		Cases:       make([]gridCase, 0, len(cal.Cases)),
 		Memories:    make([]framedPhoto, 0, len(cal.Memories)),
+		Souvenirs:   []keptSouvenir{},
 	}
 	for _, m := range cal.Memories {
 		page.Memories = append(page.Memories, framedPhoto{URL: memoryURL(prefix, m.ID), Crop: m.Crop, Title: m.Title, When: m.When})
@@ -215,6 +229,10 @@ func toCalendarPage(cal gift.Calendar, prefix string) calendarPage {
 			g.Title = c.Content.Title
 			g.Photo = photoURL(prefix, c.N, c.Content.PhotoID)
 			g.PhotoCrop = cropOf(g.Photo, c.Content.Crop)
+
+			if kept := c.Content.Reply.Souvenir; kept != nil {
+				page.Souvenirs = append(page.Souvenirs, keptSouvenir{N: c.N, URL: souvenirURL(prefix, c.N, kept.At), At: kept.At})
+			}
 		}
 
 		page.Cases = append(page.Cases, g)

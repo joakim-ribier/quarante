@@ -294,7 +294,7 @@
   }
 }
 
-/* The pile of memories (MemoryPile): bigger polaroids; the top one slides out of
+/* The pile of memories (Pile): bigger polaroids; the top one slides out of
    the screen, which cuts it (.sheet-scroll). A touch beside the pile closes
    it. */
 .sheet-body > .memory-pile-wrap {
@@ -338,6 +338,15 @@
 }
 .memory-pile.held .memory {
   transition: none;
+}
+/* A souvenir is a picture with its own paper and frame: no polaroid around it. */
+.memory-pile .memory.kept {
+  padding: 0;
+}
+.memory.kept img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
 }
 .memory-pile .memory figcaption {
   bottom: 7px;

@@ -147,6 +147,11 @@
       "label": "Nos souvenirs",
       "next": "Un autre souvenir"
     },
+    "souvenirPile": {
+      "label": "Mes souvenirs",
+      "none": "Mes souvenirs : aucun pour l'instant, ils viendront avec ceux que tu fais",
+      "picture": "Mon souvenir de la case {{n}}"
+    },
     "themeToggle": {
       "notebook": "Carnet",
       "dark": "Carnet sombre",

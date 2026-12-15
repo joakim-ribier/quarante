@@ -1,10 +1,14 @@
 package handler
 
 import (
+	"fmt"
+	"reflect"
 	"testing"
+	"time"
 
 	"github.com/joakim-ribier/quarante/server/internal/calendar"
 	"github.com/joakim-ribier/quarante/server/internal/gift"
+	"github.com/joakim-ribier/quarante/server/internal/store"
 )
 
 func TestToCalendarPagePhotoLinks(t *testing.T) {
@@ -37,5 +41,28 @@ func TestToCalendarPagePhotoLinks(t *testing.T) {
 				t.Errorf("memory: got %q, want %q", got, tt.expectedMemo)
 			}
 		})
+	}
+}
+
+func TestToCalendarPageSouvenirs(t *testing.T) {
+	t.Parallel()
+
+	made := time.Date(2027, time.January, 3, 20, 0, 0, 0, calendar.Location)
+	kept := store.Reply{At: made, Souvenir: &store.Souvenir{File: "s3.jpg", At: made}}
+	cal := gift.Calendar{Cases: []gift.VisitorCase{
+		{N: 1, State: calendar.Open, Content: &gift.Content{}},
+		{N: 2, State: calendar.Open, Content: &gift.Content{Reply: store.Reply{At: made}}},
+		{N: 3, State: calendar.Open, Content: &gift.Content{Reply: kept}},
+		{N: 4, State: calendar.Ready},
+	}}
+
+	// Only the cases with one, with the same address as on their page.
+	want := []keptSouvenir{{N: 3, URL: fmt.Sprintf("/api/souvenirs/3?v=%d", made.Unix()), At: made}}
+	if got := toCalendarPage(cal, visitorPrefix).Souvenirs; !reflect.DeepEqual(got, want) {
+		t.Errorf("souvenirs: got %+v, want %+v", got, want)
+	}
+
+	if got := toCalendarPage(gift.Calendar{}, visitorPrefix).Souvenirs; got == nil || len(got) != 0 {
+		t.Errorf("no souvenir: got %#v, want an empty list", got)
 	}
 }

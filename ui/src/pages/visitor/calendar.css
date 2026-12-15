@@ -363,34 +363,53 @@
   cursor: progress;
 }
 
-/* Her memories (MemoriesButton), in the corner across from the theme's button. */
-.memories-btn {
+/* Her souvenirs (SouvenirsButton) above her memories (MemoriesButton), in the
+   corner across from the theme's button. */
+.pile-btns {
   position: fixed;
   z-index: 5;
   left: max(16px, env(safe-area-inset-left));
   bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.memories-btn,
+.souvenirs-btn {
   width: 60px;
   height: 60px;
   transition: transform 0.2s ease;
 }
-.memories-btn:active {
+:is(.memories-btn, a.souvenirs-btn):active {
   transform: scale(0.94) rotate(-6deg);
 }
-.memories-btn .paper {
+:is(.memories-btn, .souvenirs-btn) .paper {
   fill: var(--card);
   stroke: var(--ink);
   stroke-width: 1.8;
 }
-.memories-btn .picture {
+:is(.memories-btn, .souvenirs-btn) .picture {
   fill: var(--postit);
   stroke: var(--ink);
   stroke-width: 1.2;
 }
-.memories-btn .heart {
+:is(.memories-btn, .souvenirs-btn) .heart {
   fill: var(--accent);
 }
+.souvenirs-btn .frame,
+.souvenirs-btn .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+/* None made yet: there, but greyed. */
+.souvenirs-btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+  filter: grayscale(1);
+}
 @media (hover: hover) {
-  .memories-btn:hover {
+  :is(.memories-btn, a.souvenirs-btn):hover {
     transform: rotate(-6deg) scale(1.06);
   }
 }

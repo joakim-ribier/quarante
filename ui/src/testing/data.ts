@@ -30,6 +30,7 @@ export const calendarData: CalendarData = {
   next: "2026-12-19",
   cases: Array.from({ length: CASE_COUNT }, (_, i) => gridCase(i + 1)),
   memories: ["Tahiti", "Lyon", "Rome", "Oslo"].map((title) => ({ url: `/api/memories/${title}`, crop: CENTERED, title, when: "" })),
+  souvenirs: [],
 };
 
 export const openCase: CaseDetail = {

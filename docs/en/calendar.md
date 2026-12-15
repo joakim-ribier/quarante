@@ -62,6 +62,9 @@ and a few words, which you find in the admin.
 she puts on it (hers, or the collage's). Once made, the picture stays as it is and reaches her
 by mail.
 
+The keepsakes she has made open as a pile, to go through one by one, from the button at the
+bottom left, above the memories' one. Until she has made one, it is there but greyed.
+
 <div class="shot-narrow" markdown="1">
 ![Box 1's keepsake being made: the gift, three photos laid on it and her words]({{ '/assets/images/en/keepsake.png' | relative_url }})
 </div>

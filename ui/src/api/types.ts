@@ -58,6 +58,13 @@ export interface CalendarData {
   cases: GridCase[];
   /** The collage's photos; empty on the paper background. */
   memories: FramedPhoto[];
+  /** The pictures "Mon souvenir" she made, by case number. */
+  souvenirs: KeptSouvenir[];
+}
+
+/** The souvenir of case n, in her pile of them. */
+export interface KeptSouvenir extends Souvenir {
+  n: number;
 }
 
 /** How a whole photo is framed in its polaroid. At zoom 1 the photo,

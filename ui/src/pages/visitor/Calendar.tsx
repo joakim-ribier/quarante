@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useOutlet } from "react-router";
 import { CalendarView } from "./CalendarView";
 import { MemoriesButton } from "./MemoriesButton";
+import { SouvenirsButton } from "./SouvenirsButton";
 import { ThemeToggle } from "./ThemeToggle";
 import { useVisitor } from "./VisitorShell";
 import { usePageTitle } from "../../hooks/usePageTitle";
@@ -26,7 +27,11 @@ export function Calendar() {
   return (
     <>
       <CalendarView data={data} themeToggle={<ThemeToggle />} linkTo={caseLink} />
-      {data.memories.length > 0 && <MemoriesButton />}
+      {/* Her souvenirs above her memories, in the corner across from the theme's button. */}
+      <div className="pile-btns">
+        <SouvenirsButton count={data.souvenirs.length} />
+        {data.memories.length > 0 && <MemoriesButton />}
+      </div>
       {sheet}
     </>
   );

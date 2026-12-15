@@ -7,6 +7,7 @@ import { Loading } from "./components/Notice";
 import { Calendar } from "./pages/visitor/Calendar";
 import { CaseView } from "./pages/visitor/CaseView";
 import { MemoriesView } from "./pages/visitor/MemoriesView";
+import { SouvenirsView } from "./pages/visitor/SouvenirsView";
 import { VisitorShell } from "./pages/visitor/VisitorShell";
 
 const AdminRoutes = lazy(() => import("./pages/admin/AdminRoutes"));
@@ -27,6 +28,7 @@ export function App() {
           <Route path="/" element={<Calendar />}>
             <Route path="case/:n" element={<CaseView />} />
             <Route path="memories" element={<MemoriesView />} />
+            <Route path="souvenirs" element={<SouvenirsView />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

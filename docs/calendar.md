@@ -59,6 +59,9 @@ quelques mots, que tu retrouves dans l'admin.
 qu'elle y pose (les siennes, ou celles du pêle-mêle). Une fois faite, l'image reste telle quelle
 et lui arrive par mail.
 
+Ses souvenirs déjà faits s'ouvrent en pile, à feuilleter un à un, par le bouton en bas à gauche,
+au-dessus de celui des photos. Tant qu'elle n'en a fait aucun, il est là mais grisé.
+
 <div class="shot-narrow" markdown="1">
 ![L'image souvenir de la case 1 en préparation : le cadeau, trois photos posées et son mot]({{ '/assets/images/fr/keepsake.png' | relative_url }})
 </div>

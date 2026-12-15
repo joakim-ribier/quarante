@@ -147,6 +147,11 @@
       "label": "Our memories",
       "next": "Another memory"
     },
+    "souvenirPile": {
+      "label": "My keepsakes",
+      "none": "My keepsakes: none yet, they will come with those you make",
+      "picture": "My keepsake of box {{n}}"
+    },
     "themeToggle": {
       "notebook": "Notebook",
       "dark": "Dark notebook",
