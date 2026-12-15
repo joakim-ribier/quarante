@@ -69,8 +69,8 @@ Six onglets :
 | Onglet | Ce qu'on y règle |
 | --- | --- |
 | **Elle** | son prénom, son anniversaire, sa langue (celle de ses mails et de ses souvenirs), son adresse mail |
-| **De ta part** | ton nom, le sous-titre, le mot manuscrit au-dessus des cases, la signature, les initiales du cachet de cire |
-| **Calendrier** | l'heure d'ouverture commune des cases, la couleur d'accent, le fond : papier pointillé ou pêle-mêle de souvenirs |
+| **De ta part** | ton nom, la signature, les initiales du cachet de cire |
+| **Calendrier** | le sous-titre, le mot manuscrit au-dessus des cases, l'heure d'ouverture commune des cases, la couleur d'accent, le fond : papier pointillé ou pêle-mêle de souvenirs |
 | **Mails** | le nom de l'expéditeur, et deux mails d'essai envoyés à ton adresse |
 | **Pêle-mêle** | les photos souvenirs : les ajouter, les cadrer, leur donner un titre et une date |
 | **Originaux** | les photos telles que prises, en pleine qualité, pour un album à la fin ; tout télécharger en zip |

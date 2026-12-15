@@ -72,8 +72,8 @@ Six tabs:
 | Tab | What is set there |
 | --- | --- |
 | **Her** | her name, her birthday, her language (her mails' and her keepsakes'), her mail address |
-| **From you** | your name, the subtitle, the handwritten note above the boxes, the signature, the wax seal's initials |
-| **Calendar** | the boxes' common opening time, the accent colour, the background: dotted paper or collage of memories |
+| **From you** | your name, the signature, the wax seal's initials |
+| **Calendar** | the subtitle, the handwritten note above the boxes, the boxes' common opening time, the accent colour, the background: dotted paper or collage of memories |
 | **Mails** | the sender's name, and two test mails sent to your address |
 | **Collage** | the memories: add them, frame them, give them a title and a date |
 | **Originals** | the photos as taken, in full quality, for an album at the end; all downloaded as a zip |
