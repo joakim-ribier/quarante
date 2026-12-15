@@ -3,6 +3,7 @@ package gift
 import (
 	"bytes"
 	"errors"
+	"fmt"
 	"image"
 	"image/jpeg"
 	"io"
@@ -811,6 +812,120 @@ func TestInsertCase_Refused(t *testing.T) {
 
 			if c, err := s.Case(2); err != nil || c.Title != "Two" {
 				t.Errorf("case 2 changed: %+v, %v", c, err)
+			}
+		})
+	}
+}
+
+func TestRemoveCase(t *testing.T) {
+	t.Parallel()
+
+	const hour = "20:30"
+
+	notified := testNow
+	s := newService(t, func(d *store.Data) {
+		write(d, 1, "2027-01-12", "One", true)
+		d.Case(2).Date = "2027-01-14"
+		write(d, 3, "2027-01-16", "Three", true)
+		write(d, 4, "2027-01-20", "Four", false)
+		write(d, 6, "2027-02-10", "Six", false)
+		d.Case(3).NotifiedAt = &notified
+		d.Case(4).Time = hour
+	})
+
+	after, err := s.RemoveCase(2)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Cases 3 and 4 move one case back, whole, over the empty case 2, whose
+	// date goes; case 4 is left empty, with no date. Cases 5 and 6 stay.
+	type row struct {
+		date, hour, title string
+		active, notified  bool
+	}
+
+	for i, want := range []row{
+		{date: "2027-01-12", title: "One", active: true},
+		{date: "2027-01-16", title: "Three", active: true, notified: true},
+		{date: "2027-01-20", hour: hour, title: "Four"},
+		{},
+		{},
+		{date: "2027-02-10", title: "Six"},
+	} {
+		c := after[i]
+
+		got := row{c.Date, c.Time, c.Title, c.Active, c.NotifiedAt != nil}
+		if c.N != i+1 || got != want {
+			t.Errorf("case %d: %+v, want case %d: %+v", c.N, got, i+1, want)
+		}
+	}
+}
+
+func TestRemoveCase_UpToTheLast(t *testing.T) {
+	t.Parallel()
+
+	s := newService(t, func(d *store.Data) {
+		for n := 3; n <= 40; n++ {
+			write(d, n, laterDate, fmt.Sprint("Gift ", n), false)
+		}
+	})
+
+	after, err := s.RemoveCase(2)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if after[1].Title != "Gift 3" || after[38].Title != "Gift 40" || !isEmpty(after[39].Case) {
+		t.Errorf("cases 2, 39, 40: %q, %q, %q", after[1].Title, after[38].Title, after[39].Title)
+	}
+}
+
+func TestRemoveCase_Refused(t *testing.T) {
+	t.Parallel()
+
+	opened := testNow
+
+	tests := []struct {
+		name     string
+		setup    func(d *store.Data)
+		n        int
+		wantCode string // empty: not found
+		wantN    int
+	}{
+		{name: "a case with a gift", setup: func(*store.Data) {}, n: 3, wantCode: apierr.RemoveNotEmpty, wantN: 3},
+		{
+			name:     "before an opened case",
+			setup:    func(d *store.Data) { d.Case(4).OpenedAt = &opened },
+			n:        2,
+			wantCode: apierr.RemoveOpened,
+			wantN:    4,
+		},
+		{name: "with no gift right after", setup: func(*store.Data) {}, n: 5, wantCode: apierr.RemoveNothingAfter, wantN: 5},
+		{name: "the last case", setup: func(*store.Data) {}, n: 40, wantCode: apierr.RemoveNothingAfter, wantN: 40},
+		{name: "at no case", setup: func(*store.Data) {}, n: 41},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			s := newService(t, func(d *store.Data) {
+				write(d, 3, laterDate, "Three", false)
+				write(d, 4, laterDate, "Four", true)
+				tt.setup(d)
+			})
+
+			_, err := s.RemoveCase(tt.n)
+			state, _ := errors.AsType[*StateError](err)
+
+			switch {
+			case tt.wantCode == "" && errors.Is(err, ErrNotFound):
+			case state != nil && state.Code == tt.wantCode && state.Params["n"] == tt.wantN:
+			default:
+				t.Errorf("RemoveCase(%d) = %v, want %q for case %d", tt.n, err, tt.wantCode, tt.wantN)
+			}
+
+			if c, err := s.Case(3); err != nil || c.Title != "Three" {
+				t.Errorf("case 3 changed: %+v, %v", c, err)
 			}
 		})
 	}

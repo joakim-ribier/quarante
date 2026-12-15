@@ -60,6 +60,9 @@
       "case_same": "Choisis une autre case.",
       "insert_no_room": "Aucune case vide après la case {{n}} : rien ne peut avancer.",
       "insert_opened": "Elle a déjà ouvert la case {{n}} : impossible d'intercaler avant elle.",
+      "remove_not_empty": "La case {{n}} contient un cadeau : vide-la d'abord.",
+      "remove_nothing_after": "Aucun cadeau juste après la case {{n}} : rien ne peut reculer.",
+      "remove_opened": "Elle a déjà ouvert la case {{n}} : elle ne peut pas reculer.",
       "case_already_opened": "Elle a déjà ouvert cette case.",
       "mail_address_invalid": "Adresse mail invalide.",
       "sender_name_invalid": "Nom d'expéditeur invalide : une ligne, {{max}} caractères au plus."
@@ -446,6 +449,25 @@
       "empty": "Cette case est déjà vide.",
       "opened": "Elle a déjà ouvert la case {{n}} : impossible d'intercaler avant elle.",
       "noRoom": "Aucune case vide après celle-ci : rien ne peut avancer."
+    },
+    "remove": {
+      "heading": "Enlever la case",
+      "help": "Une case vide de trop : les suivantes reculent d'une case, jusqu'à la prochaine case vide, avec leur date et leur activation. La date de cette case disparaît ; la dernière qui recule laisse sa place vide.",
+      "mode": "Enlever",
+      "pick": "Choisis la case vide à enlever : les suivantes reculent d'une case, jusqu'à la prochaine case vide, avec leur date et leur activation.",
+      "confirmTitle": "Enlever la case {{n}} ?",
+      "confirmIntro": "Ces cases reculent d'une case, chacune avec sa date, son heure et son activation :",
+      "removedTitle": "Enlevée",
+      "removedWhen": "sa date disparaît : {{date}}",
+      "freedTitle": "Vide, à la place de la dernière",
+      "freedWhen": "sans date",
+      "confirmAction": "Enlever",
+      "moving": "Décalage des cases…",
+      "done": "Case {{n}} enlevée : les suivantes ont reculé d'une case.",
+      "notEmpty": "Cette case contient un cadeau : vide-la d'abord pour l'enlever.",
+      "typed": "Tu as commencé à écrire dans cette case : enregistre ou annule d'abord.",
+      "opened": "Elle a déjà ouvert la case {{n}} : elle ne peut pas reculer.",
+      "nothingAfter": "Aucun cadeau juste après cette case : rien ne peut reculer."
     },
     "reset": {
       "heading": "Vider la case",

@@ -15,10 +15,12 @@ import { FramedPhoto } from "../../components/FramedPhoto";
 import { ProgressBar } from "../../components/ProgressBar";
 import { CENTERED } from "../../lib/frame";
 import { planInsert } from "../../lib/insert";
+import { planRemove } from "../../lib/remove";
 import { caseContents, isEmptyCase } from "../../lib/status";
 import { CaseGrid } from "./CaseGrid";
 import { HeldGift } from "./HeldGift";
 import { InsertDialog, useInsertBlock } from "./InsertDialog";
+import { RemoveDialog, useRemoveBlock } from "./RemoveDialog";
 import { StatusBadge } from "./StatusBadge";
 import { type GiftDrag, useGiftDrag } from "./useGiftDrag";
 import { usePageTitle } from "../../hooks/usePageTitle";
@@ -35,6 +37,10 @@ const VIEWS = ["grid", "list"] as const;
 type View = (typeof VIEWS)[number];
 const VIEW_KEY = "quarante.admin.view";
 
+/** The two ways to shift cases: one on, to free a case; one back, to take an empty one out. */
+const SHIFTS = ["insert", "remove"] as const;
+type Shift = (typeof SHIFTS)[number];
+
 const savedView = (): View => (localStorage.getItem(VIEW_KEY) === "list" ? "list" : "grid");
 
 export function CaseList() {
@@ -49,7 +55,7 @@ export function CaseList() {
   };
 
   const { busy, flash, run, show } = useAction();
-  // What the bar says while the server works: a move or an insert.
+  // What the bar says while the server works: a move, an insert or a removal.
   const [working, setWorking] = useState("");
   const change = async (label: string, call: () => Promise<AdminCase[]>, done: string) => {
     setWorking(label);
@@ -62,29 +68,41 @@ export function CaseList() {
     await change(t("move.moving"), () => adminApi.swapGifts(from.n, to.n), done);
   });
 
-  // Intercaling: a click on a case asks to free it, instead of opening it.
-  const [isInserting, setInserting] = useState(false);
-  const [asked, setAsked] = useState<{ n: number; last: number } | null>(null);
-  const blockOf = useInsertBlock();
-  const insertPick: GiftDrag = {
+  // Intercaling or removing: a click on a case asks to shift the cases from
+  // it, instead of opening it.
+  const [shifting, setShifting] = useState<Shift | null>(null);
+  const [asked, setAsked] = useState<{ shift: Shift; n: number; last: number } | null>(null);
+  const insertBlock = useInsertBlock();
+  const removeBlock = useRemoveBlock();
+  // From a case: up to which one the cases move, or why they cannot, in words.
+  const planOf = (shift: Shift, n: number): { last: number } | { blocked: string } => {
+    if (shift === "insert") {
+      const plan = planInsert(cases ?? [], n);
+      return "last" in plan ? plan : { blocked: insertBlock(plan) ?? "" };
+    }
+    const plan = planRemove(cases ?? [], n);
+    return "last" in plan ? plan : { blocked: removeBlock(plan) ?? "" };
+  };
+  const shiftPick = (shift: Shift): GiftDrag => ({
     held: null,
     bind: (c) => ({
       "data-drop": c.n,
       onClick: (e: React.MouseEvent) => {
         e.preventDefault();
-        const plan = planInsert(cases ?? [], c.n);
-        if ("last" in plan) setAsked({ n: c.n, last: plan.last });
-        else show({ ok: false, text: blockOf(plan) ?? "" });
+        const plan = planOf(shift, c.n);
+        if ("last" in plan) setAsked({ shift, n: c.n, last: plan.last });
+        else show({ ok: false, text: plan.blocked });
       },
     }),
-    className: (c) => ("last" in planInsert(cases ?? [], c.n) ? " can-insert" : " fixed"),
-  };
-  const insert = async (n: number) => {
+    className: (c) => ("last" in planOf(shift, c.n) ? " can-shift" : " fixed"),
+  });
+  const confirmShift = async ({ shift, n }: { shift: Shift; n: number }) => {
     setAsked(null);
-    const isDone = await change(t("insert.moving"), () => adminApi.insertCase(n), t("insert.done", { n }));
-    if (isDone) setInserting(false);
+    const call = shift === "insert" ? adminApi.insertCase : adminApi.removeCase;
+    const isDone = await change(t(`${shift}.moving`), () => call(n), t(`${shift}.done`, { n }));
+    if (isDone) setShifting(null);
   };
-  const pick = isInserting ? insertPick : drag;
+  const pick = shifting ? shiftPick(shifting) : drag;
 
   const opened = cases?.filter(FILTERS.open.keep).length ?? 0;
   const shown = cases?.filter(FILTERS[filter].keep) ?? [];
@@ -109,20 +127,23 @@ export function CaseList() {
             ))}
           </div>
           <div className="chips">
-            <button
-              type="button"
-              className="chip"
-              aria-pressed={isInserting}
-              onClick={() => {
-                setInserting(!isInserting);
-                show(null);
-              }}
-            >
-              {t("insert.mode")}
-            </button>
+            {SHIFTS.map((shift) => (
+              <button
+                key={shift}
+                type="button"
+                className="chip"
+                aria-pressed={shifting === shift}
+                onClick={() => {
+                  setShifting(shifting === shift ? null : shift);
+                  show(null);
+                }}
+              >
+                {t(`${shift}.mode`)}
+              </button>
+            ))}
           </div>
         </div>
-        {isInserting ? <p className="help insert-pick">{t("insert.pick")}</p> : <p className="help drag-help">{t("move.dragHelp")}</p>}
+        {shifting ? <p className="help insert-pick">{t(`${shifting}.pick`)}</p> : <p className="help drag-help">{t("move.dragHelp")}</p>}
         {busy && <ProgressBar label={working} />}
         <Flash flash={flash ?? (error && { ok: false, text: error.message })} />
         {view === "grid" ? (
@@ -138,12 +159,21 @@ export function CaseList() {
         )}
       </section>
       <HeldGift held={drag.held} />
-      {asked && (
+      {asked?.shift === "insert" && (
         <InsertDialog
           n={asked.n}
           last={asked.last}
           cases={cases ?? []}
-          onConfirm={() => void insert(asked.n)}
+          onConfirm={() => void confirmShift(asked)}
+          onCancel={() => setAsked(null)}
+        />
+      )}
+      {asked?.shift === "remove" && (
+        <RemoveDialog
+          n={asked.n}
+          last={asked.last}
+          cases={cases ?? []}
+          onConfirm={() => void confirmShift(asked)}
           onCancel={() => setAsked(null)}
         />
       )}

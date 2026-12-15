@@ -60,6 +60,9 @@
       "case_same": "Choose another box.",
       "insert_no_room": "No empty box after box {{n}}: nothing can move on.",
       "insert_opened": "She has already opened box {{n}}: no box can be inserted before it.",
+      "remove_not_empty": "Box {{n}} holds a gift: empty it first.",
+      "remove_nothing_after": "No gift right after box {{n}}: nothing can move back.",
+      "remove_opened": "She has already opened box {{n}}: it cannot move back.",
       "case_already_opened": "She has already opened this box.",
       "mail_address_invalid": "Invalid email address.",
       "sender_name_invalid": "Invalid sender name: one line, {{max}} characters at most."
@@ -446,6 +449,25 @@
       "empty": "This box is empty already.",
       "opened": "She has already opened box {{n}}: no box can be inserted before it.",
       "noRoom": "No empty box after this one: nothing can move on."
+    },
+    "remove": {
+      "heading": "Remove the box",
+      "help": "An empty box too many: the next ones move one box back, up to the next empty box, with their dates and activation. This box's date goes; the last one to move back leaves its place empty.",
+      "mode": "Remove",
+      "pick": "Choose the empty box to remove: the next ones move one box back, up to the next empty box, with their dates and activation.",
+      "confirmTitle": "Remove box {{n}}?",
+      "confirmIntro": "These boxes move one box back, each with its date, hour and activation:",
+      "removedTitle": "Removed",
+      "removedWhen": "its date goes: {{date}}",
+      "freedTitle": "Empty, in place of the last one",
+      "freedWhen": "no date",
+      "confirmAction": "Remove",
+      "moving": "Moving the boxes…",
+      "done": "Box {{n}} removed: the next ones moved one box back.",
+      "notEmpty": "This box holds a gift: empty it first to remove it.",
+      "typed": "You have started writing in this box: save or cancel first.",
+      "opened": "She has already opened box {{n}}: it cannot move back.",
+      "nothingAfter": "No gift right after this box: nothing can move back."
     },
     "reset": {
       "heading": "Empty the box",

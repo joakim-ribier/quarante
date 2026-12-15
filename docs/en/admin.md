@@ -33,6 +33,12 @@ by one box, up to the next empty box, with its date, time and activation. The bo
 left empty, with no date: give it one. It cannot be done before a box already opened, nor with
 no empty box after. While the server works, a bar shows it.
 
+The other way round, to **remove a box** left empty, pick "Remove", then that box. The next boxes
+move one box back, up to the next empty box, with their date, time and activation. The removed
+box's date goes, and the last box to move back is left empty. It cannot be done for a box that
+holds a gift (empty it first), with no gift right after, nor if a box that would move back is
+already opened.
+
 ![The boxes: eight opened, the ninth ready, the tenth empty]({{ '/assets/images/en/admin-cases.png' | relative_url }})
 
 ## A box
@@ -45,7 +51,8 @@ no empty box after. While the server works, a bar shows it.
   its date and time, it stays locked, with a countdown.
 - **Her answer** and **her keepsake**, once made. **Her mails**: send the reminder or her
   keepsake again.
-- **Move the gift** to another box, **insert a box** in its place, or **empty the box**.
+- **Move the gift** to another box, **insert a box** in its place, or **empty the box**. An empty
+  box can be **removed**.
 
 ![Box 9 in the admin: the secret link, then the gift, its title, its note and its kind]({{ '/assets/images/en/admin-case.png' | relative_url }})
 

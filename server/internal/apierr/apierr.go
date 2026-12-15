@@ -73,6 +73,12 @@ const (
 	InsertNoRoom = "insert_no_room"
 	// InsertOpened gives the opened case, which cannot move, in the param "n".
 	InsertOpened = "insert_opened"
+	// RemoveNotEmpty: case "n" holds a gift; it is emptied first.
+	RemoveNotEmpty = "remove_not_empty"
+	// RemoveNothingAfter: no gift right after case "n" to move back into it.
+	RemoveNothingAfter = "remove_nothing_after"
+	// RemoveOpened gives the opened case, which cannot move, in the param "n".
+	RemoveOpened = "remove_opened"
 
 	MailAddressInvalid = "mail_address_invalid"
 	// SenderNameInvalid gives the most characters in the param "max".

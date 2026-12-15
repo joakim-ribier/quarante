@@ -132,6 +132,7 @@ func (h *Handler) Routes() http.Handler {
 				r.Delete("/cases/{n}", h.resetCase)
 				r.Post("/cases/{n}/swap", h.swapGifts)
 				r.Post("/cases/{n}/insert", h.insertCase)
+				r.Post("/cases/{n}/remove", h.removeCase)
 				r.Post("/cases/{n}/activate", h.activate)
 				r.Post("/cases/{n}/deactivate", h.deactivate)
 				r.Delete("/cases/{n}/opened", h.forgetOpening)

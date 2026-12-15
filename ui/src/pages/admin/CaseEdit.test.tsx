@@ -356,3 +356,33 @@ describe("intercaling a case", () => {
     expect((await button("Intercaler une case")).disabled).toBe(true);
   });
 });
+
+describe("removing an empty case", () => {
+  const empty = adminCase(2, { date: "2026-12-05" });
+
+  it("moves the next case back into it, and shows it", async () => {
+    const { calls, user } = openCasePage(empty, {
+      "GET /api/admin/cases": [opened, empty, planned],
+      "POST /api/admin/cases/2/remove": [opened, { ...planned, n: 2 }, adminCase(3)],
+    });
+
+    expect(screen.queryByRole("button", { name: "Intercaler une case" })).toBeNull();
+    await user.click(await button("Enlever la case"));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText("sa date disparaît : 5 déc.")).toBeTruthy();
+    await user.click(within(dialog).getByRole("button", { name: "Enlever" }));
+
+    expect(await screen.findByText("Case 2 enlevée : les suivantes ont reculé d'une case.")).toBeTruthy();
+    await waitFor(() => expect(screen.getByLabelText<HTMLInputElement>("Titre").value).toBe("Un concert"));
+    expect(changes(calls).map((c) => c.route)).toEqual(["POST /api/admin/cases/2/remove"]);
+  });
+
+  it("waits while something is typed in it", async () => {
+    const { user } = openCasePage(empty, { "GET /api/admin/cases": [opened, empty, planned] });
+
+    await user.type(await screen.findByLabelText("Titre"), "Un bouquet");
+
+    expect(await screen.findByText("Tu as commencé à écrire dans cette case : enregistre ou annule d'abord.")).toBeTruthy();
+    expect((await button("Enlever la case")).disabled).toBe(true);
+  });
+});

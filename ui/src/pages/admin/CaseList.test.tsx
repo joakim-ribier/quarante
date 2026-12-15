@@ -174,3 +174,62 @@ describe("a case intercaled in the grid", () => {
     expect(screen.queryByRole("progressbar")).toBeNull();
   });
 });
+
+describe("an empty case removed in the grid", () => {
+  const [opened, active, planned] = adminCases;
+  const cases = [opened, adminCase(2, { date: "2026-12-05" }), { ...active, n: 3 }, { ...planned, n: 4 }, adminCase(5)];
+  const tile = (n: number) => screen.findByRole("link", { name: new RegExp(`^Case ${n}\\b`) });
+
+  it("lists every case that moves back, and leaves the last one empty", async () => {
+    const after = [opened, { ...active, n: 2 }, { ...planned, n: 3 }, adminCase(4), adminCase(5)];
+    const calls = serve({ ...loggedIn, "GET /api/admin/cases": cases, "POST /api/admin/cases/2/remove": after });
+    const user = openApp("/admin");
+
+    await tile(1);
+    await user.click(screen.getByRole("button", { name: "Enlever" }));
+    await user.click(await tile(2));
+    const dialog = await screen.findByRole("dialog");
+    expect([...dialog.querySelectorAll("li")].map((li) => li.textContent)).toEqual([
+      "2Enlevéesa date disparaît : 5 déc.",
+      "3→2Un dîner10 déc. · activée",
+      "4→3Un concert19 déc.",
+      "4Vide, à la place de la dernièresans date",
+    ]);
+    await user.click(within(dialog).getByRole("button", { name: "Enlever" }));
+
+    expect(await screen.findByText("Case 2 enlevée : les suivantes ont reculé d'une case.")).toBeTruthy();
+    expect(changes(calls)).toEqual([{ route: "POST /api/admin/cases/2/remove", body: undefined }]);
+    expect((await tile(2)).textContent).toContain("Un dîner");
+    expect(screen.getByRole("button", { name: "Enlever" }).getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("says why a case cannot be removed, and asks nothing", async () => {
+    const calls = serve({ ...loggedIn, "GET /api/admin/cases": cases });
+    const user = openApp("/admin");
+
+    await tile(1);
+    await user.click(screen.getByRole("button", { name: "Enlever" }));
+    await user.click(await tile(3));
+    expect(await screen.findByText("Cette case contient un cadeau : vide-la d'abord pour l'enlever.")).toBeTruthy();
+    await user.click(await tile(5));
+    expect(await screen.findByText("Aucun cadeau juste après cette case : rien ne peut reculer.")).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(changes(calls)).toEqual([]);
+  });
+
+  it("shows the server's refusal, the bar gone", async () => {
+    let answer = (_: Response) => {};
+    const slow = () => new Promise<Response>((resolve) => (answer = resolve));
+    serve({ ...loggedIn, "GET /api/admin/cases": cases, "POST /api/admin/cases/2/remove": slow });
+    const user = openApp("/admin");
+
+    await tile(1);
+    await user.click(screen.getByRole("button", { name: "Enlever" }));
+    await user.click(await tile(2));
+    await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Enlever" }));
+    expect(await screen.findByRole("progressbar", { name: "Décalage des cases…" })).toBeTruthy();
+    answer(Response.json({ error: "remove_opened", params: { n: 3 } }, { status: 409 }));
+    expect(await screen.findByText("Elle a déjà ouvert la case 3 : elle ne peut pas reculer.")).toBeTruthy();
+    expect(screen.queryByRole("progressbar")).toBeNull();
+  });
+});

@@ -233,6 +233,50 @@ func (s *Service) InsertCase(n int) ([]AdminCase, error) {
 	return s.Cases(), nil
 }
 
+// RemoveCase takes out the empty case n: each case after it moves one case
+// back, whole, up to the next empty case or the last case, which is left
+// empty. The inverse of InsertCase: case n's own date goes, the next gift
+// coming with its own. A case she has opened does not move.
+func (s *Service) RemoveCase(n int) ([]AdminCase, error) {
+	err := s.store.Update(func(d *store.Data) error {
+		if d.Case(n) == nil {
+			return ErrNotFound
+		}
+
+		if !isEmpty(*d.Case(n)) {
+			return &StateError{Code: apierr.RemoveNotEmpty, Params: map[string]any{"n": n}}
+		}
+
+		last := n
+		for ; d.Case(last+1) != nil && !isEmpty(*d.Case(last + 1)); last++ {
+			if c := d.Case(last + 1); c.OpenedAt != nil {
+				return &StateError{Code: apierr.RemoveOpened, Params: map[string]any{"n": c.N}}
+			}
+		}
+
+		if last == n {
+			return &StateError{Code: apierr.RemoveNothingAfter, Params: map[string]any{"n": n}}
+		}
+
+		for i := n; i < last; i++ {
+			c := d.Case(i)
+			*c = *d.Case(i + 1)
+			c.N = i
+		}
+
+		*d.Case(last) = store.Case{N: last}
+
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	s.log.Info("case removed", "case", n)
+
+	return s.Cases(), nil
+}
+
 // isEmpty tells whether a case holds no gift yet (ui: lib/status, isEmptyCase).
 func isEmpty(c store.Case) bool {
 	return c.Title == "" && c.Photo == "" && strings.TrimSpace(c.Message) == ""

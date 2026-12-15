@@ -405,9 +405,9 @@
   outline: 3px solid var(--accent);
   outline-offset: 1px;
 }
-/* Intercaling: where it may go, the others greyed as .fixed. */
-.case-tile.can-insert:is(:hover, :focus-visible),
-.case-rows a.can-insert:is(:hover, :focus-visible) {
+/* Intercaling or removing: where it may be done, the others greyed as .fixed. */
+.case-tile.can-shift:is(:hover, :focus-visible),
+.case-rows a.can-shift:is(:hover, :focus-visible) {
   outline: 3px dashed var(--accent);
   outline-offset: 1px;
 }

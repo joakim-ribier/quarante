@@ -30,6 +30,12 @@ d'une case jusqu'à la prochaine case vide, avec sa date, son heure et son activ
 choisie reste vide, sans date : à toi de lui en donner une. C'est impossible avant une case
 déjà ouverte, ou sans case vide après. Pendant que le serveur travaille, une barre le montre.
 
+À l'inverse, pour **enlever une case** vide de trop, choisis « Enlever » puis cette case. Les
+cases suivantes reculent d'une case jusqu'à la prochaine case vide, avec leur date, leur heure et
+leur activation. La date de la case enlevée disparaît, et la dernière case qui recule reste vide.
+C'est impossible pour une case qui contient un cadeau (vide-la d'abord), sans cadeau juste après,
+ou si une case qui devrait reculer est déjà ouverte.
+
 ![La liste des cases : huit ouvertes, la neuvième prête, la dixième vide]({{ '/assets/images/fr/admin-cases.png' | relative_url }})
 
 ## Une case
@@ -43,7 +49,7 @@ déjà ouverte, ou sans case vide après. Pendant que le serveur travaille, une 
 - **Sa réponse** et **son souvenir**, une fois faits. **Ses mails** : renvoyer le rappel ou son
   souvenir.
 - **Déplacer le cadeau** vers une autre case, **intercaler une case** à sa place, ou **vider la
-  case**.
+  case**. Une case vide peut être **enlevée**.
 
 ![La case 9 dans l'admin : le lien secret, puis le cadeau, son titre, son mot et son type]({{ '/assets/images/fr/admin-case.png' | relative_url }})
 

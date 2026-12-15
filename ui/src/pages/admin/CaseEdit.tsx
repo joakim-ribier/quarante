@@ -10,6 +10,7 @@ import { Flash } from "../../components/Flash";
 import { Chevron } from "../../components/icons";
 import { useAction, type Flash as FlashMessage } from "../../hooks/useAction";
 import { useLoad } from "../../hooks/useLoad";
+import { isEmptyCase } from "../../lib/status";
 import { CaseNav } from "./CaseNav";
 import { GiftForm } from "./GiftForm";
 import { InsertCard } from "./InsertCard";
@@ -17,6 +18,7 @@ import { MailsCard } from "./MailsCard";
 import { MoveCard } from "./MoveCard";
 import { OpeningCard } from "./OpeningCard";
 import { PhotoCard } from "./PhotoCard";
+import { RemoveCard } from "./RemoveCard";
 import { ReplyView } from "./ReplyView";
 import { ResetCard } from "./ResetCard";
 import { StatusBadge } from "./StatusBadge";
@@ -92,7 +94,11 @@ export function CaseEdit() {
       <OpeningCard c={c} form={form} isDirty={isDirty} actions={actions} />
       <MailsCard c={c} />
       <MoveCard c={c} form={form} isDirty={isDirty} actions={actions} cases={cases ?? []} />
-      <InsertCard c={c} form={form} isDirty={isDirty} actions={actions} cases={cases ?? []} />
+      {isEmptyCase(c) ? (
+        <RemoveCard c={c} isDirty={isDirty} actions={actions} cases={cases ?? []} />
+      ) : (
+        <InsertCard c={c} form={form} isDirty={isDirty} actions={actions} cases={cases ?? []} />
+      )}
       <ResetCard c={c} actions={actions} />
       <CaseNav n={n} />
     </>
