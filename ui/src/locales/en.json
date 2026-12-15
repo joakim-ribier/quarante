@@ -143,6 +143,12 @@
       "title": "Calendar",
       "grid": "The {{total}} boxes"
     },
+    "placeholders": {
+      "recipient": "[WHOM]",
+      "subtitle": "[SUBTITLE]",
+      "note": "[THE HANDWRITTEN LINE]",
+      "signature": "[SIGNATURE]"
+    },
     "memoryPile": {
       "label": "Our memories",
       "next": "Another memory"
@@ -521,9 +527,11 @@
         "signature": "Signature at the bottom of the calendar",
         "initials": "Wax seal initials"
       },
-      "noteHelp": "Handwritten above the boxes. Empty, it disappears.",
+      "emptyHelp": "Empty: she sees “{{placeholder}}” in its place, on her calendar.",
+      "noteHelp": "Handwritten above the boxes.",
       "notePlaceholder": "A year of little surprises, just for you.",
       "birthday": "Her birthday (at the top of the calendar)",
+      "birthdayUnset": "Not chosen yet: she sees “{{date}}” in its place, on her calendar.",
       "lang": "Her language",
       "langHelp": "Her mails and her keepsakes are in this language. Her calendar follows her browser's language.",
       "langs": {

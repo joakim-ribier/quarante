@@ -75,6 +75,11 @@ Six onglets :
 | **Pêle-mêle** | les photos souvenirs : les ajouter, les cadrer, leur donner un titre et une date |
 | **Originaux** | les photos telles que prises, en pleine qualité, pour un album à la fin ; tout télécharger en zip |
 
+Son prénom, le sous-titre, le mot manuscrit et la signature ne sont pas obligatoires. Tant qu'un
+de ces textes est vide, son calendrier montre sa place entre crochets (« [SOUS-TITRE] »), et une
+note sous le champ le rappelle. De même, tant que son anniversaire n'est pas choisi, c'est le
+1er janvier 1970.
+
 ![L'onglet « Elle » : son prénom, son anniversaire, sa langue et son adresse mail]({{ '/assets/images/fr/admin-settings-elle.png' | relative_url }})
 
 ![L'onglet « Pêle-mêle » : les photos souvenirs, leur titre et leur date]({{ '/assets/images/fr/admin-settings-souvenirs.png' | relative_url }})

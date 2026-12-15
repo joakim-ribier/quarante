@@ -6,7 +6,6 @@ import { Earrings } from "./Earrings";
 import "./decor.css";
 
 export function HandNote({ text }: { text: string }) {
-  if (!text) return null;
   return (
     <p className="hand-note">
       <span>{text}</span>

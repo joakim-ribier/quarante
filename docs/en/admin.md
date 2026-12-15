@@ -78,6 +78,10 @@ Six tabs:
 | **Collage** | the memories: add them, frame them, give them a title and a date |
 | **Originals** | the photos as taken, in full quality, for an album at the end; all downloaded as a zip |
 
+Her name, the subtitle, the handwritten line and the signature are not required. While one of
+them is empty, her calendar shows its place in brackets ("[SUBTITLE]"), and a note under the field
+says so. Likewise, until her birthday is chosen, it is 1 January 1970.
+
 ![The "Her" tab: her name, her birthday, her language and her mail address]({{ '/assets/images/en/admin-settings-elle.png' | relative_url }})
 
 ![The "Collage" tab: the memories, their title and their date]({{ '/assets/images/en/admin-settings-souvenirs.png' | relative_url }})

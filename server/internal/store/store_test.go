@@ -19,6 +19,10 @@ func TestOpen(t *testing.T) {
 		t.Fatalf("a new file: version %d, %d cases, memories %v, or no secret", d.Version, len(d.Cases), d.Memories)
 	}
 
+	if d.Settings.StartDate != DefaultStartDate {
+		t.Errorf("a new file's birthday: %q, want %q", d.Settings.StartDate, DefaultStartDate)
+	}
+
 	err = st.Update(func(d *Data) error {
 		d.Case(2).Date = "2026-12-15"
 		return nil

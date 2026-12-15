@@ -164,11 +164,6 @@
   filter: drop-shadow(0 3px 4px rgba(var(--shadow), 0.2));
 }
 
-/* Without a subtitle, the cases come up to where they lie. */
-.cal-header:not(:has(> p)) :is(.restaurant-bill, .rose) {
-  display: none;
-}
-
 /* The collage: polaroids piled over the whole window, fixed behind the
    page. The calendar lies on them as an opaque sheet (calendar.css). */
 .collage {

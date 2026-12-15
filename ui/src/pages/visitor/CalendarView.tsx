@@ -40,7 +40,7 @@ export function CalendarView({ data, themeToggle, linkTo, opensLocked }: Props) 
       <CalendarHeader settings={settings} />
       <Progress cases={cases} next={anyLocked ? (next ?? "") : undefined} nextAt={nextAt} linkTo={linkTo} />
       <ReadyPostit ready={ready} linkTo={linkTo} />
-      <HandNote text={settings.note} />
+      <HandNote text={settings.note || t("placeholders.note")} />
 
       <section className="grid" aria-label={t("calendar.grid", { total: cases.length })}>
         {cases.map((c) => (
@@ -48,13 +48,11 @@ export function CalendarView({ data, themeToggle, linkTo, opensLocked }: Props) 
         ))}
       </section>
 
-      {settings.signature && (
-        <footer className="cal-footer">
-          <span>{settings.signature}</span>
-          <Doodle kind="heart" className="footer-heart" />
-          <Kiss />
-        </footer>
-      )}
+      <footer className="cal-footer">
+        <span>{settings.signature || t("placeholders.signature")}</span>
+        <Doodle kind="heart" className="footer-heart" />
+        <Kiss />
+      </footer>
     </CollagePage>
   );
 }

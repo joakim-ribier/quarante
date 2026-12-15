@@ -143,6 +143,12 @@
       "title": "Calendrier",
       "grid": "Les {{total}} cases"
     },
+    "placeholders": {
+      "recipient": "[QUI]",
+      "subtitle": "[SOUS-TITRE]",
+      "note": "[LE MOT MANUSCRIT]",
+      "signature": "[SIGNATURE]"
+    },
     "memoryPile": {
       "label": "Nos souvenirs",
       "next": "Un autre souvenir"
@@ -521,9 +527,11 @@
         "signature": "Signature en bas du calendrier",
         "initials": "Initiales du cachet de cire"
       },
-      "noteHelp": "Écrit à la main au-dessus des cases. Vide, il disparaît.",
+      "emptyHelp": "Vide : elle voit « {{placeholder}} » à la place, sur son calendrier.",
+      "noteHelp": "Écrit à la main au-dessus des cases.",
       "notePlaceholder": "Une année de petites surprises, rien que pour toi.",
       "birthday": "Son anniversaire (en haut du calendrier)",
+      "birthdayUnset": "Pas encore choisi : elle voit « {{date}} » à la place, sur son calendrier.",
       "lang": "Sa langue",
       "langHelp": "Ses mails et ses souvenirs sont dans cette langue. Son calendrier, lui, suit la langue de son navigateur.",
       "langs": {

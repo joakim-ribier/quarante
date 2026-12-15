@@ -70,6 +70,37 @@ describe("the settings", () => {
   });
 });
 
+describe("a text not written yet", () => {
+  const blank = { ...settings, recipient: "", subtitle: "", note: "", signature: "", startDate: "1970-01-01" };
+
+  it("says what she sees in its place, until it is written", async () => {
+    serve({ ...pages, "GET /api/admin/settings": blank });
+    const user = openApp("/admin/reglages/elle");
+
+    expect(await screen.findByText("Vide : elle voit « [QUI] » à la place, sur son calendrier.")).toBeTruthy();
+    expect(screen.getByText("Pas encore choisi : elle voit « 1 janv. 1970 » à la place, sur son calendrier.")).toBeTruthy();
+    await user.type(screen.getByLabelText("Pour qui"), "Léa");
+    expect(screen.queryByText(/« \[QUI\] »/)).toBeNull();
+
+    await user.click(await tab("De ta part"));
+    expect(await screen.findByText("Vide : elle voit « [SIGNATURE] » à la place, sur son calendrier.")).toBeTruthy();
+    await user.click(await tab("Calendrier"));
+    expect(await screen.findByText("Vide : elle voit « [SOUS-TITRE] » à la place, sur son calendrier.")).toBeTruthy();
+    expect(screen.getByText(/Vide : elle voit « \[LE MOT MANUSCRIT\] »/)).toBeTruthy();
+  });
+
+  it("says nothing once written", async () => {
+    serve({ ...pages, "GET /api/admin/settings": { ...settings, subtitle: "Un an", note: "Pour toi", signature: "Paul" } });
+    const user = openApp("/admin/reglages/elle");
+
+    await screen.findByLabelText("Pour qui");
+    expect(screen.queryByText(/elle voit/)).toBeNull();
+    await user.click(await tab("Calendrier"));
+    await screen.findByText("Sous-titre");
+    expect(screen.queryByText(/elle voit/)).toBeNull();
+  });
+});
+
 describe("the mails' settings", () => {
   it("say so when the server sends none", async () => {
     serve({ ...pages, "GET /api/admin/mail": { ...mailSettings, canSend: false } });

@@ -17,7 +17,7 @@ export function GiftTag({ recipient, date }: Props) {
     <div className="gift-tag">
       <InkBlot />
       <div className="tag-card">
-        {recipient && <span className="tag-for">{t("for", { name: recipient })}</span>}
+        <span className="tag-for">{t("for", { name: recipient })}</span>
         <span className="tag-date">{shortDate(date, true)}</span>
       </div>
       <TagString />

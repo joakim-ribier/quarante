@@ -3,7 +3,7 @@
 // collage's photos, the originals. The form's tabs
 // share one draft, saved whole.
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, NavLink, useParams } from "react-router";
 import { adminApi } from "../../api/admin";
@@ -13,6 +13,8 @@ import { Flash } from "../../components/Flash";
 import { useAction } from "../../hooks/useAction";
 import { useLoad } from "../../hooks/useLoad";
 import { LANGS } from "../../i18n";
+import { DEFAULT_START_DATE } from "../../lib/app";
+import { shortDate } from "../../lib/format";
 import { setAccent } from "../../lib/theme";
 import { EmojiField } from "./EmojiField";
 import { MailField, SenderName, TestMails } from "./MailField";
@@ -140,6 +142,9 @@ function HerFields({ s, set, mailField }: FieldsProps & { mailField: ReactNode }
         <div className="when">
           <DateField label={t("settings.birthday")} value={s.startDate} onChange={(startDate) => set({ startDate })} />
         </div>
+        {s.startDate === DEFAULT_START_DATE && (
+          <small className="help">{t("settings.birthdayUnset", { date: shortDate(DEFAULT_START_DATE, true) })}</small>
+        )}
       </div>
       <ChipsField label={t("settings.lang")} options={langs} value={s.lang} onChange={(lang) => set({ lang })}>
         {t("settings.langHelp")}
@@ -163,6 +168,7 @@ function SenderFields({ s, set }: FieldsProps) {
 
 function CalendarFields({ s, set }: FieldsProps) {
   const { t } = useTranslation("admin");
+  const emptyHelp = useEmptyHelp();
   const backgrounds = BACKGROUNDS.map((value) => ({ value, label: t(`settings.backgrounds.${value}`) }));
   return (
     <>
@@ -171,13 +177,14 @@ function CalendarFields({ s, set }: FieldsProps) {
         label={t("settings.texts.subtitle")}
         value={s.subtitle}
         maxLength={TEXT_MAX.subtitle}
+        help={emptyHelp("subtitle", s.subtitle) ?? undefined}
         onChange={(subtitle) => set({ subtitle })}
       />
       <EmojiField
         label={t("settings.texts.note")}
         value={s.note}
         maxLength={TEXT_MAX.note}
-        help={t("settings.noteHelp")}
+        help={[t("settings.noteHelp"), emptyHelp("note", s.note)].filter(Boolean).join(" ")}
         placeholder={t("settings.notePlaceholder")}
         onChange={(note) => set({ note })}
       />
@@ -207,12 +214,29 @@ function CalendarFields({ s, set }: FieldsProps) {
 /** One text setting, by its key. */
 function TextField({ k, s, set }: FieldsProps & { k: TextKey }) {
   const { t } = useTranslation("admin");
+  const emptyHelp = useEmptyHelp();
+  const help = isShownEmpty(k) ? emptyHelp(k, s[k]) : null;
+  const id = useId();
+  // The help is beside the label, not in it: the field's name stays its own.
   return (
-    <label className="field">
-      <span>{t(`settings.texts.${k}`)}</span>
-      <input value={s[k]} maxLength={TEXT_MAX[k]} onChange={(e) => set({ [k]: e.target.value })} />
-    </label>
+    <div className="field">
+      <label htmlFor={id}>{t(`settings.texts.${k}`)}</label>
+      <input id={id} value={s[k]} maxLength={TEXT_MAX[k]} onChange={(e) => set({ [k]: e.target.value })} />
+      {help && <small className="help">{help}</small>}
+    </div>
   );
+}
+
+/** Her calendar's texts that show their place while not written. */
+const SHOWN_EMPTY = ["recipient", "subtitle", "note", "signature"] as const;
+type ShownEmpty = (typeof SHOWN_EMPTY)[number];
+const isShownEmpty = (k: TextKey): k is ShownEmpty => (SHOWN_EMPTY as readonly string[]).includes(k);
+
+/** What she sees in its place while a text is empty; null once written. */
+function useEmptyHelp() {
+  const { t } = useTranslation("admin");
+  return (k: ShownEmpty, value: string): string | null =>
+    value.trim() ? null : t("settings.emptyHelp", { placeholder: t(`placeholders.${k}`, { ns: "visitor" }) });
 }
 
 interface ChipsFieldProps<T extends string> {

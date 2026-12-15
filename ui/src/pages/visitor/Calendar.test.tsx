@@ -24,6 +24,25 @@ describe("her calendar", () => {
     expect(screen.getByText("1 déc. 2026")).toBeTruthy();
   });
 
+  it("shows the place of each text not written yet, named as in the admin", async () => {
+    const blank = { ...calendarData.settings, recipient: "", subtitle: "", note: "", signature: "", startDate: "1970-01-01" };
+    serve({ "GET /api/calendar": { ...calendarData, settings: blank } });
+    openApp("/");
+
+    expect(await screen.findByText("Pour [QUI]")).toBeTruthy();
+    expect(screen.getByText("1 janv. 1970")).toBeTruthy();
+    for (const place of ["[SOUS-TITRE]", "[LE MOT MANUSCRIT]", "[SIGNATURE]"]) expect(screen.getByText(place)).toBeTruthy();
+  });
+
+  it("shows the texts once written", async () => {
+    const written = { ...calendarData.settings, subtitle: "Une année de surprises", note: "Rien que pour toi", signature: "Paul" };
+    serve({ "GET /api/calendar": { ...calendarData, settings: written } });
+    openApp("/");
+
+    for (const text of ["Une année de surprises", "Rien que pour toi", "Paul"]) expect(await screen.findByText(text)).toBeTruthy();
+    expect(screen.queryByText(/^\[/)).toBeNull();
+  });
+
   it("says so when the link is wrong", async () => {
     serve({ "POST /api/visitor/login": () => refusal(401, "link_invalid") });
     openApp("/?k=wrong");

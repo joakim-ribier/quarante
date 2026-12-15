@@ -196,6 +196,11 @@ type Store struct {
 // VisitorTokenBytes is the randomness of the visitor's link (its token).
 const VisitorTokenBytes = 24
 
+// DefaultStartDate is the birthday of a new file, until the admin sets hers:
+// a day no one will take for it, shown as the other texts' places are
+// (ui: lib/app, DEFAULT_START_DATE).
+const DefaultStartDate = "1970-01-01"
+
 // DefaultOpenTime is the hour cases open, until the admin sets another.
 const DefaultOpenTime = "09:00"
 
@@ -229,10 +234,7 @@ func Open(path string) (*Store, error) {
 		return nil, err
 	}
 
-	// The calendar starts the day it is created, until the admin sets the birthday.
-	today := time.Now().In(calendar.Location).Format(time.DateOnly)
-
-	d := Data{Version: currentVersion, Settings: DefaultSettings(today), Memories: []Memory{}}
+	d := Data{Version: currentVersion, Settings: DefaultSettings(DefaultStartDate), Memories: []Memory{}}
 	if d.Secret, err = RandomToken(32); err != nil {
 		return nil, err
 	}
