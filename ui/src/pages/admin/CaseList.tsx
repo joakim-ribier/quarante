@@ -12,6 +12,7 @@ import { useLoad } from "../../hooks/useLoad";
 import { CASE_COUNT } from "../../lib/app";
 import { shortDate } from "../../lib/format";
 import { FramedPhoto } from "../../components/FramedPhoto";
+import { ProgressBar } from "../../components/ProgressBar";
 import { CENTERED } from "../../lib/frame";
 import { caseContents, isEmptyCase } from "../../lib/status";
 import { CaseGrid } from "./CaseGrid";
@@ -45,7 +46,7 @@ export function CaseList() {
     localStorage.setItem(VIEW_KEY, v);
   };
 
-  const { flash, run } = useAction();
+  const { busy, flash, run } = useAction();
   const drag = useGiftDrag(cases ?? [], async (from, to) => {
     const done = t(isEmptyCase(to) ? "move.moved" : "move.swapped", { from: from.n, to: to.n });
     const next = await run(() => adminApi.swapGifts(from.n, to.n), done);
@@ -76,6 +77,7 @@ export function CaseList() {
           </div>
         </div>
         <p className="help drag-help">{t("move.dragHelp")}</p>
+        {busy && <ProgressBar label={t("move.moving")} />}
         <Flash flash={flash ?? (error && { ok: false, text: error.message })} />
         {view === "grid" ? (
           <CaseGrid cases={cases ?? []} keep={FILTERS[filter].keep} drag={drag} />

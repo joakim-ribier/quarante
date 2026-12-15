@@ -425,6 +425,7 @@
       "fixed": "Box {{n}} is activated: deactivate it first",
       "moved": "Gift moved from box {{from}} to box {{to}}.",
       "arrived": "The gift is now in box {{n}}.",
+      "moving": "Moving the gift…",
       "swapped": "Gifts of boxes {{from}} and {{to}} exchanged."
     },
     "reset": {

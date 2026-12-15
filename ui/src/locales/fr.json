@@ -425,6 +425,7 @@
       "fixed": "Case {{n}} activée : désactive-la d'abord",
       "moved": "Cadeau déplacé de la case {{from}} à la case {{to}}.",
       "arrived": "Le cadeau est maintenant dans la case {{n}}.",
+      "moving": "Déplacement du cadeau…",
       "swapped": "Cadeaux des cases {{from}} et {{to}} échangés."
     },
     "reset": {

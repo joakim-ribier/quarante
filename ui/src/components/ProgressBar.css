@@ -33,6 +33,13 @@
     var(--accent);
   animation: bar-run 0.8s linear infinite;
 }
+/* Waiting on the server: full, and nothing at first, it would flicker. */
+.progress-bar.waiting {
+  animation: busy-appear 0.2s 0.3s backwards;
+}
+.progress-bar.waiting .bar-fill {
+  width: 100%;
+}
 @keyframes bar-run {
   to {
     background-position:

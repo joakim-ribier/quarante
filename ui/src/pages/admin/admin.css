@@ -458,6 +458,26 @@
 .move-row {
   flex-wrap: nowrap;
 }
+/* A long title ends in "…" rather than pushing the button out of the card:
+   Tailwind's classes do not work here (styles/tailwind.css). */
+.move-row .move-to {
+  flex: 1;
+  min-width: 0;
+}
+.move-to-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.move-row .btn {
+  flex: none;
+}
+/* Moving, when the server is slow to answer: under the button, or above the grid. */
+.move-card > .progress-bar {
+  margin-top: 16px;
+}
+.drag-help + .progress-bar {
+  margin-bottom: 14px;
+}
 /* "Sans date", under the month (DateField). */
 .date-none {
   padding: 0 12px 12px;
