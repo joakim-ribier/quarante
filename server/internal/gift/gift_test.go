@@ -714,6 +714,108 @@ func TestSwapGifts(t *testing.T) {
 	}
 }
 
+func TestInsertCase(t *testing.T) {
+	t.Parallel()
+
+	const hour = "20:30"
+
+	notified := testNow
+	s := newService(t, func(d *store.Data) {
+		write(d, 1, "2027-01-12", "One", true)
+		write(d, 2, "2027-01-16", "Two", true)
+		write(d, 3, "2027-01-20", "Three", false)
+		d.Case(4).Date = "2027-02-01"
+		write(d, 5, "2027-02-10", "Five", false)
+		d.Case(2).NotifiedAt = &notified
+		d.Case(3).Time = hour
+	})
+
+	after, err := s.InsertCase(2)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// The cases from 2 move one case on, whole, up to the empty case 4,
+	// whose date goes; case 2 is left empty, with no date. Case 5 stays.
+	type row struct {
+		date, hour, title string
+		active, notified  bool
+	}
+
+	for i, want := range []row{
+		{date: "2027-01-12", title: "One", active: true},
+		{},
+		{date: "2027-01-16", title: "Two", active: true, notified: true},
+		{date: "2027-01-20", hour: hour, title: "Three"},
+		{date: "2027-02-10", title: "Five"},
+	} {
+		c := after[i]
+
+		got := row{c.Date, c.Time, c.Title, c.Active, c.NotifiedAt != nil}
+		if c.N != i+1 || got != want {
+			t.Errorf("case %d: %+v, want case %d: %+v", c.N, got, i+1, want)
+		}
+	}
+}
+
+func TestInsertCase_Refused(t *testing.T) {
+	t.Parallel()
+
+	opened := testNow
+
+	tests := []struct {
+		name     string
+		setup    func(d *store.Data)
+		n        int
+		wantCode string // empty: not found
+		wantN    int
+	}{
+		{
+			name:     "before an opened case",
+			setup:    func(d *store.Data) { d.Case(3).OpenedAt = &opened },
+			n:        2,
+			wantCode: apierr.InsertOpened,
+			wantN:    3,
+		},
+		{
+			name: "no empty case after",
+			setup: func(d *store.Data) {
+				for n := 4; n <= 40; n++ {
+					write(d, n, laterDate, "Full", false)
+				}
+			},
+			n:        2,
+			wantCode: apierr.InsertNoRoom,
+			wantN:    2,
+		},
+		{name: "at no case", setup: func(*store.Data) {}, n: 41},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			s := newService(t, func(d *store.Data) {
+				write(d, 2, laterDate, "Two", false)
+				write(d, 3, laterDate, "Three", true)
+				tt.setup(d)
+			})
+
+			_, err := s.InsertCase(tt.n)
+			state, _ := errors.AsType[*StateError](err)
+
+			switch {
+			case tt.wantCode == "" && errors.Is(err, ErrNotFound):
+			case state != nil && state.Code == tt.wantCode && state.Params["n"] == tt.wantN:
+			default:
+				t.Errorf("InsertCase(%d) = %v, want %q for case %d", tt.n, err, tt.wantCode, tt.wantN)
+			}
+
+			if c, err := s.Case(2); err != nil || c.Title != "Two" {
+				t.Errorf("case 2 changed: %+v, %v", c, err)
+			}
+		})
+	}
+}
+
 func TestSwapGifts_Refused(t *testing.T) {
 	t.Parallel()
 

@@ -1,6 +1,7 @@
 package gift
 
 import (
+	"strings"
 	"time"
 
 	"github.com/joakim-ribier/quarante/server/internal/apierr"
@@ -189,6 +190,52 @@ func (s *Service) SwapGifts(n, with int) ([]AdminCase, error) {
 	s.log.Info("gifts swapped", "case", n, "with", with)
 
 	return s.Cases(), nil
+}
+
+// InsertCase empties case n for a new gift: it and each case after it move
+// one case on, up to the first empty case, which they take. A case moves
+// whole: gift, date, hour, activation, reminder. So the calendar keeps its
+// order, and case n is left with no date, for the new gift's. A case she
+// has opened does not move: she has seen it there.
+func (s *Service) InsertCase(n int) ([]AdminCase, error) {
+	err := s.store.Update(func(d *store.Data) error {
+		if d.Case(n) == nil {
+			return ErrNotFound
+		}
+
+		free := n
+		for ; d.Case(free) != nil && !isEmpty(*d.Case(free)); free++ {
+			if c := d.Case(free); c.OpenedAt != nil {
+				return &StateError{Code: apierr.InsertOpened, Params: map[string]any{"n": c.N}}
+			}
+		}
+
+		if d.Case(free) == nil {
+			return &StateError{Code: apierr.InsertNoRoom, Params: map[string]any{"n": n}}
+		}
+
+		for i := free; i > n; i-- {
+			c := d.Case(i)
+			*c = *d.Case(i - 1)
+			c.N = i
+		}
+
+		*d.Case(n) = store.Case{N: n}
+
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	s.log.Info("case inserted", "case", n)
+
+	return s.Cases(), nil
+}
+
+// isEmpty tells whether a case holds no gift yet (ui: lib/status, isEmptyCase).
+func isEmpty(c store.Case) bool {
+	return c.Title == "" && c.Photo == "" && strings.TrimSpace(c.Message) == ""
 }
 
 // Activate makes case n openable from its date. It needs a title and a date.

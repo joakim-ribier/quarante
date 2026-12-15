@@ -69,6 +69,10 @@ const (
 	CaseNotMovable = "case_not_movable"
 	// CaseSame: a case swapped with itself.
 	CaseSame = "case_same"
+	// InsertNoRoom: no empty case after case "n" for the gifts to move into.
+	InsertNoRoom = "insert_no_room"
+	// InsertOpened gives the opened case, which cannot move, in the param "n".
+	InsertOpened = "insert_opened"
 
 	MailAddressInvalid = "mail_address_invalid"
 	// SenderNameInvalid gives the most characters in the param "max".

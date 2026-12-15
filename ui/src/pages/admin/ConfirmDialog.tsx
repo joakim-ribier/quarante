@@ -12,13 +12,15 @@ interface Props {
   word?: string;
   /** The confirming button's text. */
   action: string;
+  /** Whether it loses something: the button in red. Otherwise the usual one. */
+  isDanger?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
   /** What will happen. */
   children: ReactNode;
 }
 
-export function ConfirmDialog({ title, word, action, onConfirm, onCancel, children }: Props) {
+export function ConfirmDialog({ title, word, action, isDanger = true, onConfirm, onCancel, children }: Props) {
   const { t } = useTranslation("admin");
   const [typed, setTyped] = useState("");
   const isConfirmed = !word || typed.trim().toLowerCase() === word;
@@ -44,7 +46,7 @@ export function ConfirmDialog({ title, word, action, onConfirm, onCancel, childr
           <button type="button" className="btn light" onClick={onCancel}>
             {t("shared.cancel")}
           </button>
-          <button type="submit" className="btn danger" disabled={!isConfirmed}>
+          <button type="submit" className={isDanger ? "btn danger" : "btn"} disabled={!isConfirmed}>
             {action}
           </button>
         </div>

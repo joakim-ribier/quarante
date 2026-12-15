@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { adminCase, adminCases, loggedIn } from "../../testing/data";
 import { openApp } from "../../testing/openApp";
@@ -113,5 +113,64 @@ describe("a gift dragged onto another case", () => {
     drag(screen.getByRole("link", { name: /Un concert/ }), screen.getByRole("link", { name: /Un livre rare/ }));
     expect(await screen.findByText("Cadeaux des cases 3 et 4 échangés.")).toBeTruthy();
     expect(changes(calls)).toHaveLength(1);
+  });
+});
+
+describe("a case intercaled in the grid", () => {
+  const [opened, active, planned] = adminCases;
+  const cases = [opened, active, planned, adminCase(4, { title: "Un livre rare" }), adminCase(5)];
+  const tile = (n: number) => screen.findByRole("link", { name: new RegExp(`^Case ${n}\\b`) });
+
+  it("lists every case that moves, and frees the one picked", async () => {
+    const after = [opened, adminCase(2), { ...active, n: 3 }, { ...planned, n: 4 }, adminCase(5, { title: "Un livre rare" })];
+    const calls = serve({ ...loggedIn, "GET /api/admin/cases": cases, "POST /api/admin/cases/2/insert": after });
+    const user = openApp("/admin");
+
+    await tile(1);
+    await user.click(screen.getByRole("button", { name: "Intercaler" }));
+    await user.click(await tile(2));
+    const dialog = await screen.findByRole("dialog");
+    expect([...dialog.querySelectorAll("li")].map((li) => li.textContent)).toEqual([
+      "2→3Un dîner10 déc. · activée",
+      "3→4Un concert19 déc.",
+      "4→5Un livre rareSans date",
+      "2Vide, pour ton nouveau cadeausans date : à toi de lui en donner une",
+    ]);
+    await user.click(within(dialog).getByRole("button", { name: "Intercaler" }));
+
+    expect(await screen.findByText("Case 2 libérée : les suivantes ont avancé d'une case. Donne-lui une date.")).toBeTruthy();
+    expect(changes(calls)).toEqual([{ route: "POST /api/admin/cases/2/insert", body: undefined }]);
+    expect((await tile(5)).textContent).toContain("Un livre rare");
+    expect(screen.getByRole("button", { name: "Intercaler" }).getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("says why a case cannot be freed, and asks nothing", async () => {
+    const calls = serve({ ...loggedIn, "GET /api/admin/cases": cases });
+    const user = openApp("/admin");
+
+    await tile(1);
+    await user.click(screen.getByRole("button", { name: "Intercaler" }));
+    await user.click(await tile(1));
+    expect(await screen.findByText("Elle a déjà ouvert la case 1 : impossible d'intercaler avant elle.")).toBeTruthy();
+    await user.click(await tile(5));
+    expect(await screen.findByText("Cette case est déjà vide.")).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(changes(calls)).toEqual([]);
+  });
+
+  it("shows a bar while the server works", async () => {
+    let answer = (_: Response) => {};
+    const slow = () => new Promise<Response>((resolve) => (answer = resolve));
+    serve({ ...loggedIn, "GET /api/admin/cases": cases, "POST /api/admin/cases/3/insert": slow });
+    const user = openApp("/admin");
+
+    await tile(1);
+    await user.click(screen.getByRole("button", { name: "Intercaler" }));
+    await user.click(await tile(3));
+    await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Intercaler" }));
+    expect(await screen.findByRole("progressbar", { name: "Décalage des cases…" })).toBeTruthy();
+    answer(Response.json({ error: "insert_no_room", params: { n: 3 } }, { status: 409 }));
+    expect(await screen.findByText("Aucune case vide après la case 3 : rien ne peut avancer.")).toBeTruthy();
+    expect(screen.queryByRole("progressbar")).toBeNull();
   });
 });

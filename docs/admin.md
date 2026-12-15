@@ -24,6 +24,12 @@ Les 40 cases en grille ou en liste, filtrées (toutes, à venir, ouvertes). La c
 dit où elle en est : pas activée, activée, prête, ouverte, ou en retard. Pour déplacer un
 cadeau, glisse sa case sur une autre : les deux s'échangent, les dates restent.
 
+Pour **intercaler une case**, par exemple un cadeau le 15 entre ceux du 12 et du 16, choisis
+« Intercaler » puis la case du 16. Une fenêtre liste les cases qui vont bouger. Chacune avance
+d'une case jusqu'à la prochaine case vide, avec sa date, son heure et son activation. La case
+choisie reste vide, sans date : à toi de lui en donner une. C'est impossible avant une case
+déjà ouverte, ou sans case vide après. Pendant que le serveur travaille, une barre le montre.
+
 ![La liste des cases : huit ouvertes, la neuvième prête, la dixième vide]({{ '/assets/images/fr/admin-cases.png' | relative_url }})
 
 ## Une case
@@ -36,7 +42,8 @@ cadeau, glisse sa case sur une autre : les deux s'échangent, les dates restent.
   avant sa date et son heure, elle reste fermée, avec un compte à rebours.
 - **Sa réponse** et **son souvenir**, une fois faits. **Ses mails** : renvoyer le rappel ou son
   souvenir.
-- **Déplacer le cadeau** vers une autre case, ou **vider la case**.
+- **Déplacer le cadeau** vers une autre case, **intercaler une case** à sa place, ou **vider la
+  case**.
 
 ![La case 9 dans l'admin : le lien secret, puis le cadeau, son titre, son mot et son type]({{ '/assets/images/fr/admin-case.png' | relative_url }})
 

@@ -127,6 +127,18 @@ func (h *Handler) listCases(w http.ResponseWriter, _ *http.Request) {
 	h.writeCases(w, h.gifts.Cases())
 }
 
+// insertCase empties a case for a new gift, the next ones moving one case on,
+// and answers them all.
+func (h *Handler) insertCase(w http.ResponseWriter, r *http.Request) {
+	cases, err := h.gifts.InsertCase(caseNumber(r))
+	if err != nil {
+		h.writeError(w, r, err)
+		return
+	}
+
+	h.writeCases(w, cases)
+}
+
 // swapGifts exchanges the gifts of two cases, and answers them all.
 func (h *Handler) swapGifts(w http.ResponseWriter, r *http.Request) {
 	var in swapInput

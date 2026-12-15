@@ -57,6 +57,8 @@ export const adminApi = {
   resetCase: (n: number) => request<AdminCase>("DELETE", cases(n)),
   /** Exchanges what the two cases hold, each keeping its date; answers them all. */
   swapGifts: (n: number, other: number) => request<AdminCase[]>("POST", `${cases(n)}/swap`, { with: other }),
+  /** Empties case n for a new gift, its gift and the next ones moving one case on; answers them all. */
+  insertCase: (n: number) => request<AdminCase[]>("POST", `${cases(n)}/insert`),
   activate: (n: number) => request<AdminCase>("POST", `${cases(n)}/activate`),
   deactivate: (n: number) => request<AdminCase>("POST", `${cases(n)}/deactivate`),
   forgetOpening: (n: number) => request<AdminCase>("DELETE", `${cases(n)}/opened`),

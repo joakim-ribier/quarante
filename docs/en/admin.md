@@ -27,6 +27,12 @@ The 40 boxes as a grid or a list, filtered (all, upcoming, opened). A box's colo
 it stands: not activated, activated, ready, opened, or late. To move a gift, drag its box onto
 another: the two swap, the dates stay.
 
+To **insert a box**, say a gift on the 15th between those of the 12th and the 16th, pick
+"Insert", then the box of the 16th. A window lists the boxes that will move. Each one moves on
+by one box, up to the next empty box, with its date, time and activation. The box picked is
+left empty, with no date: give it one. It cannot be done before a box already opened, nor with
+no empty box after. While the server works, a bar shows it.
+
 ![The boxes: eight opened, the ninth ready, the tenth empty]({{ '/assets/images/en/admin-cases.png' | relative_url }})
 
 ## A box
@@ -39,7 +45,7 @@ another: the two swap, the dates stay.
   its date and time, it stays locked, with a countdown.
 - **Her answer** and **her keepsake**, once made. **Her mails**: send the reminder or her
   keepsake again.
-- **Move the gift** to another box, or **empty the box**.
+- **Move the gift** to another box, **insert a box** in its place, or **empty the box**.
 
 ![Box 9 in the admin: the secret link, then the gift, its title, its note and its kind]({{ '/assets/images/en/admin-case.png' | relative_url }})
 

@@ -405,6 +405,12 @@
   outline: 3px solid var(--accent);
   outline-offset: 1px;
 }
+/* Intercaling: where it may go, the others greyed as .fixed. */
+.case-tile.can-insert:is(:hover, :focus-visible),
+.case-rows a.can-insert:is(:hover, :focus-visible) {
+  outline: 3px dashed var(--accent);
+  outline-offset: 1px;
+}
 /* The two exchanging their gifts, when the server is slow to answer: the
    buttons' wheel (base.css), larger. Nothing at first, it would flicker. */
 .case-tile[aria-busy="true"],
@@ -475,7 +481,8 @@
 .move-card > .progress-bar {
   margin-top: 16px;
 }
-.drag-help + .progress-bar {
+.drag-help + .progress-bar,
+.case-bar + .progress-bar {
   margin-bottom: 14px;
 }
 /* "Sans date", under the month (DateField). */
@@ -896,6 +903,70 @@
 }
 .confirm h2 {
   margin: 0;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+}
+/* A question, not a page: narrower than the photo windows. */
+.modal:has(.confirm) {
+  width: min(520px, calc(100vw - 16px));
+}
+.confirm .help p {
+  margin: 0 0 10px;
+}
+/* Intercaling: each case that moves, then the one left empty. Scrolls when
+   many move, the buttons staying in sight. */
+.insert-moves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 45dvh;
+  overflow-y: auto;
+  border-top: 1px dashed var(--line);
+}
+.insert-moves li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px dashed var(--line);
+}
+.insert-moves .moves-n {
+  flex: none;
+  width: 92px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft);
+}
+.insert-moves .seal {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+.insert-moves .moves-what {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.insert-moves .moves-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink);
+}
+.insert-moves .moves-when {
+  font-size: 13px;
+}
+.insert-moves .freed .moves-title {
+  white-space: normal;
+}
+.insert-moves .freed .seal {
+  background: transparent;
+  color: var(--accent);
+  border: 2px dashed var(--accent);
 }
 .confirm .help {
   margin: 0;

@@ -58,6 +58,8 @@
       "date_required_to_activate": "Choose a date before activating the box.",
       "case_not_movable": "The gift of box {{n}} cannot move: it is activated or already open.",
       "case_same": "Choose another box.",
+      "insert_no_room": "No empty box after box {{n}}: nothing can move on.",
+      "insert_opened": "She has already opened box {{n}}: no box can be inserted before it.",
       "case_already_opened": "She has already opened this box.",
       "mail_address_invalid": "Invalid email address.",
       "sender_name_invalid": "Invalid sender name: one line, {{max}} characters at most."
@@ -427,6 +429,23 @@
       "arrived": "The gift is now in box {{n}}.",
       "moving": "Moving the gift…",
       "swapped": "Gifts of boxes {{from}} and {{to}} exchanged."
+    },
+    "insert": {
+      "heading": "Insert a box",
+      "help": "Free this box for a new gift: it and the next ones move one box on, up to the next empty box, with their dates and activation. It is left empty, with no date: give it one.",
+      "mode": "Insert",
+      "pick": "Choose the box to free: it and the next ones move one box on, up to the next empty box, with their dates and activation.",
+      "confirmTitle": "Insert a box at box {{n}}?",
+      "confirmIntro": "These boxes move one box on, each with its date, hour and activation:",
+      "active": "activated",
+      "freedTitle": "Empty, for your new gift",
+      "freedWhen": "no date: give it one",
+      "confirmAction": "Insert",
+      "moving": "Moving the boxes…",
+      "done": "Box {{n}} freed: the next ones moved one box on. Give it a date.",
+      "empty": "This box is empty already.",
+      "opened": "She has already opened box {{n}}: no box can be inserted before it.",
+      "noRoom": "No empty box after this one: nothing can move on."
     },
     "reset": {
       "heading": "Empty the box",

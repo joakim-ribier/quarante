@@ -327,3 +327,32 @@ describe("moving the gift, without a mouse", () => {
     expect(screen.queryByRole("button", { name: "Déplacer" })).toBeNull();
   });
 });
+
+describe("intercaling a case", () => {
+  const active = { ...planned, active: true, status: "waiting" as const };
+
+  it("saves what is being written, moves the case on and leaves this one empty", async () => {
+    const { calls, user } = openCasePage(active, {
+      "GET /api/admin/cases": [opened, active, adminCase(4)],
+      "PUT /api/admin/cases/3": active,
+      "POST /api/admin/cases/3/insert": [opened, adminCase(3), { ...active, n: 4 }],
+    });
+
+    await user.type(await screen.findByLabelText("Titre"), " !");
+    await user.click(await button("Intercaler une case"));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText("19 déc. · activée")).toBeTruthy();
+    await user.click(within(dialog).getByRole("button", { name: "Intercaler" }));
+
+    expect(await screen.findByText("Case 3 libérée : les suivantes ont avancé d'une case. Donne-lui une date.")).toBeTruthy();
+    await waitFor(() => expect(screen.getByLabelText<HTMLInputElement>("Titre").value).toBe(""));
+    expect(changes(calls).map((c) => c.route)).toEqual(["PUT /api/admin/cases/3", "POST /api/admin/cases/3/insert"]);
+  });
+
+  it("says why it cannot, with no empty case after", async () => {
+    openCasePage(planned, { "GET /api/admin/cases": [opened, ready, planned] });
+
+    expect(await screen.findByText("Aucune case vide après celle-ci : rien ne peut avancer.")).toBeTruthy();
+    expect((await button("Intercaler une case")).disabled).toBe(true);
+  });
+});

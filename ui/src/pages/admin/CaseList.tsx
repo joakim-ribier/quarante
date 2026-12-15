@@ -14,9 +14,11 @@ import { shortDate } from "../../lib/format";
 import { FramedPhoto } from "../../components/FramedPhoto";
 import { ProgressBar } from "../../components/ProgressBar";
 import { CENTERED } from "../../lib/frame";
+import { planInsert } from "../../lib/insert";
 import { caseContents, isEmptyCase } from "../../lib/status";
 import { CaseGrid } from "./CaseGrid";
 import { HeldGift } from "./HeldGift";
+import { InsertDialog, useInsertBlock } from "./InsertDialog";
 import { StatusBadge } from "./StatusBadge";
 import { type GiftDrag, useGiftDrag } from "./useGiftDrag";
 import { usePageTitle } from "../../hooks/usePageTitle";
@@ -46,12 +48,43 @@ export function CaseList() {
     localStorage.setItem(VIEW_KEY, v);
   };
 
-  const { busy, flash, run } = useAction();
+  const { busy, flash, run, show } = useAction();
+  // What the bar says while the server works: a move or an insert.
+  const [working, setWorking] = useState("");
+  const change = async (label: string, call: () => Promise<AdminCase[]>, done: string) => {
+    setWorking(label);
+    const next = await run(call, done);
+    if (next) setData(next);
+    return next !== undefined;
+  };
   const drag = useGiftDrag(cases ?? [], async (from, to) => {
     const done = t(isEmptyCase(to) ? "move.moved" : "move.swapped", { from: from.n, to: to.n });
-    const next = await run(() => adminApi.swapGifts(from.n, to.n), done);
-    if (next) setData(next);
+    await change(t("move.moving"), () => adminApi.swapGifts(from.n, to.n), done);
   });
+
+  // Intercaling: a click on a case asks to free it, instead of opening it.
+  const [isInserting, setInserting] = useState(false);
+  const [asked, setAsked] = useState<{ n: number; last: number } | null>(null);
+  const blockOf = useInsertBlock();
+  const insertPick: GiftDrag = {
+    held: null,
+    bind: (c) => ({
+      "data-drop": c.n,
+      onClick: (e: React.MouseEvent) => {
+        e.preventDefault();
+        const plan = planInsert(cases ?? [], c.n);
+        if ("last" in plan) setAsked({ n: c.n, last: plan.last });
+        else show({ ok: false, text: blockOf(plan) ?? "" });
+      },
+    }),
+    className: (c) => ("last" in planInsert(cases ?? [], c.n) ? " can-insert" : " fixed"),
+  };
+  const insert = async (n: number) => {
+    setAsked(null);
+    const isDone = await change(t("insert.moving"), () => adminApi.insertCase(n), t("insert.done", { n }));
+    if (isDone) setInserting(false);
+  };
+  const pick = isInserting ? insertPick : drag;
 
   const opened = cases?.filter(FILTERS.open.keep).length ?? 0;
   const shown = cases?.filter(FILTERS[filter].keep) ?? [];
@@ -75,23 +108,45 @@ export function CaseList() {
               </button>
             ))}
           </div>
+          <div className="chips">
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={isInserting}
+              onClick={() => {
+                setInserting(!isInserting);
+                show(null);
+              }}
+            >
+              {t("insert.mode")}
+            </button>
+          </div>
         </div>
-        <p className="help drag-help">{t("move.dragHelp")}</p>
-        {busy && <ProgressBar label={t("move.moving")} />}
+        {isInserting ? <p className="help insert-pick">{t("insert.pick")}</p> : <p className="help drag-help">{t("move.dragHelp")}</p>}
+        {busy && <ProgressBar label={working} />}
         <Flash flash={flash ?? (error && { ok: false, text: error.message })} />
         {view === "grid" ? (
-          <CaseGrid cases={cases ?? []} keep={FILTERS[filter].keep} drag={drag} />
+          <CaseGrid cases={cases ?? []} keep={FILTERS[filter].keep} drag={pick} />
         ) : (
           <ul className="case-rows">
             {shown.map((c) => (
               <li key={c.n}>
-                <CaseRow c={c} drag={drag} />
+                <CaseRow c={c} drag={pick} />
               </li>
             ))}
           </ul>
         )}
       </section>
       <HeldGift held={drag.held} />
+      {asked && (
+        <InsertDialog
+          n={asked.n}
+          last={asked.last}
+          cases={cases ?? []}
+          onConfirm={() => void insert(asked.n)}
+          onCancel={() => setAsked(null)}
+        />
+      )}
     </>
   );
 }

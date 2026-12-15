@@ -58,6 +58,8 @@
       "date_required_to_activate": "Choisis une date avant d'activer la case.",
       "case_not_movable": "Le cadeau de la case {{n}} ne peut pas bouger : elle est activée ou déjà ouverte.",
       "case_same": "Choisis une autre case.",
+      "insert_no_room": "Aucune case vide après la case {{n}} : rien ne peut avancer.",
+      "insert_opened": "Elle a déjà ouvert la case {{n}} : impossible d'intercaler avant elle.",
       "case_already_opened": "Elle a déjà ouvert cette case.",
       "mail_address_invalid": "Adresse mail invalide.",
       "sender_name_invalid": "Nom d'expéditeur invalide : une ligne, {{max}} caractères au plus."
@@ -427,6 +429,23 @@
       "arrived": "Le cadeau est maintenant dans la case {{n}}.",
       "moving": "Déplacement du cadeau…",
       "swapped": "Cadeaux des cases {{from}} et {{to}} échangés."
+    },
+    "insert": {
+      "heading": "Intercaler une case",
+      "help": "Libérer cette case pour un nouveau cadeau : elle et les suivantes avancent d'une case, jusqu'à la prochaine case vide, avec leur date et leur activation. Elle reste vide, sans date : à toi de lui en donner une.",
+      "mode": "Intercaler",
+      "pick": "Choisis la case à libérer : elle et les suivantes avancent d'une case, jusqu'à la prochaine case vide, avec leur date et leur activation.",
+      "confirmTitle": "Intercaler une case à la case {{n}} ?",
+      "confirmIntro": "Ces cases avancent d'une case, chacune avec sa date, son heure et son activation :",
+      "active": "activée",
+      "freedTitle": "Vide, pour ton nouveau cadeau",
+      "freedWhen": "sans date : à toi de lui en donner une",
+      "confirmAction": "Intercaler",
+      "moving": "Décalage des cases…",
+      "done": "Case {{n}} libérée : les suivantes ont avancé d'une case. Donne-lui une date.",
+      "empty": "Cette case est déjà vide.",
+      "opened": "Elle a déjà ouvert la case {{n}} : impossible d'intercaler avant elle.",
+      "noRoom": "Aucune case vide après celle-ci : rien ne peut avancer."
     },
     "reset": {
       "heading": "Vider la case",
