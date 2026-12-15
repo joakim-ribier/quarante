@@ -4,7 +4,12 @@ import { calendarData } from "../../testing/data";
 import { openApp } from "../../testing/openApp";
 import { serve } from "../../testing/server";
 
-const souvenirs = [1, 2].map((n) => ({ n, url: `/api/souvenirs/${n}?v=${n}`, at: "2026-12-02T10:00:00+04:00" }));
+const souvenirs = [1, 2].map((n) => ({
+  n,
+  url: `/api/souvenirs/${n}?v=${n}`,
+  thumb: `/api/souvenirs/${n}/thumb?v=${n}`,
+  at: "2026-12-02T10:00:00+04:00",
+}));
 const topPicture = () => document.querySelector<HTMLImageElement>(".memory.top img")?.alt ?? "";
 
 describe("her souvenirs", () => {

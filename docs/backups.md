@@ -7,7 +7,7 @@ nav_order: 7
 
 Tout ce qui ne se refait pas est dans `data/` : `data.json` (les cases, ses réponses, les
 réglages), `photos/`, et `originals/`, les photos telles que prises. Le reste (`cache/`, la
-liste des villes) se télécharge à nouveau.
+liste des villes et les miniatures des photos) se télécharge ou se refait tout seul.
 
 ## Chaque nuit
 

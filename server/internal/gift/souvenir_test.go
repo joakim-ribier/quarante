@@ -25,7 +25,7 @@ func TestMakeSouvenir_OnceForAll(t *testing.T) {
 		t.Fatalf("souvenir = %+v, want one made at %v", made, testNow)
 	}
 
-	f, err := s.VisitorSouvenir(1)
+	f, err := s.VisitorSouvenir(1, Whole)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -78,7 +78,7 @@ func TestMakeSouvenir_GoesWithTheCaseReset(t *testing.T) {
 		t.Errorf("souvenir %s of a reset case still on disk", file)
 	}
 
-	if _, err := s.Souvenir(1); !errors.Is(err, ErrNotFound) {
+	if _, err := s.Souvenir(1, Whole); !errors.Is(err, ErrNotFound) {
 		t.Errorf("souvenir of a reset case = %v, want ErrNotFound", err)
 	}
 }

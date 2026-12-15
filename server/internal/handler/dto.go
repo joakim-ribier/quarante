@@ -41,14 +41,18 @@ type calendarPage struct {
 
 // keptSouvenir is the souvenir of case N, in her calendar's pile of them.
 type keptSouvenir struct {
-	N   int       `json:"n"`
-	URL string    `json:"url"`
-	At  time.Time `json:"at"`
+	N   int    `json:"n"`
+	URL string `json:"url"`
+	// Thumb is its thumbnail, for the pile.
+	Thumb string    `json:"thumb"`
+	At    time.Time `json:"at"`
 }
 
 // framedPhoto is a photo of the collage, for the visitor.
 type framedPhoto struct {
-	URL   string     `json:"url"`
+	URL string `json:"url"`
+	// Thumb is its thumbnail, for the collage and the pile.
+	Thumb string     `json:"thumb"`
 	Crop  store.Crop `json:"crop"`
 	Title string     `json:"title"`
 	When  string     `json:"when"`
@@ -70,6 +74,8 @@ type memory struct {
 	Place   string `json:"place"`
 	// Source lets the admin's page skip a photo already sent.
 	Source string `json:"source"`
+	// HasThumb: its thumbnail is made; else something is wrong on the server.
+	HasThumb bool `json:"hasThumb"`
 }
 
 // caseDetail is a ready or open case, whole.
@@ -171,7 +177,7 @@ func toReply(prefix string, n int, r store.Reply, photoIDs []string) *reply {
 
 	out := &reply{Heart: r.Heart, Word: r.Word, Photos: photos, At: r.At}
 	if r.Souvenir != nil {
-		out.Souvenir = &souvenir{URL: souvenirURL(prefix, n, r.Souvenir.At), At: r.Souvenir.At}
+		out.Souvenir = &souvenir{URL: souvenirURL(prefix, n, r.Souvenir.At, gift.Whole), At: r.Souvenir.At}
 	}
 
 	return out
@@ -179,28 +185,47 @@ func toReply(prefix string, n int, r store.Reply, photoIDs []string) *reply {
 
 // souvenirURL is the address of case n's souvenir. A case reset may get
 // another: its time tells them apart.
-func souvenirURL(prefix string, n int, at time.Time) string {
-	return prefix + "/souvenirs/" + strconv.Itoa(n) + "?v=" + strconv.FormatInt(at.Unix(), 10)
+func souvenirURL(prefix string, n int, at time.Time, size gift.Size) string {
+	return prefix + "/souvenirs/" + strconv.Itoa(n) + sizePath(size) + "?v=" + strconv.FormatInt(at.Unix(), 10)
 }
 
 // memoryURL is the address of a photo of the collage. A memory's file
 // never changes, so its id is enough to cache it.
-func memoryURL(prefix, id string) string {
-	return prefix + "/memories/" + id
+func memoryURL(prefix, id string, size gift.Size) string {
+	return prefix + "/memories/" + id + sizePath(size)
+}
+
+// sizePath ends the address of a photo at size: its thumbnail's is the
+// photo's, then /thumb.
+func sizePath(size gift.Size) string {
+	if size == gift.Thumb {
+		return "/thumb"
+	}
+
+	return ""
+}
+
+// framed is a photo of the collage, its links under prefix.
+func framed(prefix string, m gift.MemoryView) framedPhoto {
+	return framedPhoto{
+		URL:   memoryURL(prefix, m.ID, gift.Whole),
+		Thumb: memoryURL(prefix, m.ID, gift.Thumb),
+		Crop:  m.Crop,
+		Title: m.Title,
+		When:  m.When,
+	}
 }
 
 func toMemories(memories []gift.MemoryView) []memory {
 	out := make([]memory, 0, len(memories))
 	for _, m := range memories {
 		out = append(out, memory{
-			ID:      m.ID,
-			URL:     memoryURL(adminPrefix, m.ID),
-			Crop:    m.Crop,
-			Title:   m.Title,
-			When:    m.When,
-			TakenAt: m.TakenAt,
-			Place:   m.Place,
-			Source:  m.Source,
+			ID:          m.ID,
+			framedPhoto: framed(adminPrefix, m),
+			TakenAt:     m.TakenAt,
+			Place:       m.Place,
+			Source:      m.Source,
+			HasThumb:    m.HasThumb,
 		})
 	}
 
@@ -220,7 +245,7 @@ func toCalendarPage(cal gift.Calendar, prefix string) calendarPage {
 		Souvenirs:   []keptSouvenir{},
 	}
 	for _, m := range cal.Memories {
-		page.Memories = append(page.Memories, framedPhoto{URL: memoryURL(prefix, m.ID), Crop: m.Crop, Title: m.Title, When: m.When})
+		page.Memories = append(page.Memories, framed(prefix, m))
 	}
 
 	for _, c := range cal.Cases {
@@ -231,7 +256,12 @@ func toCalendarPage(cal gift.Calendar, prefix string) calendarPage {
 			g.PhotoCrop = cropOf(g.Photo, c.Content.Crop)
 
 			if kept := c.Content.Reply.Souvenir; kept != nil {
-				page.Souvenirs = append(page.Souvenirs, keptSouvenir{N: c.N, URL: souvenirURL(prefix, c.N, kept.At), At: kept.At})
+				page.Souvenirs = append(page.Souvenirs, keptSouvenir{
+					N:     c.N,
+					URL:   souvenirURL(prefix, c.N, kept.At, gift.Whole),
+					Thumb: souvenirURL(prefix, c.N, kept.At, gift.Thumb),
+					At:    kept.At,
+				})
 			}
 		}
 

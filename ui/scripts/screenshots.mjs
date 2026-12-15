@@ -208,6 +208,7 @@ const children = [
       QUARANTE_ADMIN_PASSWORD: PASSWORD,
       QUARANTE_ADDR: `127.0.0.1:${apiPort}`,
       QUARANTE_DATA: join(dir, "data"),
+      QUARANTE_CACHE: join(dir, "cache"),
       QUARANTE_PLACES: join(repo, "cache/cities1000.txt"),
       QUARANTE_PUBLIC_URL: base,
       QUARANTE_NOW: NOW,

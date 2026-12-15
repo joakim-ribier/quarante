@@ -28,4 +28,11 @@ describe("the collage", () => {
     expect(shown()).toBe(photos.length);
     expect(drawn()).toBe(0);
   });
+
+  it("shows the photos' thumbnails, not the photos whole", async () => {
+    render(<Collage photos={photos} openable={[]} />);
+    await waitFor(() => expect(document.querySelectorAll(".memory img").length).toBe(photos.length));
+    const shown = [...document.querySelectorAll<HTMLImageElement>(".memory img")].map((img) => img.getAttribute("src"));
+    expect(shown.sort()).toEqual(photos.map((p) => p.thumb).sort());
+  });
 });

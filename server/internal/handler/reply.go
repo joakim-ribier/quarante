@@ -95,14 +95,18 @@ func (h *Handler) makeSouvenir(w http.ResponseWriter, r *http.Request) {
 	h.answerVisitorCase(w, r, c, err)
 }
 
-func (h *Handler) visitorSouvenir(w http.ResponseWriter, r *http.Request) {
-	f, err := h.gifts.VisitorSouvenir(caseNumber(r))
-	h.servePhoto(w, r, f, err)
+func (h *Handler) visitorSouvenir(size gift.Size) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		f, err := h.gifts.VisitorSouvenir(caseNumber(r), size)
+		h.servePhoto(w, r, f, err)
+	}
 }
 
-func (h *Handler) adminSouvenir(w http.ResponseWriter, r *http.Request) {
-	f, err := h.gifts.Souvenir(caseNumber(r))
-	h.servePhoto(w, r, f, err)
+func (h *Handler) adminSouvenir(size gift.Size) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		f, err := h.gifts.Souvenir(caseNumber(r), size)
+		h.servePhoto(w, r, f, err)
+	}
 }
 
 // answerVisitorCase answers with the case, or the error.

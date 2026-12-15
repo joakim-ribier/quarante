@@ -74,6 +74,8 @@ func (s *Service) storeUpload(prefix string, up Upload) (stored, error) {
 		return stored{}, errors.Join(err, s.forget(st))
 	}
 
+	s.thumbStored(photo)
+
 	return st, nil
 }
 

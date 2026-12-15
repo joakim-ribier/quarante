@@ -578,6 +578,8 @@
       "all": "All ({{n}})",
       "untitled": "Untitled ({{n}})",
       "allTitled": "All the photos have a title or a date.",
+      "thumbs": "Thumbnails: {{n}}/{{total}}.",
+      "thumbsMissing": "Thumbnails: {{n}}/{{total}}. The server could not make the others: these photos reach her whole, slower. Look at its logs.",
       "frameN": "Frame photo {{n}}",
       "clearTitle": "Remove all?",
       "clearWord": "remove",

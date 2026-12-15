@@ -35,7 +35,9 @@ func TestRead_Defaults(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if cfg.Addr != "127.0.0.1:8080" || cfg.PlacesPath != "elsewhere/cities1000.txt" || cfg.SMTP.From != "login@example.org" || cfg.IsDev {
+	isDefault := cfg.Addr == "127.0.0.1:8080" && cfg.PlacesPath == "elsewhere/cities1000.txt" && cfg.CacheDir == "cache" &&
+		cfg.SMTP.From == "login@example.org" && !cfg.IsDev
+	if !isDefault {
 		t.Errorf("Read() = %+v, want the defaults", cfg)
 	}
 }

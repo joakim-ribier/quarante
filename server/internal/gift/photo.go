@@ -131,6 +131,8 @@ func (s *Service) savePhoto(prefix string, photo []byte) (string, error) {
 		return "", fmt.Errorf("write photo: %w", err)
 	}
 
+	s.thumbStored(name)
+
 	return name, nil
 }
 
@@ -178,7 +180,8 @@ func (s *Service) dropPhoto(name string) {
 	}
 }
 
-// removePhoto deletes a stored photo; no name, nothing to do.
+// removePhoto deletes a stored photo, and its thumbnail; no name, nothing
+// to do.
 func (s *Service) removePhoto(name string) error {
 	if name == "" {
 		return nil
@@ -188,5 +191,5 @@ func (s *Service) removePhoto(name string) error {
 		return fmt.Errorf("remove photo: %w", err)
 	}
 
-	return nil
+	return s.removeThumb(name)
 }

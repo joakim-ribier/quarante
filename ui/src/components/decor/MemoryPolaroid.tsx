@@ -13,14 +13,16 @@ interface Props {
   seed: number;
   className?: string;
   style?: CSSProperties;
+  /** Its thumbnail, where it shows small (the collage); else the photo whole. */
+  isThumb?: boolean;
 }
 
-export function MemoryPolaroid({ photo, seed, className, style }: Props) {
+export function MemoryPolaroid({ photo, seed, className, style, isThumb = false }: Props) {
   const caption = memoryCaption(photo);
   return (
     <figure className={"memory " + (className ?? "")} style={{ ...style, "--r": `${tilt(seed) * 3}deg` } as CSSProperties}>
       <span className="tape" style={{ background: tape(seed) }} />
-      <Framed src={photo.url} crop={photo.crop} />
+      <Framed src={isThumb ? photo.thumb : photo.url} crop={photo.crop} />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

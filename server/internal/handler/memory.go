@@ -82,14 +82,18 @@ func (h *Handler) deleteMemory(w http.ResponseWriter, r *http.Request) {
 	h.answerMemories(w, r, memories, err)
 }
 
-func (h *Handler) adminMemory(w http.ResponseWriter, r *http.Request) {
-	f, err := h.gifts.Memory(chi.URLParam(r, "id"))
-	h.servePhoto(w, r, f, err)
+func (h *Handler) adminMemory(size gift.Size) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		f, err := h.gifts.Memory(chi.URLParam(r, "id"), size)
+		h.servePhoto(w, r, f, err)
+	}
 }
 
-func (h *Handler) visitorMemory(w http.ResponseWriter, r *http.Request) {
-	f, err := h.gifts.VisitorMemory(chi.URLParam(r, "id"))
-	h.servePhoto(w, r, f, err)
+func (h *Handler) visitorMemory(size gift.Size) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		f, err := h.gifts.VisitorMemory(chi.URLParam(r, "id"), size)
+		h.servePhoto(w, r, f, err)
+	}
 }
 
 // parsePosition reads a position sent as two numbers, in degrees.

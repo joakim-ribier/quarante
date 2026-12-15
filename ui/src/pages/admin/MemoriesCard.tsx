@@ -39,6 +39,7 @@ export function MemoriesCard() {
   };
   const count = memories?.length ?? 0;
   const untitled = memories?.filter((m) => !memoryCaption(m)).length ?? 0;
+  const withThumb = memories?.filter((m) => m.hasThumb).length ?? 0;
   // The one being edited stays, even once it has words: until the next.
   const shown = (onlyUntitled ? memories?.filter((m) => !memoryCaption(m) || m.id === editing) : memories) ?? [];
   const index = shown.findIndex((m) => m.id === editing);
@@ -61,6 +62,11 @@ export function MemoriesCard() {
       <h2>{t("memories.heading")}</h2>
       <p className="help">{t("memories.help")}</p>
       {status && <p className="msg info">{status.towns > 0 ? t("memories.towns", { n: status.towns }) : t("memories.noTowns")}</p>}
+      {count > 0 && (
+        <p className={"msg " + (withThumb < count ? "error" : "info")}>
+          {t(withThumb < count ? "memories.thumbsMissing" : "memories.thumbs", { n: withThumb, total: count })}
+        </p>
+      )}
       {!edited && <Flash flash={flash ?? (error && { ok: false, text: error.message })} />}
       {edited && (
         <Modal label={t("shared.framePhoto")} onClose={() => setEditing(null)}>
@@ -121,7 +127,7 @@ export function MemoriesCard() {
               onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(m.id)}
               onPointerLeave={() => setHovered(null)}
             >
-              {hovered === m.id && <MemoryPolaroid photo={m} seed={i} className="memory-zoom" />}
+              {hovered === m.id && <MemoryPolaroid photo={m} seed={i} className="memory-zoom" isThumb />}
               <button
                 type="button"
                 className={"memory-polaroid" + (m.id === editing ? " selected" : "")}
@@ -129,7 +135,7 @@ export function MemoriesCard() {
                 onClick={() => setEditing(m.id)}
                 aria-label={t("memories.frameN", { n: i + 1 })}
               >
-                <FramedPhoto src={m.url} crop={m.crop} />
+                <FramedPhoto src={m.thumb} crop={m.crop} />
                 {/* The words on the band, or what is missing: seen at a glance. */}
                 <span className={"memory-words-band" + (memoryCaption(m) ? "" : " missing")}>
                   {memoryCaption(m) || t("shared.untitledBand")}

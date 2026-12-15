@@ -89,6 +89,7 @@ export function Collage({ photos: given, openable }: Props) {
             seed={places[i].key}
             className={isNew(photo.url) ? "arriving" : ""}
             style={{ left: places[i].left, top: places[i].top }}
+            isThumb
           />
         ) : null,
       )}

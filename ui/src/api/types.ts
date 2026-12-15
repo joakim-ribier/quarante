@@ -65,6 +65,8 @@ export interface CalendarData {
 /** The souvenir of case n, in her pile of them. */
 export interface KeptSouvenir extends Souvenir {
   n: number;
+  /** Its thumbnail, for the pile. */
+  thumb: string;
 }
 
 /** How a whole photo is framed in its polaroid. At zoom 1 the photo,
@@ -82,6 +84,8 @@ export interface Crop {
 /** A whole photo, its framing, and the words on its polaroid. */
 export interface FramedPhoto {
   url: string;
+  /** Its thumbnail: a few dozen kB, for the collage and the piles. */
+  thumb: string;
   crop: Crop;
   /** Both may be empty; when is free text ("été 2019"). */
   title: string;
@@ -104,6 +108,8 @@ export interface Memory extends FramedPhoto {
   place: string;
   /** The SHA-256 of the file as picked (lib/upload), or "" for older ones. */
   source: string;
+  /** Its thumbnail is made; else the server could not make it. */
+  hasThumb: boolean;
 }
 
 /** What the admin sets on a photo of the collage. */

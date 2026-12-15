@@ -578,6 +578,8 @@
       "all": "Toutes ({{n}})",
       "untitled": "Sans titre ({{n}})",
       "allTitled": "Toutes les photos ont un titre ou une date.",
+      "thumbs": "Miniatures : {{n}}/{{total}}.",
+      "thumbsMissing": "Miniatures : {{n}}/{{total}}. Le serveur n'a pas pu faire les autres : ces photos lui arrivent en entier, plus lentes. Regarde ses logs.",
       "frameN": "Cadrer la photo {{n}}",
       "clearTitle": "Tout retirer ?",
       "clearWord": "retirer",

@@ -51,7 +51,7 @@ func newService(t *testing.T, setup func(d *store.Data)) *Service {
 		}
 	}
 
-	folders := Folders{Photos: filepath.Join(dir, "photos"), Originals: filepath.Join(dir, "originals")}
+	folders := Folders{Photos: filepath.Join(dir, "photos"), Originals: filepath.Join(dir, "originals"), Thumbs: filepath.Join(dir, "cache", "thumbs")}
 	for _, f := range []string{folders.Photos, folders.Originals} {
 		if err := os.Mkdir(f, 0o700); err != nil {
 			t.Fatal(err)
@@ -473,7 +473,7 @@ func TestMemories_FollowBackground(t *testing.T) {
 	s := newService(t, nil)
 	memoryIDs := addMemories(t, s, 2)
 
-	if _, err := s.VisitorMemory(memoryIDs[0]); !errors.Is(err, ErrNotFound) {
+	if _, err := s.VisitorMemory(memoryIDs[0], Whole); !errors.Is(err, ErrNotFound) {
 		t.Errorf("visitor memory on paper background: got %v, want ErrNotFound", err)
 	}
 
@@ -490,7 +490,7 @@ func TestMemories_FollowBackground(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	f, err := s.VisitorMemory(memoryIDs[0])
+	f, err := s.VisitorMemory(memoryIDs[0], Whole)
 	if err != nil {
 		t.Fatalf("visitor memory on collage background: %v", err)
 	}
@@ -515,7 +515,7 @@ func TestDeleteMemory(t *testing.T) {
 	}
 
 	for _, id := range []string{memoryIDs[0], "../data", ""} {
-		if _, err := s.Memory(id); !errors.Is(err, ErrNotFound) {
+		if _, err := s.Memory(id, Whole); !errors.Is(err, ErrNotFound) {
 			t.Errorf("Memory(%q): got %v, want ErrNotFound", id, err)
 		}
 	}
@@ -590,7 +590,7 @@ func TestClearMemories(t *testing.T) {
 		t.Errorf("after clear: got %d memories, want 0", len(got))
 	}
 
-	if _, err := s.Memory(memoryIDs[0]); !errors.Is(err, ErrNotFound) {
+	if _, err := s.Memory(memoryIDs[0], Whole); !errors.Is(err, ErrNotFound) {
 		t.Errorf("cleared memory: got %v, want ErrNotFound", err)
 	}
 

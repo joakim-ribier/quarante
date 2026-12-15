@@ -27,10 +27,11 @@ function defaultBeside(memories: FramedPhoto[]): FramedPhoto[] {
 }
 
 /** Her photos of the moment, as photos of the strip, framed as she did,
- *  titled in her language (lang), like the picture they go on. */
+ *  titled in her language (lang), like the picture they go on. They have
+ *  no thumbnail of their own: the photo stands for it. */
 export function momentsOf(detail: CaseDetail, lang: Lang): FramedPhoto[] {
   const title = i18n.t("moment", { lng: lang });
-  return (detail.reply?.photos ?? []).map((p) => ({ url: p.url, crop: p.crop, title, when: "" }));
+  return (detail.reply?.photos ?? []).map((p) => ({ url: p.url, thumb: p.url, crop: p.crop, title, when: "" }));
 }
 
 /** The photos a capture starts with beside the gift, slot by slot: her

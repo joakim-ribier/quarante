@@ -38,6 +38,8 @@ type MemoryView struct {
 	TakenAt string
 	Place   string
 	Source  string
+	// HasThumb: its thumbnail is made, for the admin to see one missing.
+	HasThumb bool
 }
 
 // Position is where a photo was taken, in degrees.
@@ -62,17 +64,18 @@ type MemoryInput struct {
 	When  string
 }
 
-func memoryViews(memories []store.Memory) []MemoryView {
+func (s *Service) memoryViews(memories []store.Memory) []MemoryView {
 	out := make([]MemoryView, 0, len(memories))
 	for _, m := range memories {
 		out = append(out, MemoryView{
-			ID:      photoID(m.File),
-			Crop:    m.Crop,
-			Title:   m.Title,
-			When:    m.When,
-			TakenAt: m.TakenAt,
-			Place:   m.Place,
-			Source:  m.Source,
+			ID:       photoID(m.File),
+			Crop:     m.Crop,
+			Title:    m.Title,
+			When:     m.When,
+			TakenAt:  m.TakenAt,
+			Place:    m.Place,
+			Source:   m.Source,
+			HasThumb: s.hasThumb(m.File),
 		})
 	}
 
@@ -85,7 +88,7 @@ func memoryIndex(memories []store.Memory, id string) int {
 
 // Memories returns the collage's photos, in the order they were added.
 func (s *Service) Memories() []MemoryView {
-	return memoryViews(s.store.Get().Memories)
+	return s.memoryViews(s.store.Get().Memories)
 }
 
 // updateMemories applies fn to the memories and saves; it returns them after.
@@ -105,7 +108,7 @@ func (s *Service) updateMemories(fn func(d *store.Data) error) ([]MemoryView, er
 		return nil, err
 	}
 
-	return memoryViews(after), nil
+	return s.memoryViews(after), nil
 }
 
 // AddMemory stores a whole photo for the collage, centred in its frame, and
@@ -306,9 +309,9 @@ func (s *Service) ClearMemories() error {
 	return nil
 }
 
-// Memory opens a photo of the collage. Only stored names are opened: id
-// never reaches the file system.
-func (s *Service) Memory(id string) (*os.File, error) {
+// Memory opens a photo of the collage at size. Only stored names are opened:
+// id never reaches the file system.
+func (s *Service) Memory(id string, size Size) (*os.File, error) {
 	memories := s.store.Get().Memories
 
 	i := memoryIndex(memories, id)
@@ -316,14 +319,15 @@ func (s *Service) Memory(id string) (*os.File, error) {
 		return nil, ErrNotFound
 	}
 
-	return s.openPhoto(memories[i].File)
+	return s.openPhotoAs(memories[i].File, size)
 }
 
-// VisitorMemory opens a photo of the collage, if the calendar shows it.
-func (s *Service) VisitorMemory(id string) (*os.File, error) {
+// VisitorMemory opens a photo of the collage at size, if the calendar shows
+// it.
+func (s *Service) VisitorMemory(id string, size Size) (*os.File, error) {
 	if s.store.Get().Settings.Background != store.BackgroundCollage {
 		return nil, ErrNotFound
 	}
 
-	return s.Memory(id)
+	return s.Memory(id, size)
 }

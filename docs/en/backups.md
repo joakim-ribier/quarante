@@ -10,7 +10,7 @@ nav_exclude: true
 
 Everything that cannot be made again is in `data/`: `data.json` (the boxes, her answers, the
 settings), `photos/`, and `originals/`, the photos as taken. The rest (`cache/`, the list of
-towns) is downloaded again.
+towns and the photos' thumbnails) is downloaded again, or made again on its own.
 
 ## Every night
 

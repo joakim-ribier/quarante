@@ -1,7 +1,7 @@
-// The browser's own work on a photo (reading it, shrinking it) needs a real
-// canvas: it is faked.
+// The browser's own work on a photo (reading it, shrinking it, loading it)
+// needs a real canvas: it is faked.
 
-import { screen, waitFor, within } from "@testing-library/react";
+import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { fileHash } from "../../lib/upload";
 import { loggedIn, mailSettings, calendarData, memory } from "../../testing/data";
@@ -11,6 +11,7 @@ import { changes, refusal, serve } from "../../testing/server";
 vi.mock("../../lib/image", async (original) => ({
   ...(await original<typeof import("../../lib/image")>()),
   preparePhoto: async () => ({ photo: new Blob(["small"]), meta: { takenAt: "", source: "" } }),
+  loadImage: async () => ({ naturalWidth: 400, naturalHeight: 300 }),
 }));
 
 const pages = { ...loggedIn, "GET /api/admin/settings": calendarData.settings, "GET /api/admin/mail": mailSettings };
@@ -91,6 +92,29 @@ describe("the collage", () => {
     serve({ ...pages, "GET /api/admin/memories": memories, "GET /api/admin/status": { towns: 0 } });
     openApp("/admin/reglages/souvenirs");
     expect(await screen.findByText(/la liste des villes n'est pas installée/)).toBeTruthy();
+  });
+
+  it("says how many photos have their thumbnail, and warns when some have none", async () => {
+    serve({ ...pages, "GET /api/admin/memories": memories, "GET /api/admin/status": { towns: 0 } });
+    openApp("/admin/reglages/souvenirs");
+    const all = await screen.findByText(/Miniatures/);
+    expect(all.textContent).toBe("Miniatures : 2/2.");
+    expect(all.className).toContain("info");
+    cleanup();
+
+    const one = [memories[0], { ...memories[1], hasThumb: false }];
+    serve({ ...pages, "GET /api/admin/memories": one, "GET /api/admin/status": { towns: 0 } });
+    openApp("/admin/reglages/souvenirs");
+    const missing = await screen.findByText(/Miniatures/);
+    expect(missing.textContent).toMatch(/^Miniatures : 1\/2\. Le serveur n'a pas pu/);
+    expect(missing.className).toContain("error");
+  });
+
+  it("shows the thumbnails in its grid", async () => {
+    serve({ ...pages, "GET /api/admin/memories": memories, "GET /api/admin/status": { towns: 0 } });
+    openApp("/admin/reglages/souvenirs");
+    const tile = await button("Cadrer la photo 1");
+    await waitFor(() => expect(tile.querySelector("img")?.getAttribute("src")).toBe(memories[0].thumb));
   });
 
   it("is emptied only once the word is typed", async () => {

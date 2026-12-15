@@ -17,8 +17,10 @@ COPY build/linux-$TARGETARCH/ /usr/local/bin/
 COPY ui/dist/ /usr/share/nginx/html/
 
 # The API: for this container's nginx only. The list of towns, if any, is in /data.
+# The photos' thumbnails are made again at each start: in /tmp, not kept.
 ENV QUARANTE_ADDR=127.0.0.1:8081 \
-    QUARANTE_DATA=/data
+    QUARANTE_DATA=/data \
+    QUARANTE_CACHE=/tmp/quarante-cache
 
 # Not root. /data: all there is to keep; the volume takes this folder's owner.
 USER 65532:65532

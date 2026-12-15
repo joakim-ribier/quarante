@@ -76,6 +76,7 @@ func run(log *slog.Logger) error {
 	folders := gift.Folders{
 		Photos:    filepath.Join(cfg.DataDir, "photos"),
 		Originals: filepath.Join(cfg.DataDir, "originals"),
+		Thumbs:    filepath.Join(cfg.CacheDir, "thumbs"),
 	}
 	for _, dir := range []string{folders.Photos, folders.Originals} {
 		if err := os.MkdirAll(dir, 0o700); err != nil {
@@ -102,6 +103,10 @@ func run(log *slog.Logger) error {
 			log.Warn("close photo folders", "error", err)
 		}
 	}()
+
+	// Those of photos stored before thumbnails, or of a cache emptied: a
+	// few seconds, the pages meanwhile make those they ask for.
+	go gifts.MakeMissingThumbs()
 
 	var mailer handler.Mailer // nil interface: no mail
 

@@ -205,7 +205,7 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
                       onClick={() => drag.wasDrag() || place(m)}
                       aria-label={m.title ? t("composer.add", { title: m.title }) : t("composer.addThis")}
                     >
-                      <FramedPhoto src={m.url} crop={m.crop} />
+                      <FramedPhoto src={m.thumb} crop={m.crop} />
                     </button>
                   </li>
                 ))}
@@ -224,7 +224,7 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
       </div>
       {drag.ghost && (
         <DragGhost x={drag.ghost.x} y={drag.ghost.y}>
-          <FramedPhoto src={drag.ghost.item.url} crop={drag.ghost.item.crop} />
+          <FramedPhoto src={drag.ghost.item.thumb} crop={drag.ghost.item.crop} />
         </DragGhost>
       )}
     </Modal>

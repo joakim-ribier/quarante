@@ -5,6 +5,8 @@
 //	                         (12 characters at least outside development)
 //	QUARANTE_ADDR            listening address (default 127.0.0.1:8080)
 //	QUARANTE_DATA            data folder: data.json, photos/ and originals/ (default ./data)
+//	QUARANTE_CACHE           cache folder: what is made again when missing, the photos'
+//	                         thumbnails (thumbs/) (default ./cache)
 //	QUARANTE_PUBLIC_URL      the site's address, for the visitor's link (default: from the request)
 //	QUARANTE_PLACES          GeoNames' towns list, to name where photos were taken
 //	                         (default: cities1000.txt in the data folder; `make places`)
@@ -43,6 +45,7 @@ type Config struct {
 	IsPasswordInClear bool
 	Addr              string
 	DataDir           string
+	CacheDir          string
 	PublicURL         string
 	PlacesPath        string
 	SMTP              mail.Config
@@ -61,6 +64,7 @@ func Read(getenv func(key string) string) (Config, error) {
 	cfg := Config{
 		Addr:       env.or("QUARANTE_ADDR", "127.0.0.1:8080"),
 		DataDir:    dataDir,
+		CacheDir:   env.or("QUARANTE_CACHE", "cache"),
 		PublicURL:  env("QUARANTE_PUBLIC_URL"),
 		PlacesPath: env.or("QUARANTE_PLACES", filepath.Join(dataDir, "cities1000.txt")),
 		IsDev:      env("QUARANTE_DEV") == "1",

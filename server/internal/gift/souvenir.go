@@ -40,8 +40,9 @@ func (s *Service) MakeSouvenir(n int, picture []byte) (VisitorCase, error) {
 	return c, nil
 }
 
-// VisitorSouvenir opens the souvenir of case n, while the case is open.
-func (s *Service) VisitorSouvenir(n int) (*os.File, error) {
+// VisitorSouvenir opens the souvenir of case n at size, while the case is
+// open.
+func (s *Service) VisitorSouvenir(n int, size Size) (*os.File, error) {
 	d := s.store.Get()
 
 	c := d.Case(n)
@@ -49,11 +50,11 @@ func (s *Service) VisitorSouvenir(n int) (*os.File, error) {
 		return nil, ErrNotFound
 	}
 
-	return s.openSouvenir(c.Reply)
+	return s.openSouvenir(c.Reply, size)
 }
 
-// Souvenir opens the souvenir of case n, for the admin.
-func (s *Service) Souvenir(n int) (*os.File, error) {
+// Souvenir opens the souvenir of case n at size, for the admin.
+func (s *Service) Souvenir(n int, size Size) (*os.File, error) {
 	d := s.store.Get()
 
 	c := d.Case(n)
@@ -61,7 +62,7 @@ func (s *Service) Souvenir(n int) (*os.File, error) {
 		return nil, ErrNotFound
 	}
 
-	return s.openSouvenir(c.Reply)
+	return s.openSouvenir(c.Reply, size)
 }
 
 // KeptSouvenir is the souvenir of case n, for the admin to mail it again:
@@ -94,10 +95,10 @@ func (s *Service) KeptSouvenir(n int) ([]byte, time.Time, error) {
 	return picture, kept.At, nil
 }
 
-func (s *Service) openSouvenir(r store.Reply) (*os.File, error) {
+func (s *Service) openSouvenir(r store.Reply, size Size) (*os.File, error) {
 	if r.Souvenir == nil {
 		return nil, ErrNotFound
 	}
 
-	return s.openPhoto(r.Souvenir.File)
+	return s.openPhotoAs(r.Souvenir.File, size)
 }

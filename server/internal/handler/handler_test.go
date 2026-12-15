@@ -57,7 +57,7 @@ func newTestServer(t *testing.T) testServer {
 		t.Fatal(err)
 	}
 
-	folders := gift.Folders{Photos: filepath.Join(dir, "photos"), Originals: filepath.Join(dir, "originals")}
+	folders := gift.Folders{Photos: filepath.Join(dir, "photos"), Originals: filepath.Join(dir, "originals"), Thumbs: filepath.Join(dir, "cache", "thumbs")}
 	for _, f := range []string{folders.Photos, folders.Originals} {
 		if err := os.Mkdir(f, 0o700); err != nil {
 			t.Fatal(err)
@@ -226,6 +226,8 @@ func TestStatusCodes(t *testing.T) {
 		{name: "list memories", client: admin, method: http.MethodGet, path: "/api/admin/memories", expected: http.StatusOK},
 		{name: "memory without cookie", client: anonymous, method: http.MethodGet, path: "/api/memories/x", expected: http.StatusUnauthorized, code: apierr.LinkInvalid},
 		{name: "unknown memory", client: visitor, method: http.MethodGet, path: "/api/memories/x", expected: http.StatusNotFound, code: apierr.NotFound},
+		{name: "unknown memory's thumbnail", client: visitor, method: http.MethodGet, path: "/api/memories/x/thumb", expected: http.StatusNotFound, code: apierr.NotFound},
+		{name: "unknown memory's thumbnail, for the admin", client: admin, method: http.MethodGet, path: "/api/admin/memories/x/thumb", expected: http.StatusNotFound, code: apierr.NotFound},
 		{name: "update unknown memory", client: admin, method: http.MethodPut, path: "/api/admin/memories/x", body: `{"crop":{"x":0,"y":0,"zoom":1,"rotation":0},"title":"","when":""}`, expected: http.StatusNotFound, code: apierr.NotFound},
 		{name: "clear memories", client: admin, method: http.MethodDelete, path: "/api/admin/memories", expected: http.StatusOK},
 		{name: "clear memories as visitor", client: visitor, method: http.MethodDelete, path: "/api/admin/memories", expected: http.StatusUnauthorized, code: apierr.LoginRequired},
@@ -239,6 +241,8 @@ func TestStatusCodes(t *testing.T) {
 		{name: "souvenir without its picture", client: visitor, method: http.MethodPost, path: "/api/cases/1/souvenir", expected: http.StatusBadRequest, code: apierr.UploadInvalid},
 		{name: "souvenir not made", client: visitor, method: http.MethodGet, path: "/api/souvenirs/1", expected: http.StatusNotFound, code: apierr.NotFound},
 		{name: "souvenir not made, for the admin", client: admin, method: http.MethodGet, path: "/api/admin/souvenirs/1", expected: http.StatusNotFound, code: apierr.NotFound},
+		{name: "souvenir's thumbnail not made", client: visitor, method: http.MethodGet, path: "/api/souvenirs/1/thumb", expected: http.StatusNotFound, code: apierr.NotFound},
+		{name: "souvenir's thumbnail not made, for the admin", client: admin, method: http.MethodGet, path: "/api/admin/souvenirs/1/thumb", expected: http.StatusNotFound, code: apierr.NotFound},
 		{name: "sender's name on two lines", client: admin, method: http.MethodPut, path: "/api/admin/mail/from", body: `{"from":"a\nb"}`, expected: http.StatusBadRequest, code: apierr.SenderNameInvalid},
 		{name: "sender's name", client: admin, method: http.MethodPut, path: "/api/admin/mail/from", body: `{"from":"Le facteur"}`, expected: http.StatusOK},
 		{name: "test mail to a bad address", client: admin, method: http.MethodPost, path: "/api/admin/mail/test", body: `{"to":"nope"}`, expected: http.StatusBadRequest, code: apierr.TestAddressInvalid},

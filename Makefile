@@ -13,11 +13,13 @@ UI_PORT  := 5175
 NOW ?=
 
 # The API in development (make dev, dev-api). data/: data.json, photos/, originals/, saved
-# every night on the server; cache/: the list of towns (make places). See mk/data.mk.
+# every night on the server; cache/: the list of towns (make places), the photos'
+# thumbnails. See mk/data.mk.
 DEV_API_ENV = QUARANTE_DEV=1 \
 	QUARANTE_ADMIN_PASSWORD=$(ADMIN_PASSWORD) \
 	QUARANTE_ADDR=127.0.0.1:$(API_PORT) \
 	QUARANTE_DATA=$(DATA_DIR) \
+	QUARANTE_CACHE=$(CACHE_DIR) \
 	QUARANTE_PLACES=$(CACHE_DIR)/cities1000.txt \
 	QUARANTE_PUBLIC_URL=http://localhost:$(UI_PORT) \
 	QUARANTE_NOW=$(NOW)

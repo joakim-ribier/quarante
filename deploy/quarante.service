@@ -13,15 +13,17 @@ WorkingDirectory=@DEPLOY_DIR@
 EnvironmentFile=@DEPLOY_DIR@/.env
 Environment=QUARANTE_ADDR=127.0.0.1:@API_PORT@
 Environment=QUARANTE_DATA=@DEPLOY_DIR@/data
+Environment=QUARANTE_CACHE=@DEPLOY_DIR@/cache
 Environment=QUARANTE_PLACES=@DEPLOY_DIR@/cache/cities1000.txt
 Environment=QUARANTE_PUBLIC_URL=https://@DOMAIN@
 ExecStart=@DEPLOY_DIR@/dist/bin/quarante
 Restart=always
 RestartSec=5
-# Its data folder alone may be written; the rest of the system is read-only to it.
+# Its data and cache folders alone may be written (the cache: the photos' thumbnails);
+# the rest of the system is read-only to it.
 NoNewPrivileges=yes
 ProtectSystem=strict
-ReadWritePaths=@DEPLOY_DIR@/data
+ReadWritePaths=@DEPLOY_DIR@/data @DEPLOY_DIR@/cache
 PrivateTmp=yes
 
 [Install]

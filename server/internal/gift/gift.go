@@ -16,6 +16,7 @@ import (
 
 	"github.com/joakim-ribier/quarante/server/internal/calendar"
 	"github.com/joakim-ribier/quarante/server/internal/store"
+	"github.com/joakim-ribier/quarante/server/internal/thumb"
 )
 
 // ErrNotFound is returned for a case that does not exist, and to the visitor
@@ -60,6 +61,9 @@ type Service struct {
 	photos *os.Root
 	// originals keeps the photos as picked, for an album; never shown.
 	originals *os.Root
+	// thumbs keeps the thumbnails of the photos shown small; nil when its
+	// folder cannot be written: the photos are shown whole instead.
+	thumbs *thumb.Cache
 	// filesMu keeps one photo change at a time from its files to the data:
 	// a file found unused is not taken again meanwhile.
 	filesMu sync.Mutex
@@ -68,10 +72,10 @@ type Service struct {
 	log     *slog.Logger
 }
 
-// Folders are where the photo files go: shrunk for the pages, and as
-// picked.
+// Folders are where the photo files go: shrunk for the pages, as picked,
+// and as thumbnails (a cache).
 type Folders struct {
-	Photos, Originals string
+	Photos, Originals, Thumbs string
 }
 
 // New returns a service over st, keeping its photo files in folders. places
@@ -89,6 +93,12 @@ func New(st *store.Store, folders Folders, places Places, now func() time.Time, 
 	}
 
 	s := &Service{store: st, photos: photos, originals: originals, places: places, now: now, log: log}
+
+	// Without thumbnails the pages still work, on the whole photos.
+	if s.thumbs, err = thumb.Open(folders.Thumbs); err != nil {
+		log.Warn("no thumbnails: the photos are shown whole", "error", err)
+	}
+
 	if err := st.Update(fillSources); err != nil {
 		return nil, errors.Join(err, s.Close())
 	}
@@ -98,7 +108,12 @@ func New(st *store.Store, folders Folders, places Places, now func() time.Time, 
 
 // Close releases the folders.
 func (s *Service) Close() error {
-	return errors.Join(s.photos.Close(), s.originals.Close())
+	err := errors.Join(s.photos.Close(), s.originals.Close())
+	if s.thumbs != nil {
+		err = errors.Join(err, s.thumbs.Close())
+	}
+
+	return err
 }
 
 // VisitorToken is the secret part of the visitor's link.

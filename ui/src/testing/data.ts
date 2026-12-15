@@ -29,7 +29,13 @@ export const calendarData: CalendarData = {
   openedCount: 1,
   next: "2026-12-19",
   cases: Array.from({ length: CASE_COUNT }, (_, i) => gridCase(i + 1)),
-  memories: ["Tahiti", "Lyon", "Rome", "Oslo"].map((title) => ({ url: `/api/memories/${title}`, crop: CENTERED, title, when: "" })),
+  memories: ["Tahiti", "Lyon", "Rome", "Oslo"].map((title) => ({
+    url: `/api/memories/${title}`,
+    thumb: `/api/memories/${title}/thumb`,
+    crop: CENTERED,
+    title,
+    when: "",
+  })),
   souvenirs: [],
 };
 
@@ -71,12 +77,14 @@ export const mailSettings: MailSettings = { to: "lea@example.org", from: "Ton ca
 export const memory = (id: string, given: Partial<Memory> = {}): Memory => ({
   id,
   url: `/api/admin/memories/${id}`,
+  thumb: `/api/admin/memories/${id}/thumb`,
   crop: CENTERED,
   title: "",
   when: "",
   takenAt: "",
   place: "",
   source: "",
+  hasThumb: true,
   ...given,
 });
 
