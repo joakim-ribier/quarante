@@ -30,31 +30,46 @@ export function InsertDialog({ n, last, cases, onConfirm, onCancel }: Props) {
       <p>{t("insert.confirmIntro")}</p>
       <ol className="insert-moves">
         {moving.map((c) => (
-          <li key={c.n}>
-            <span className="moves-n">
-              <span className="seal">{c.n}</span>
-              <span aria-hidden="true">→</span>
-              <span className="seal">{c.n + 1}</span>
-            </span>
-            <span className="moves-what">
-              <span className="moves-title">{c.title || t("shared.untitled")}</span>
-              <span className="moves-when">
-                {[c.date ? shortDate(c.date) : t("shared.undated"), c.active && t("insert.active")].filter(Boolean).join(" · ")}
-              </span>
-            </span>
-          </li>
+          <MoveRow key={c.n} c={c} to={c.n + 1} />
         ))}
-        <li className="freed">
-          <span className="moves-n">
-            <span className="seal">{n}</span>
-          </span>
-          <span className="moves-what">
-            <span className="moves-title">{t("insert.freedTitle")}</span>
-            <span className="moves-when">{t("insert.freedWhen")}</span>
-          </span>
-        </li>
+        <SlotRow n={n} title={t("insert.freedTitle")} when={t("insert.freedWhen")} />
       </ol>
     </ConfirmDialog>
+  );
+}
+
+/** A case that moves, from its number to the next or the one before. */
+export function MoveRow({ c, to }: { c: AdminCase; to: number }) {
+  const { t } = useTranslation("admin");
+  return (
+    <li>
+      <span className="moves-n">
+        <span className="seal">{c.n}</span>
+        <span aria-hidden="true">→</span>
+        <span className="seal">{to}</span>
+      </span>
+      <span className="moves-what">
+        <span className="moves-title">{c.title || t("shared.untitled")}</span>
+        <span className="moves-when">
+          {[c.date ? shortDate(c.date) : t("shared.undated"), c.active && t("insert.active")].filter(Boolean).join(" · ")}
+        </span>
+      </span>
+    </li>
+  );
+}
+
+/** A case that does not move: the one freed, or the one taken out. */
+export function SlotRow({ n, title, when }: { n: number; title: string; when: string }) {
+  return (
+    <li className="freed">
+      <span className="moves-n">
+        <span className="seal">{n}</span>
+      </span>
+      <span className="moves-what">
+        <span className="moves-title">{title}</span>
+        <span className="moves-when">{when}</span>
+      </span>
+    </li>
   );
 }
 
