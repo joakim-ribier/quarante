@@ -5,7 +5,7 @@
 // places, each visit shows another pick. Within a visit (calendar, case,
 // back) the background holds still. When a new case can be opened, the photos
 // come one by one, each drawn in pencil (decor.css). On a computer only: on a
-// phone the page fills the screen, and the photos are in their pile (MemoryPile).
+// phone the page fills the screen, and the photos are in their pile (MemoriesView).
 
 import type { FramedPhoto } from "../../api/types";
 import { useArrivals } from "../../hooks/useArrivals";

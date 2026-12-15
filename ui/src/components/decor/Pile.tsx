@@ -1,15 +1,13 @@
-// Her memories (MemoriesView): a pile of polaroids. A finger or the mouse throws the
-// top one away, either side, to see the next, which comes forward meanwhile; a
-// touch or the button does too. The first one is drawn in pencil, as the collage's
-// are.
+// A pile of pictures: her memories' polaroids (MemoriesView), her souvenirs
+// (SouvenirsView). A finger or the mouse throws the top one away, either side,
+// to see the next, which comes forward meanwhile; a touch or the button does too.
+// The first one is drawn in pencil, as the collage's are.
 
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { type CSSProperties, Fragment, type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { FramedPhoto } from "../../api/types";
 import { loadImage } from "../../lib/image";
 import { visitOrder, visitRanks } from "../../lib/shuffle";
 import { hold, type Move, putBack, sideOf, speedOf, throwAway } from "../../lib/throwAway";
-import { MemoryPolaroid } from "./MemoryPolaroid";
 import "./decor.css";
 
 /** How many polaroids show, the top one included. */
@@ -24,7 +22,13 @@ const TOUCH_PX = 6;
 /** How far the top one slides for the next to be all the way forward, in px. */
 const FORWARD_PX = 160;
 
-export function MemoryPile({ photos: given }: { photos: FramedPhoto[] }) {
+interface Props<T> {
+  items: T[];
+  /** One picture of the pile: seed picks its tilt; className and style place it. */
+  render: (item: T, seed: number, className: string, style: CSSProperties) => ReactNode;
+}
+
+export function Pile<T extends { url: string }>({ items: given, render }: Props<T>) {
   const { t } = useTranslation("visitor");
   const photos = visitOrder(given, (p) => p.url, visitRanks);
   const photoAt = (n: number) => photos[n % photos.length];
@@ -107,15 +111,7 @@ export function MemoryPile({ photos: given }: { photos: FramedPhoto[] }) {
         {[...thrown, ...shown].map((n) => {
           const depth = n - top;
           const place = depth < 0 ? "thrown" : depth === 0 ? "top" : `under under-${depth}`;
-          return (
-            <MemoryPolaroid
-              key={n}
-              photo={photoAt(n)}
-              seed={n}
-              className={place + (n === first ? " arriving" : "")}
-              style={{ zIndex: DEPTH - depth }}
-            />
-          );
+          return <Fragment key={n}>{render(photoAt(n), n, place + (n === first ? " arriving" : ""), { zIndex: DEPTH - depth })}</Fragment>;
         })}
       </div>
       {/* The count is the button, for the keyboard: a hand goes to the pile. */}

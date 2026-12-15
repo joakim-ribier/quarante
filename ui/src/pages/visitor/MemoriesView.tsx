@@ -3,7 +3,8 @@
 
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate } from "react-router";
-import { MemoryPile } from "../../components/decor/MemoryPile";
+import { MemoryPolaroid } from "../../components/decor/MemoryPolaroid";
+import { Pile } from "../../components/decor/Pile";
 import { Sheet } from "../../components/Sheet";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { useVisitor } from "./VisitorShell";
@@ -17,7 +18,12 @@ export function MemoriesView() {
 
   return (
     <Sheet label={t("memoryPile.label")} opener=".memories-btn" isShown isFromCard={false} onClose={() => navigate("/")}>
-      {() => <MemoryPile photos={memories} />}
+      {() => (
+        <Pile
+          items={memories}
+          render={(photo, seed, className, style) => <MemoryPolaroid photo={photo} seed={seed} className={className} style={style} />}
+        />
+      )}
     </Sheet>
   );
 }

@@ -1,4 +1,4 @@
-// A polaroid thrown off the pile (MemoryPile): it leaves at the finger's speed, or
+// A polaroid thrown off the pile (Pile): it leaves at the finger's speed, or
 // comes back to its place when the finger let it go too soon.
 
 /** Past this far (px) or this fast (px/ms), it goes. */
