@@ -1,5 +1,5 @@
 // The documentation's screenshots, taken from a calendar of made-up data: never
-// data/, whose photos and names are real. `make screenshots DEMO=<folder>`.
+// data/, whose photos and names are real: demo/fr, demo/en. `make screenshots`.
 //
 // The folder (its data.json and photos/) is copied aside, then served by the API
 // and the page on free ports, at a fixed "now" where some boxes are opened, one is
@@ -156,6 +156,31 @@ async function frame(name, shots) {
   console.log(`  ${name}.png`);
 }
 
+/** Throws the memories' pile from its corner to the middle of the page, as a mouse would. */
+async function throwPile(page) {
+  const box = await page.locator(".memories-btn").boundingBox();
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 12; i++) {
+    await page.mouse.move(x + i * 45, y - i * 30);
+    await page.waitForTimeout(16);
+  }
+  await page.mouse.up();
+}
+
+/** Her keepsakes of a few opened boxes, made as she makes them, so that her pile has some. */
+async function makeSouvenirs(cases) {
+  const page = await open(PHONE);
+  for (const n of cases) {
+    await page.goto(`${base}/case/${n}`);
+    await page.getByRole("button", { name: /^(Mon souvenir|My keepsake)$/ }).click();
+    await page.getByRole("button", { name: /^(Faire mon souvenir|Make my keepsake)$/ }).click();
+    await page.getByRole("img", { name: /^(Ton souvenir|Your keepsake) / }).waitFor();
+  }
+  await page.context().close();
+}
+
 /** Each picture: its name, and the screens it lays side by side. */
 const SHOTS = {
   // Her calendar, the collage of polaroids around it: they arrive one by one.
@@ -165,6 +190,8 @@ const SHOTS = {
   "case-ready": () => [screen("/case/9", PHONE)],
   "case-opened": () => [screen("/case/1", PHONE), screen("/case/1", PHONE, { ready: scrollToEnd })],
   memories: () => [screen("/memories", PHONE)],
+  // Her memories' pile thrown onto the page, its photos spread on the table.
+  table: () => [screen("/", DESKTOP, { wait: 13000, ready: throwPile })],
   // Her keepsake of a box, drawn from her answer.
   keepsake: () => [
     screen("/case/1", PHONE, {
@@ -228,6 +255,8 @@ try {
   await waitFor(`http://127.0.0.1:${apiPort}/api/health`);
   await waitFor(base);
   await mkdir(out, { recursive: true });
+  // Box 1 is shown before her keepsake is made of it: the next ones have theirs.
+  await makeSouvenirs([2, 3, 4]);
   await shoot();
   console.log(`screenshots in ${out}`);
 } finally {

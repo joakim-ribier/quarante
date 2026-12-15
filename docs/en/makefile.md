@@ -51,4 +51,4 @@ nav_exclude: true
 | Command | What it does |
 | --- | --- |
 | `make docs` | this site locally, on `http://localhost:4000`, rebuilt on every change |
-| `make screenshots DEMO=<folder>` | takes this site's pictures again, from a calendar of made-up data |
+| `make screenshots` | takes this site's and the README's pictures again, from the demo calendars in `demo/` |

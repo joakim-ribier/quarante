@@ -84,6 +84,11 @@ says so. Likewise, until her birthday is chosen, it is 1 January 1970.
 
 ![The "Her" tab: her name, her birthday, her language and her mail address]({{ '/assets/images/en/admin-settings-elle.png' | relative_url }})
 
+In **Collage**, a line counts the thumbnails: the server makes a lighter one of each photo shown
+small (the collage, the pile on the table), in `cache/thumbs/`. In red, some are missing: those
+photos reach her whole, slower; the server's logs say why. The photos shown big and the originals
+stay whole.
+
 ![The "Collage" tab: the memories, their title and their date]({{ '/assets/images/en/admin-settings-souvenirs.png' | relative_url }})
 
 {: .note }

@@ -17,7 +17,8 @@ a secret link, and discovers each gift on its day. Whoever gives them fills the 
 
 - She can answer each gift with a heart, a few words and photos, and make a keepsake picture of it.
 - A mail tells her when a box is ready, without a word about the gift.
-- On a computer, photos of your memories can lie all around the calendar, as a collage of polaroids. On any screen, a button opens them as a pile, to go through one by one.
+- On a computer, photos of your memories can lie all around the calendar, as a collage of polaroids. On any screen, a button opens them as a pile, to go through one by one; another one, her keepsakes. On a computer, she can throw the pile onto the page and spread the photos on the table.
+- Boxes can be swapped, inserted or removed, the next ones moving with their dates.
 - In French and in English, on a phone as on a computer.
 
 A Go API and a React page; all the data is in one JSON file and its photos, no database.
@@ -153,13 +154,13 @@ If `deploy/` changed (service, nginx) or the port: `quarante-install` instead, s
 
 | | |
 | --- | --- |
-| `quarante.service` | the API, always on, on `127.0.0.1:7090` (the server only); it writes to `data/` only |
+| `quarante.service` | the API, always on, on `127.0.0.1:7090` (the server only); it writes to `data/` only, and the photos' thumbnails to `cache/` |
 | `quarante-backup.timer` | a full backup of `data/` every night at 4:00 into `backups/`, the latest 2 kept |
 | nginx | the page, `/api/` passed to the API; HTTPS only, security headers, logins limited to 10 a minute per address; its log leaves out the secret link's token |
 
 #### Mails
 
-When an activated box opens, the server sends a mail to "Her email address" (Settings > Mails):
+When an activated box opens, the server sends a mail to "Her email address" (Settings > Her):
 the box's number and a button that opens it, nothing of the gift. One per box; a failed one is
 tried again 10 minutes later. "Test the reminder" sends it to you, as she would get it.
 

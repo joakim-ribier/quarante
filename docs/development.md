@@ -58,11 +58,16 @@ Avant un commit qui touche la page : `npm run clean:code` dans `ui/`.
 
 ## Les images de ce site
 
-`make screenshots DEMO=<dossier>` démarre l'API et la page sur des ports libres, avec une copie
-du dossier, à une date fixe où huit cases sont ouvertes et la neuvième prête. Il photographie
-chaque écran dans la langue réglée pour elle dans ces données, et les range dans
-`docs/assets/images/<langue>/`.
+`make screenshots` refait toutes les images de ce site, et celle du README, depuis les
+calendriers de démo versionnés dans `demo/fr/` et `demo/en/` : des prénoms inventés et des
+photos d'Unsplash. Pour chacun, il démarre l'API et la page sur des ports libres, avec une copie
+du dossier, à une date fixe où huit cases sont ouvertes et la neuvième prête. Elle y fait
+d'abord ses souvenirs des cases 2 à 4, comme elle les ferait. Puis il photographie chaque écran
+dans la langue réglée pour elle dans ces données, et les range dans
+`docs/assets/images/<langue>/` ; le calendrier en anglais va aussi dans `readme/`.
 
 {: .note }
-> Jamais `data/` : ses photos et ses prénoms sont vrais. Un dossier par langue, de données
-> inventées (`data.json` et `photos/`). `ONLY=calendar,keepsake` n'en refait que certaines.
+> Jamais `data/` : ses photos et ses prénoms sont vrais. Tout ce qui sert à faire ces images est
+> versionné (`demo/`, `ui/scripts/screenshots.mjs`), pour les refaire à l'identique.
+> `ONLY=calendar,keepsake` n'en refait que certaines ; `DEMO=<dossier>`, depuis un autre
+> calendrier.

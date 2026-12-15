@@ -23,6 +23,9 @@ les 40 cases, dans l'ordre :
 
 Un post-it « Une case t'attend ! » mène à la première case prête.
 
+Tant que son prénom, le sous-titre, le mot manuscrit ou la signature ne sont pas écrits dans
+l'admin, leur place est montrée entre crochets (« [SOUS-TITRE] »).
+
 ## La feuille de calendrier
 
 À côté des 40 petites cases, cochées en rouge une fois ouvertes, une feuille de calendrier
@@ -72,13 +75,16 @@ Sur ordinateur, si le fond « Pêle-mêle » est choisi, tes photos entourent le
 polaroïds, chacune à sa place. Sur tout écran, le bouton en bas à gauche les ouvre en pile, à
 feuilleter une à une.
 
-Sur ordinateur, elle peut aussi prendre ce tas à la souris et le lancer sur la page : les photos
-s'éparpillent en vrac par-dessus le calendrier. Elle les prend, les pousse, les lance ; un clic en
-montre une en grand. La croix ou Échap les range dans leur tas. Ses souvenirs se lancent de même.
-
 <div class="shot-narrow" markdown="1">
 ![La pile de photos souvenirs ouverte sur téléphone]({{ '/assets/images/fr/memories.png' | relative_url }})
 </div>
+
+Sur ordinateur, elle peut aussi prendre ce tas à la souris et le lancer sur la page : les photos
+s'éparpillent en vrac par-dessus le calendrier. Elle les prend, les pousse, les lance ; un clic en
+montre une en grand, entière. La croix ou Échap les range dans leur tas. Ses souvenirs se lancent
+de même.
+
+![Le tas de photos souvenirs lancé sur la page : les polaroïds éparpillés par-dessus le calendrier assombri]({{ '/assets/images/fr/table.png' | relative_url }})
 
 ## Jour et nuit
 

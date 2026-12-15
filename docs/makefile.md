@@ -48,4 +48,4 @@ nav_order: 8
 | Commande | Ce qu'elle fait |
 | --- | --- |
 | `make docs` | ce site en local, sur `http://localhost:4000`, rechargé à chaque changement |
-| `make screenshots DEMO=<dossier>` | refait les images de ce site, depuis un calendrier aux données inventées |
+| `make screenshots` | refait les images de ce site et du README, depuis les calendriers de démo de `demo/` |

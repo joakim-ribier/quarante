@@ -26,6 +26,9 @@ boxes, in order:
 
 A post-it, "A box is waiting for you!", leads to the first box ready.
 
+While her name, the subtitle, the handwritten note or the signature are not written in the
+admin, their place is shown in brackets ("[SUBTITLE]").
+
 ## The calendar page
 
 Beside the 40 small boxes, crossed in red once opened, a tear-off calendar page shows the next
@@ -75,13 +78,16 @@ On a computer, with the "Collage of memories" background, your photos lie around
 polaroids, each in its place. On any screen, the button at the bottom left opens them as a
 pile, to go through one by one.
 
-On a computer, she may also take that pile with the mouse and throw it onto the page: the photos
-spread in a heap over the calendar. She takes them, pushes them, throws them; a click shows one
-big. The cross or Escape puts them back in their pile. Her keepsakes are thrown the same way.
-
 <div class="shot-narrow" markdown="1">
 ![The pile of memories opened on a phone]({{ '/assets/images/en/memories.png' | relative_url }})
 </div>
+
+On a computer, she may also take that pile with the mouse and throw it onto the page: the photos
+spread in a heap over the calendar. She takes them, pushes them, throws them; a click shows one
+big and whole. The cross or Escape puts them back in their pile. Her keepsakes are thrown the
+same way.
+
+![The pile of memories thrown onto the page: the polaroids spread over the dimmed calendar]({{ '/assets/images/en/table.png' | relative_url }})
 
 ## Day and night
 

@@ -32,7 +32,10 @@ calendar page to open the day's box.
 - She answers it with a heart, a few words and photos, and makes a **keepsake picture** of it.
 - A **mail** tells her when a box is ready, without a word about the gift.
 - On a computer, your **memories** lie around the calendar as a collage; on any screen, a
-  button opens them as a pile, to go through.
+  button opens them as a pile, to go through. Another one opens **her keepsakes** already made
+  the same way.
+- On a computer, she can **throw the pile** onto the page: the photos spread on the table, to
+  take, push, look at big.
 - In **French and in English**, on a phone as on a computer, by day as by night.
 
 ![The calendar on a phone, by day and by night]({{ '/assets/images/en/calendar-phone.png' | relative_url }})

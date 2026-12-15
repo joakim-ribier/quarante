@@ -98,8 +98,10 @@ docs: ## the documentation site (docs/) locally, rebuilt on every change
 	cd docs && jekyll serve --livereload
 
 # Never from data/: its photos and names are real. The pictures are in the language set
-# for her in DEMO's data (Settings > Her): once a language, with a folder each.
+# for her in each demo's data (Settings > Her): demo/fr and demo/en, made-up names and
+# Unsplash photos. The README shows the English calendar.
+DEMO ?= demo/fr demo/en
 .PHONY: screenshots
-screenshots: $(UI_DEPS) ## the docs' pictures, from a calendar of made-up data: DEMO=<folder> [ONLY=calendar,…]
-	@test -n "$(DEMO)" || { echo "DEMO=<folder>: a calendar of made-up data (data.json, photos/)"; exit 2; }
-	@cd $(UI_DIR) && node scripts/screenshots.mjs $(abspath $(DEMO)) $(CURDIR)/docs/assets/images $(ONLY)
+screenshots: $(UI_DEPS) ## the docs' and README's pictures, from the calendars of made-up data in demo/ [DEMO=<folder>] [ONLY=calendar,…]
+	@for d in $(abspath $(DEMO)); do cd $(CURDIR)/$(UI_DIR) && node scripts/screenshots.mjs $$d $(CURDIR)/docs/assets/images $(ONLY) || exit 1; done
+	@test ! -f docs/assets/images/en/calendar.png || cp docs/assets/images/en/calendar.png readme/calendar.png

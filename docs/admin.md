@@ -82,6 +82,11 @@ note sous le champ le rappelle. De même, tant que son anniversaire n'est pas ch
 
 ![L'onglet « Elle » : son prénom, son anniversaire, sa langue et son adresse mail]({{ '/assets/images/fr/admin-settings-elle.png' | relative_url }})
 
+Dans **Pêle-mêle**, une ligne compte les miniatures : le serveur en fait une, plus légère, de
+chaque photo montrée en petit (le pêle-mêle, le tas sur la table), dans `cache/thumbs/`. En
+rouge, il en manque : ces photos lui arrivent en entier, plus lentes ; les logs du serveur disent
+pourquoi. Les photos en grand et les originaux restent entiers.
+
 ![L'onglet « Pêle-mêle » : les photos souvenirs, leur titre et leur date]({{ '/assets/images/fr/admin-settings-souvenirs.png' | relative_url }})
 
 {: .note }

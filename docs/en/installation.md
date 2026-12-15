@@ -89,6 +89,6 @@ again. `quarante-help` lists the server's shortcuts.
 
 | What | What it does |
 | --- | --- |
-| `quarante.service` | the API, always on, on `127.0.0.1:7090` (the server only); it writes to `data/` only |
+| `quarante.service` | the API, always on, on `127.0.0.1:7090` (the server only); it writes to `data/` only, and the photos' thumbnails to `cache/` |
 | `quarante-backup.timer` | a full backup of `data/` every night at 4:00 into `backups/`, the latest 2 kept |
 | nginx | the page, `/api/` passed to the API; HTTPS only, security headers, 10 login attempts a minute per address; its log leaves out the secret link's token |

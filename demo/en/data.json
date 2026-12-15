@@ -1,0 +1,1226 @@
+{
+  "version": 1,
+  "settings": {
+    "recipient": "Emma",
+    "sender": "Max",
+    "subtitle": "40 gifts, one every nine days, from 40 to 41.",
+    "signature": "With all my love, Max",
+    "initials": "EM",
+    "note": "A year of surprises, just for you",
+    "startDate": "2026-12-20",
+    "openTime": "00:00",
+    "accent": "#c4402f",
+    "background": "collage",
+    "lang": "en"
+  },
+  "secret": "demo-secret-not-a-real-one-en",
+  "visitorToken": "demo-en",
+  "cases": [
+    {
+      "n": 1,
+      "date": "2026-12-20",
+      "title": "Dinner under the stars",
+      "message": "Put on your best dress: the table is booked for 8 pm.",
+      "kind": "Voucher",
+      "photo": "1-VEr3s6Yp.jpg",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "active": true,
+      "activatedAt": "2026-12-01T10:00:00+04:00",
+      "openedAt": "2027-03-03T10:00:11.384635+04:00",
+      "notifiedAt": "2026-12-20T09:00:00+04:00",
+      "reply": {
+        "heart": true,
+        "word": "Thank you!"
+      }
+    },
+    {
+      "n": 2,
+      "date": "2026-12-29",
+      "title": "Our playlist",
+      "message": "Forty songs, one for each year. Press play.",
+      "kind": "Music",
+      "photo": "2-fmfN5rNQ.jpg",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "active": true,
+      "activatedAt": "2026-12-01T10:00:00+04:00",
+      "openedAt": "2026-12-29T19:00:00+04:00",
+      "notifiedAt": "2026-12-29T09:00:00+04:00"
+    },
+    {
+      "n": 3,
+      "date": "2027-01-07",
+      "title": "A night at the castle",
+      "message": "Pack a bag for two days, I take care of the rest.",
+      "kind": "Trip",
+      "photo": "3-FqmhZGlP.jpg",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "active": true,
+      "activatedAt": "2026-12-01T10:00:00+04:00",
+      "openedAt": "2027-01-07T19:00:00+04:00",
+      "notifiedAt": "2027-01-07T09:00:00+04:00"
+    },
+    {
+      "n": 4,
+      "date": "2027-01-16",
+      "title": "A bunch of flowers",
+      "message": "Look on the doorstep.",
+      "kind": "Surprise",
+      "photo": "4-wMhyPe6g.jpg",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "active": true,
+      "activatedAt": "2026-12-01T10:00:00+04:00",
+      "openedAt": "2027-01-16T19:00:00+04:00",
+      "notifiedAt": "2027-01-16T09:00:00+04:00"
+    },
+    {
+      "n": 5,
+      "date": "2027-01-25",
+      "title": "A weekend in Paris",
+      "message": "The train leaves on Friday at 6 pm.",
+      "kind": "Trip",
+      "photo": "5-rK71hY4Y.jpg",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "active": true,
+      "activatedAt": "2026-12-01T10:00:00+04:00",
+      "openedAt": "2027-01-25T19:00:00+04:00",
+      "notifiedAt": "2027-01-25T09:00:00+04:00"
+    },
+    {
+      "n": 6,
+      "date": "2027-02-03",
+      "title": "The book you kept quoting",
+      "message": "First edition, with a note on page 40.",
+      "kind": "Book",
+      "photo": "6-OKh2VAI0.jpg",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "active": true,
+      "activatedAt": "2026-12-01T10:00:00+04:00",
+      "openedAt": "2027-02-03T19:00:00+04:00",
+      "notifiedAt": "2027-02-03T09:00:00+04:00"
+    },
+    {
+      "n": 7,
+      "date": "2027-02-12",
+      "title": "Concert night",
+      "message": "Two tickets, front row.",
+      "kind": "Voucher",
+      "photo": "7-bAsBzC0X.jpg",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "active": true,
+      "activatedAt": "2026-12-01T10:00:00+04:00",
+      "openedAt": "2027-02-12T19:00:00+04:00",
+      "notifiedAt": "2027-02-12T09:00:00+04:00"
+    },
+    {
+      "n": 8,
+      "date": "2027-02-21",
+      "title": "A ride in a vintage car",
+      "message": "A red convertible, the coast road, and you.",
+      "kind": "Experience",
+      "photo": "8-l6nHPC-6.jpg",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "active": true,
+      "activatedAt": "2026-12-01T10:00:00+04:00",
+      "openedAt": "2027-02-21T19:00:00+04:00",
+      "notifiedAt": "2027-02-21T09:00:00+04:00"
+    },
+    {
+      "n": 9,
+      "date": "2027-03-02",
+      "title": "Breakfast in bed",
+      "message": "Sunday, 9 am. Don't get up.",
+      "kind": "Voucher",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": true,
+      "activatedAt": "2026-12-01T10:00:00+04:00",
+      "notifiedAt": "2027-03-02T09:00:00+04:00"
+    },
+    {
+      "n": 10,
+      "date": "2027-03-11",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 11,
+      "date": "2027-03-20",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 12,
+      "date": "2027-03-29",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 13,
+      "date": "2027-04-07",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 14,
+      "date": "2027-04-16",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 15,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 16,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 17,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 18,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 19,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 20,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 21,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 22,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 23,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 24,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 25,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 26,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 27,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 28,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 29,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 30,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 31,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 32,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 33,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 34,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 35,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 36,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 37,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 38,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 39,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    },
+    {
+      "n": 40,
+      "date": "",
+      "title": "",
+      "message": "",
+      "kind": "",
+      "photoCrop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0,
+        "rotation": 0
+      },
+      "active": false
+    }
+  ],
+  "memories": [
+    {
+      "file": "memory-k47x6TKR.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Raspberries",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "c866c72b365c589a486388b57b032ebccc166b24b17e7c6c3b5257e9938ea0d1"
+    },
+    {
+      "file": "memory-hNGXOFXq.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "8d868bd0ceabba0ecd82a77eea8a2a04ab2f4a9da8fbcee94aee17def3780e18"
+    },
+    {
+      "file": "memory-aOvFJC29.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "667a48f647f0aff3e2c213d34f10f8c69fd6ea922c9dc5fb7fa73c44c75b9069"
+    },
+    {
+      "file": "memory-7FobpYSc.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "7fd29804ed699af23024a549e562e74abfa7260ab2402c609b66603bbdff92b5"
+    },
+    {
+      "file": "memory-iIbDyN3H.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Havana nights",
+      "when": "2014",
+      "takenAt": "",
+      "place": "",
+      "source": "b958407d9af844cee602792fc7729ff7924e140e417757d475ef6b986a5354e6"
+    },
+    {
+      "file": "memory-ip_a_eMb.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Us",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "e7bd3714f6a3386d17135f17ca389ee8d5231722006dcb150ee117350beb8aae"
+    },
+    {
+      "file": "memory-rRD5rbFI.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "First bike",
+      "when": "1990",
+      "takenAt": "",
+      "place": "",
+      "source": "33b4afd61d9af61a2dcf08f2e79b109c83bd0e243892bf0788c960eb4fb1ee11"
+    },
+    {
+      "file": "memory-Ez4F9U6e.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Low tide",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "a90a23235068f360772fd5ac9580032de4a13d2d9d4cccc4d3ffc27e9a337045"
+    },
+    {
+      "file": "memory-OjEmW84S.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Barefoot",
+      "when": "summer 2019",
+      "takenAt": "",
+      "place": "",
+      "source": "82ea2e91a10e9fe864eb33ddb750e6aaa9ac40310fdc66789f5462643a6c74cb"
+    },
+    {
+      "file": "memory-7EcOACme.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "c7ef46c25b97283a3936fbc47660486cffcf821c487dc6e8494a391a4f7ab381"
+    },
+    {
+      "file": "memory-Jl0cbbdG.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Bruges",
+      "when": "2016",
+      "takenAt": "",
+      "place": "",
+      "source": "79583e64a6fb246b15d2534ad9a068b028573b53dbdbbace7e56d2db925f68dd"
+    },
+    {
+      "file": "memory-OUsg5ai3.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Luxor",
+      "when": "2018",
+      "takenAt": "",
+      "place": "",
+      "source": "2f88ad6f138163234b9a2afbbbe98e4d0b72cc730611695b45ae2acc722a03e2"
+    },
+    {
+      "file": "memory-e9xPq-WI.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "d9947f4cf68527a6f8bc83a3a762c0d136b3c678508d13e8b3ccfe2284006f5c"
+    },
+    {
+      "file": "memory-co8DaiBE.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "On the road",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "e5d9b46d07a6f03de71f84db098c5825d30a70b648b5d74a5c101bb0110af5d9"
+    },
+    {
+      "file": "memory-4Yn7phO0.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Sahara",
+      "when": "2017",
+      "takenAt": "",
+      "place": "",
+      "source": "c974239bfa4e1770b5d7d10273a25131586b7d29a848d4a747c28914d8ad67e3"
+    },
+    {
+      "file": "memory-DO1XqfVO.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "a04f85f0357828a8eee52263186cfafaecf130eabaddf79c75cd8e829045d9db"
+    },
+    {
+      "file": "memory-ZIR8eqne.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "3fe5bf0f5a1ac2908e8dff01a2d0cc5fa2457aa6e7ca60fdd6a73263452390db"
+    },
+    {
+      "file": "memory-qxwxl84N.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "The old harbour",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "cad0077016879058c075152d12710f49473a8426ad40e68f0b775a98c50f2638"
+    },
+    {
+      "file": "memory-xowFXg5o.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "f7ad0133ee75944e444b118f7509cf0539ac56776291e5e73c918a34acad37df"
+    },
+    {
+      "file": "memory-AZ9Q5hdj.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Puppy!",
+      "when": "2020",
+      "takenAt": "",
+      "place": "",
+      "source": "461ca6b02ae9e444928ad7b580c4c27b19f1adcb01769b2727baec4e7c10cccb"
+    },
+    {
+      "file": "memory-vBAyXu5I.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "c54f5d70a8f367ca5d83687d4777ba24d5c259232be026b1318d4b6ae4bea38c"
+    },
+    {
+      "file": "memory-6NEod0IS.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Milan",
+      "when": "2015",
+      "takenAt": "",
+      "place": "",
+      "source": "57797537bd29921ca8ae7738817cb115652e0a9cddde00d236271540ce095da5"
+    },
+    {
+      "file": "memory-PvNqJOTH.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Brighton",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "e323383ca475fead86d386f0c050f09cae3fa81441a0f5501363237ed3b1c84f"
+    },
+    {
+      "file": "memory-NAywGhEb.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "The ridge",
+      "when": "2021",
+      "takenAt": "",
+      "place": "",
+      "source": "842f0cfd103e34b1e155d510917f463e71d781973e046d71c5fe5b6a0d98564b"
+    },
+    {
+      "file": "memory-aNcXFr-Y.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "95f0703fd0eac1bb2bd301806e7b06d9d97d0256f5b236d9bdf5813f511cb26a"
+    },
+    {
+      "file": "memory-zQWQ18jG.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "5 am",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "204b9e621f6157c9702e167abac6e99fc4a8fccbf7a0e92db01ed9f39deeecc7"
+    },
+    {
+      "file": "memory-CQOlGIKU.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Nap time",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "27c99bb8e9fe42625b1fcae7d3f3becb6fbb9df8bf755decba823e9f79659b32"
+    },
+    {
+      "file": "memory-6orpV2RE.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Norway",
+      "when": "2022",
+      "takenAt": "",
+      "place": "",
+      "source": "a76af432f852550d058583e0f110833d0397000e5ff47c3d87eb624988bb2732"
+    },
+    {
+      "file": "memory-9EBB_6aY.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Northern lights",
+      "when": "2022",
+      "takenAt": "",
+      "place": "",
+      "source": "1a0fed71db7b77252af7a51d4dc847560cc60ec2b745b57d67030b2a8d974a11"
+    },
+    {
+      "file": "memory-kt0LbuUH.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Sunday mood",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "1dbc09b380158c30cdca369c2170b581ea4afaf7f71016f1d27565569ae6155f"
+    },
+    {
+      "file": "memory-AOmD0PF-.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Base camp",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "b40a2980fe25ceb47774783282502c81fe26d40ff648458939d869793e92c61b"
+    },
+    {
+      "file": "memory-NpSu_Tyy.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "The waterfall",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "17bc4ad81d7ee1bee539c906dcaf0c71184bbc648565f226afd1defd4c989726"
+    },
+    {
+      "file": "memory-u3oY_K9W.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Chicago",
+      "when": "2013",
+      "takenAt": "",
+      "place": "",
+      "source": "477c3915d130a726c98dfae661e80a95a91d1affef24bfd6293e8aa68696a039"
+    },
+    {
+      "file": "memory-gJ-M3iqM.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "The old car",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "10b7f31d7df33eb991fdec49d6b96995a1a7740b77de046b1b65ddd98d8b9f40"
+    },
+    {
+      "file": "memory-ymlzsBuN.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "684620f9e67964b0895f8733bde27c7ef5b811e26fcc3e425ef249489811cef2"
+    },
+    {
+      "file": "memory-cubMXWL0.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "The bay",
+      "when": "2023",
+      "takenAt": "",
+      "place": "",
+      "source": "976fa946fa1a47afaaf5a70a90ada1aed87f41f1593a74dcea6f98a14b87ccbc"
+    },
+    {
+      "file": "memory-C46ZrqKC.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "By the river",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "1a372c6be5b75754048f5fa202ff327c8fe3d8364d3af6a82ccedd339cf8ce85"
+    },
+    {
+      "file": "memory-C-cgVVt1.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "2619b99a49cafab5288db59c612862ff6ca1acd4c2442061fd83fd77a816a669"
+    },
+    {
+      "file": "memory-l16AEsI_.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Grandpa's shed",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "837cb4c8473419cd14ab6ecabefc53769d546097f6e4492383b5718d26a2845f"
+    },
+    {
+      "file": "memory-_NI6DiLw.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Boop",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "3b212821ea7537b831bd46cebba90523e0c6f2896a9bd17909bece79943ce479"
+    },
+    {
+      "file": "memory-sNnUdk5U.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "29392a916e1f7576136f7d3771c180fe6e34a517754a1ebc0bb6e5db687027a3"
+    },
+    {
+      "file": "memory-4omuIVzs.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "",
+      "when": "",
+      "takenAt": "",
+      "place": "",
+      "source": "61a107dee1ed96571e3c31405a6e32ae3f6f323ebf93cb34ce4ebf09e2cfe6cf"
+    },
+    {
+      "file": "memory-tIwmMgas.jpg",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "rotation": 0
+      },
+      "title": "Stargazing",
+      "when": "August",
+      "takenAt": "",
+      "place": "",
+      "source": "c128871a033aab7654a08a801689c4da6b46a3f43ca94df88a17d361d8c20d54"
+    }
+  ],
+  "mail": {
+    "to": "emma@example.org"
+  },
+  "sessions": []
+}

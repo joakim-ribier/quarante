@@ -61,10 +61,14 @@ Before a commit that touches the page: `npm run clean:code` in `ui/`.
 
 ## This site's pictures
 
-`make screenshots DEMO=<folder>` starts the API and the page on free ports, with a copy of the
-folder, at a fixed date where eight boxes are opened and the ninth ready. It pictures each
-screen in the language set for her in that data, into `docs/assets/images/<lang>/`.
+`make screenshots` takes all of this site's pictures again, and the README's, from the demo
+calendars versioned in `demo/fr/` and `demo/en/`: made-up names and photos from Unsplash. For
+each, it starts the API and the page on free ports, with a copy of the folder, at a fixed date
+where eight boxes are opened and the ninth ready. She first makes her keepsakes of boxes 2 to 4
+there, as she would. Then it pictures each screen in the language set for her in that data, into
+`docs/assets/images/<lang>/`; the English calendar also goes to `readme/`.
 
 {: .note }
-> Never `data/`: its photos and names are real. A folder per language, of made-up data
-> (`data.json` and `photos/`). `ONLY=calendar,keepsake` takes only some of them again.
+> Never `data/`: its photos and names are real. Everything these pictures are made from is
+> versioned (`demo/`, `ui/scripts/screenshots.mjs`), to make them again the same.
+> `ONLY=calendar,keepsake` takes only some of them again; `DEMO=<folder>`, from another calendar.

@@ -87,6 +87,6 @@ relancer. `quarante-help` liste les raccourcis du serveur.
 
 | Quoi | Ce qu'il fait |
 | --- | --- |
-| `quarante.service` | l'API, toujours en marche, sur `127.0.0.1:7090` (le serveur seul) ; elle n'écrit que dans `data/` |
+| `quarante.service` | l'API, toujours en marche, sur `127.0.0.1:7090` (le serveur seul) ; elle n'écrit que dans `data/`, et les miniatures des photos dans `cache/` |
 | `quarante-backup.timer` | une sauvegarde complète de `data/` chaque nuit à 4 h dans `backups/`, les 2 dernières gardées |
 | nginx | la page, `/api/` passé à l'API ; HTTPS seulement, en-têtes de sécurité, 10 tentatives de connexion par minute et par adresse ; son journal tait le jeton du lien secret |

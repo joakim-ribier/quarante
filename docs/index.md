@@ -30,7 +30,10 @@ et une feuille de calendrier à arracher pour ouvrir la case du jour.
 - Elle y répond d'un cœur, de quelques mots et de photos, et en fait une **image souvenir**.
 - Un **mail** la prévient quand une case est prête, sans un mot sur le cadeau.
 - Sur ordinateur, tes **photos souvenirs** entourent le calendrier en pêle-mêle ; sur tout
-  écran, un bouton les ouvre en pile, à feuilleter.
+  écran, un bouton les ouvre en pile, à feuilleter. Un autre ouvre de même **ses souvenirs** déjà
+  faits.
+- Sur ordinateur, elle peut **lancer le tas** sur la page : les photos s'éparpillent sur la
+  table, à prendre, pousser, regarder en grand.
 - En **français et en anglais**, sur téléphone comme sur ordinateur, de jour comme de nuit.
 
 ![Le calendrier sur téléphone, de jour et de nuit]({{ '/assets/images/fr/calendar-phone.png' | relative_url }})
