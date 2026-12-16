@@ -8,7 +8,7 @@ import type { CaseDetail, Draft, FramedPhoto, People, Recipe } from "../api/type
 import { EMOJI_AN } from "./emoji";
 import type { Theme } from "./theme";
 import { APP_NAME } from "./app";
-import { type Box, type CaptureInput, HEIGHT, pageColors, tryLoad, WIDTH } from "./captureKit";
+import { type Box, type CaptureInput, HEIGHT, pageColors, PIXELS, tryLoad, WIDTH } from "./captureKit";
 import { drawMount } from "./captureMount";
 import { drawCapturePage } from "./capturePage";
 import { dayOf } from "./format";
@@ -135,13 +135,14 @@ export function toJpeg(canvas: HTMLCanvasElement): Promise<Blob> {
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("export"))), "image/jpeg", 0.92));
 }
 
-/** A blank canvas of the picture's size. */
+/** A blank canvas of the picture's pixels, drawn on at its size. */
 function newCanvas(): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const canvas = document.createElement("canvas");
-  canvas.width = WIDTH;
-  canvas.height = HEIGHT;
+  canvas.width = WIDTH * PIXELS;
+  canvas.height = HEIGHT * PIXELS;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("no canvas");
+  ctx.scale(PIXELS, PIXELS);
   return [canvas, ctx];
 }
 

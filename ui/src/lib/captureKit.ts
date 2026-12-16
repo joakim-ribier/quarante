@@ -58,8 +58,11 @@ export interface PagePhotos {
 /** Draws a whole page; returns where its memory slots are. */
 export type DrawPage = (ctx: CanvasRenderingContext2D, c: Colors, input: CaptureInput, photos: PagePhotos) => Box[];
 
+/** The picture's size as drawn; its pixels are PIXELS times as many each
+ *  way, for its photos to stay sharp once zoomed in or printed. */
 export const WIDTH = 1080;
 export const HEIGHT = 1350;
+export const PIXELS = 2;
 
 export interface Colors {
   paper: string;
@@ -273,9 +276,10 @@ export function wrap(ctx: CanvasRenderingContext2D, text: string, width: number,
 /** The lipstick kiss (lib/kiss), patchy like a print: grain bitten out of
  *  the ink, then the creases. Centred on (x, y), width px wide. */
 export function drawKiss(ctx: CanvasRenderingContext2D, c: Colors, x: number, y: number, width: number) {
-  const scale = width / KISS_BOX.width;
+  // Printed at the picture's pixels, drawn back at its size.
+  const scale = (width * PIXELS) / KISS_BOX.width;
   const print = document.createElement("canvas");
-  print.width = Math.ceil(width);
+  print.width = Math.ceil(width * PIXELS);
   print.height = Math.ceil(KISS_BOX.height * scale);
   const p = print.getContext("2d");
   if (!p) return;
@@ -303,7 +307,8 @@ export function drawKiss(ctx: CanvasRenderingContext2D, c: Colors, x: number, y:
   ctx.rotate((-14 * Math.PI) / 180);
   ctx.globalAlpha = 0.85;
   ctx.globalCompositeOperation = c.printBlend;
-  ctx.drawImage(print, -print.width / 2, -print.height / 2);
+  const [w, h] = [print.width / PIXELS, print.height / PIXELS];
+  ctx.drawImage(print, -w / 2, -h / 2, w, h);
   ctx.restore();
 }
 
