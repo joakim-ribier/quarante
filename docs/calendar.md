@@ -59,8 +59,11 @@ quelques mots, que tu retrouves dans l'admin.
 ## Son souvenir
 
 « Mon souvenir » compose une image à garder : le cadeau en polaroïd, son mot, et les photos
-qu'elle y pose (les siennes, ou celles du pêle-mêle). Une fois faite, l'image reste telle quelle
-et lui arrive par mail.
+qu'elle y pose (les siennes, ou celles du pêle-mêle). Elle légende chaque photo, celle du cadeau
+comprise, et donne le jour du cadeau : celui de la case par défaut, souvent ouverte avant. Une
+fois faite, l'image reste telle quelle et lui arrive par mail. Le serveur garde aussi de quoi la
+redessiner (ses textes, ses photos et leur cadrage, ceux de la case tels qu'ils étaient) : ce que
+l'admin change ensuite n'y touche pas.
 
 Ses souvenirs déjà faits s'ouvrent en pile, à feuilleter un à un, par le bouton en bas à gauche,
 au-dessus de celui des photos. Tant qu'elle n'en a fait aucun, il est là mais grisé.

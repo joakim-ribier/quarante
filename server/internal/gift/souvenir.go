@@ -14,8 +14,9 @@ import (
 )
 
 // MakeSouvenir keeps the picture "Mon souvenir" made of open case n, a
-// JPEG: once for all, a second is refused.
-func (s *Service) MakeSouvenir(n int, picture []byte) (VisitorCase, error) {
+// JPEG, and what it was drawn from (recipe, nil if the page sent none):
+// once for all, a second is refused.
+func (s *Service) MakeSouvenir(n int, picture []byte, recipe *RecipeIn) (VisitorCase, error) {
 	s.filesMu.Lock()
 	defer s.filesMu.Unlock()
 
@@ -24,12 +25,21 @@ func (s *Service) MakeSouvenir(n int, picture []byte) (VisitorCase, error) {
 		return VisitorCase{}, err
 	}
 
-	c, err := s.reply(n, func(_ *store.Data, r *store.Reply) error {
+	c, err := s.reply(n, func(d *store.Data, r *store.Reply) error {
 		if r.Souvenir != nil {
 			return &StateError{Code: apierr.SouvenirAlreadyMade}
 		}
 
-		r.Souvenir = &store.Souvenir{File: name, At: s.now()}
+		var kept *store.Recipe
+
+		if recipe != nil {
+			var err error
+			if kept, err = recipeOf(d, d.Case(n), *recipe); err != nil {
+				return err
+			}
+		}
+
+		r.Souvenir = &store.Souvenir{File: name, At: s.now(), Recipe: kept}
 
 		return nil
 	})

@@ -62,8 +62,11 @@ and a few words, which you find in the admin.
 ## Her keepsake
 
 "My keepsake" lays out a picture to keep: the gift on a polaroid, her words, and the photos
-she puts on it (hers, or the collage's). Once made, the picture stays as it is and reaches her
-by mail.
+she puts on it (hers, or the collage's). She captions each photo, the gift's too, and gives the
+day of the gift: the case's by default, often opened before. Once made, the picture stays as it
+is and reaches her by mail. The server also keeps what it takes to draw it again (her texts, her
+photos and their framing, the case's as they were): what the admin changes later does not touch
+it.
 
 The keepsakes she has made open as a pile, to go through one by one, from the button at the
 bottom left, above the memories' one. Until she has made one, it is there but greyed.

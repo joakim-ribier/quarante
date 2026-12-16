@@ -96,6 +96,12 @@ export function MemoryEditor({ memory, place, busy, onSave, onMove, onDelete, on
     >
       <p className="help taken">
         {takenLine(memory, t)}
+        {/* Hers from a souvenir: offered, the admin's to take. */}
+        {memory.herCaption && title !== memory.herCaption && (
+          <button type="button" className="link" onClick={() => setTitle(memory.herCaption ?? "")}>
+            {t("memoryEditor.useHers", { title: memory.herCaption })}
+          </button>
+        )}
         {memory.place && title !== memory.place && (
           <button type="button" className="link" onClick={() => setTitle(memory.place)}>
             {t("memoryEditor.useTitle", { title: memory.place })}

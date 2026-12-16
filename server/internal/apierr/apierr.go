@@ -59,6 +59,9 @@ const (
 	ReplyPhotosFull     = "reply_photos_full"
 	ReplyPhotoDuplicate = "reply_photo_duplicate"
 	SouvenirAlreadyMade = "souvenir_already_made"
+	// RecipeInvalid: a souvenir's recipe with a photo neither hers nor the
+	// collage's, too many photos or an unknown theme.
+	RecipeInvalid = "recipe_invalid"
 
 	TitleRequiredWhileActive = "title_required_while_active"
 	DateRequiredWhileActive  = "date_required_while_active"

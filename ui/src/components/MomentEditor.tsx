@@ -31,7 +31,7 @@ export function MomentEditor({ photo, reply, onClose }: Props) {
       <FrameEditor
         photo={photo.url}
         framing={framing}
-        caption={t("moment", { ns: "common" })}
+        caption=""
         busy={reply.busy}
         onSave={() => void save()}
         onDelete={() => void remove()}

@@ -2,6 +2,7 @@ package handler
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
@@ -81,9 +82,19 @@ func (h *Handler) makeSouvenir(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// What it was drawn from, beside it: kept to draw it again some day.
+	var recipe *gift.RecipeIn
+	if raw := r.FormValue("recipe"); raw != "" {
+		recipe = &gift.RecipeIn{}
+		if err := json.Unmarshal([]byte(raw), recipe); err != nil {
+			writeCode(w, http.StatusBadRequest, apierr.RecipeInvalid)
+			return
+		}
+	}
+
 	n := caseNumber(r)
 
-	c, err := h.gifts.MakeSouvenir(n, picture)
+	c, err := h.gifts.MakeSouvenir(n, picture, recipe)
 	if err == nil && h.reminder != nil {
 		// Sent even if she leaves the page meanwhile.
 		made := c.Content.Reply.Souvenir.At

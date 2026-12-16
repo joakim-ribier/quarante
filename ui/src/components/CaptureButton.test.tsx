@@ -1,9 +1,9 @@
 // "Mon souvenir", from her open case: composing the picture, then seeing
 // the one kept. The drawing itself needs a real canvas: it is faked.
 
-import { screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { CaseDetail } from "../api/types";
+import type { CaseDetail, Recipe } from "../api/types";
 import { captureInputOf, drawCase, shareCapture } from "../lib/capture";
 import { calendarData, emptyReply, openCase } from "../testing/data";
 import { openApp } from "../testing/openApp";
@@ -90,6 +90,44 @@ describe("composing her souvenir", () => {
     await user.click(screen.getByRole("button", { name: "Fermer" }));
     await waitFor(() => expect(calls.at(-1)).toEqual({ route: "PUT /api/cases/1/reply", body: { heart: false, word: "Merci !" } }));
     expect(screen.queryByRole("dialog", { name: "Ton souvenir" })).toBeNull();
+  });
+});
+
+describe("what she writes on the picture", () => {
+  it("dates it the case's day until she gives the gift's, and captions its photos", async () => {
+    serve(pages);
+    const user = await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+    expect(lastDrawn().date).toBe(openCase.date);
+    expect(lastDrawn().giftCaption).toBe("");
+
+    fireEvent.change(screen.getByLabelText("Le jour du cadeau"), { target: { value: "2026-12-05" } });
+    await user.type(screen.getByRole("textbox", { name: "Légende du cadeau" }), "Le grand jour");
+    const first = screen.getByRole<HTMLInputElement>("textbox", { name: "Légende de la photo 1" });
+    expect(first.value).toBe(lastDrawn().beside[0]?.title);
+    await user.clear(first);
+    await user.type(first, "Nous deux");
+
+    await waitFor(() => expect(lastDrawn().beside[0]?.title).toBe("Nous deux"));
+    expect(lastDrawn().date).toBe("2026-12-05");
+    expect(lastDrawn().giftCaption).toBe("Le grand jour");
+  });
+
+  it("sends what it was drawn from with it, to draw it again some day", async () => {
+    const calls = serve({ ...pages, "POST /api/cases/1/souvenir": kept, [`GET ${SOUVENIR}`]: () => new Response("kept") });
+    const user = await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+    await user.type(screen.getByRole("textbox", { name: "Légende du cadeau" }), "Le grand jour");
+    await waitFor(() => expect(lastDrawn().giftCaption).toBe("Le grand jour"));
+    const placed = lastDrawn().beside;
+    await user.click(await makeButton());
+    await screen.findByAltText("Ton souvenir de la case 1");
+
+    const sent = calls.find((c) => c.route === "POST /api/cases/1/souvenir")?.body as FormData;
+    const recipe = JSON.parse(String(sent.get("recipe"))) as Recipe;
+    expect(recipe).toMatchObject({ day: openCase.date, giftCaption: "Le grand jour", word: "", theme: expect.any(String) });
+    expect(recipe.beside.map((p) => p?.photo ?? null)).toEqual(placed.map((p) => p?.id ?? null));
+    expect(recipe.beside[0]?.caption).toBe(placed[0]?.title);
   });
 });
 

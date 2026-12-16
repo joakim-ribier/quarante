@@ -2,7 +2,7 @@
 
 import type { PhotoUpload } from "../lib/image";
 import { download, photoForm, request } from "./http";
-import type { CalendarData, CaseDetail, Crop, ReplyInput } from "./types";
+import type { CalendarData, CaseDetail, Crop, Recipe, ReplyInput } from "./types";
 
 const cases = (n: number) => `/api/cases/${n}`;
 
@@ -20,11 +20,12 @@ export const visitorApi = {
   setReplyPhotoCrop: (n: number, id: string, crop: Crop) =>
     request<CaseDetail>("PUT", `${cases(n)}/reply/photos/${encodeURIComponent(id)}/crop`, { crop }),
   deleteReplyPhoto: (n: number, id: string) => request<CaseDetail>("DELETE", `${cases(n)}/reply/photos/${encodeURIComponent(id)}`),
-  /** Keeps the picture she made of the case, once for all, and mails it to
-   *  her. */
-  makeSouvenir: (n: number, picture: Blob) => {
+  /** Keeps the picture she made of the case, once for all, and what she
+   *  drew it from; mails it to her. */
+  makeSouvenir: (n: number, picture: Blob, recipe: Recipe) => {
     const form = new FormData();
     form.append("souvenir", picture, `souvenir-${n}.jpg`);
+    form.append("recipe", JSON.stringify(recipe));
     return request<CaseDetail>("POST", `${cases(n)}/souvenir`, form);
   },
   /** The picture she kept, at its url (Souvenir). */

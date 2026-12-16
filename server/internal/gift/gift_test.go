@@ -764,13 +764,7 @@ func TestInsertCase_Refused(t *testing.T) {
 
 	opened := testNow
 
-	tests := []struct {
-		name     string
-		setup    func(d *store.Data)
-		n        int
-		wantCode string // empty: not found
-		wantN    int
-	}{
+	tests := []refusal{
 		{
 			name:     "before an opened case",
 			setup:    func(d *store.Data) { d.Case(3).OpenedAt = &opened },
@@ -791,27 +785,50 @@ func TestInsertCase_Refused(t *testing.T) {
 		},
 		{name: "at no case", setup: func(*store.Data) {}, n: 41},
 	}
+	checkRefusals(t, tests, 2, func(s *Service, n int) error {
+		_, err := s.InsertCase(n)
+
+		return err
+	})
+}
+
+// refusal is a move of the cases refused: by code for case wantN, or not
+// found when wantCode is "".
+type refusal struct {
+	name     string
+	setup    func(d *store.Data)
+	n        int
+	wantCode string
+	wantN    int
+}
+
+// checkRefusals runs act on each test's n, cases kept and kept+1 written
+// first, the second activated; case kept must stay as it was.
+func checkRefusals(t *testing.T, tests []refusal, kept int, act func(s *Service, n int) error) {
+	t.Helper()
+
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
+
 			s := newService(t, func(d *store.Data) {
-				write(d, 2, laterDate, "Two", false)
-				write(d, 3, laterDate, "Three", true)
+				write(d, kept, laterDate, "Kept", false)
+				write(d, kept+1, laterDate, "Next", true)
 				tt.setup(d)
 			})
 
-			_, err := s.InsertCase(tt.n)
+			err := act(s, tt.n)
 			state, _ := errors.AsType[*StateError](err)
 
 			switch {
 			case tt.wantCode == "" && errors.Is(err, ErrNotFound):
 			case state != nil && state.Code == tt.wantCode && state.Params["n"] == tt.wantN:
 			default:
-				t.Errorf("InsertCase(%d) = %v, want %q for case %d", tt.n, err, tt.wantCode, tt.wantN)
+				t.Errorf("case %d: %v, want %q for case %d", tt.n, err, tt.wantCode, tt.wantN)
 			}
 
-			if c, err := s.Case(2); err != nil || c.Title != "Two" {
-				t.Errorf("case 2 changed: %+v, %v", c, err)
+			if c, err := s.Case(kept); err != nil || c.Title != "Kept" {
+				t.Errorf("case %d changed: %+v, %v", kept, c, err)
 			}
 		})
 	}
@@ -886,13 +903,7 @@ func TestRemoveCase_Refused(t *testing.T) {
 
 	opened := testNow
 
-	tests := []struct {
-		name     string
-		setup    func(d *store.Data)
-		n        int
-		wantCode string // empty: not found
-		wantN    int
-	}{
+	tests := []refusal{
 		{name: "a case with a gift", setup: func(*store.Data) {}, n: 3, wantCode: apierr.RemoveNotEmpty, wantN: 3},
 		{
 			name:     "before an opened case",
@@ -905,30 +916,11 @@ func TestRemoveCase_Refused(t *testing.T) {
 		{name: "the last case", setup: func(*store.Data) {}, n: 40, wantCode: apierr.RemoveNothingAfter, wantN: 40},
 		{name: "at no case", setup: func(*store.Data) {}, n: 41},
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
-			s := newService(t, func(d *store.Data) {
-				write(d, 3, laterDate, "Three", false)
-				write(d, 4, laterDate, "Four", true)
-				tt.setup(d)
-			})
+	checkRefusals(t, tests, 3, func(s *Service, n int) error {
+		_, err := s.RemoveCase(n)
 
-			_, err := s.RemoveCase(tt.n)
-			state, _ := errors.AsType[*StateError](err)
-
-			switch {
-			case tt.wantCode == "" && errors.Is(err, ErrNotFound):
-			case state != nil && state.Code == tt.wantCode && state.Params["n"] == tt.wantN:
-			default:
-				t.Errorf("RemoveCase(%d) = %v, want %q for case %d", tt.n, err, tt.wantCode, tt.wantN)
-			}
-
-			if c, err := s.Case(3); err != nil || c.Title != "Three" {
-				t.Errorf("case 3 changed: %+v, %v", c, err)
-			}
-		})
-	}
+		return err
+	})
 }
 
 func TestSwapGifts_Refused(t *testing.T) {

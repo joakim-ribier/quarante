@@ -44,8 +44,9 @@ const BESIDE = [
 const LETTER = { top: 975, right: 1010, left: 375, leftAlone: 130, turn: -1.5 };
 const LETTER_FONT = '500 54px "Caveat"';
 const LETTER_LINES = { lineHeight: 62, maxLines: 3 };
-/** The heading: the gift's title, as wide as the room before the stamp. */
-const TITLE = { x: 215, baseline: 160, maxWidth: 630, sizes: [128, 64] as const };
+/** The heading: the gift's title, as wide as the room before the stamp; on
+ *  one line as big as it fits, else on two, smaller; its day under it. */
+const TITLE = { x: 215, baseline: 160, maxWidth: 630, sizes: [128, 64] as const, twoLines: [64, 48] as const, dayGap: 64 };
 /** The doodles: in the margins and the gaps, clear of the rest. */
 const SCATTERED: { kind: DoodleKind; x: number; y: number; size: number; turn: number; isRed?: boolean }[] = [
   { kind: "spiral", x: 72, y: 262, size: 54, turn: 0 },
@@ -67,16 +68,15 @@ export const drawCapturePage: DrawPage = (ctx, colors, input, photos) => {
   });
 
   const isAlone = photos.beside.every((b) => b === null);
-  // Its band says only what it is: the title heads the page already, the
-  // sender signs the word.
-  const caption = i18n.t("capture.gift", { lng: input.lang });
-  const giftHeight = polaroidSize(GIFT.width, true).height;
+  // Its band blank unless she writes on it: the title heads the page
+  // already, the sender signs the word.
+  const giftHeight = polaroidSize(GIFT.width).height;
   const giftSpot = {
     ...GIFT,
     x: isAlone ? WIDTH / 2 : GIFT.x,
     y: GIFT.top + giftHeight / 2,
     tape: tape(input.n + 1),
-    caption,
+    caption: input.giftCaption,
   };
   const { gift } = photos;
   drawPolaroid(ctx, colors, giftSpot, (x, y, w, h) =>
@@ -88,7 +88,7 @@ export const drawCapturePage: DrawPage = (ctx, colors, input, photos) => {
 
   // A slot's box: its polaroid upright, at its place on the page.
   return BESIDE.map(({ x, y, width }): Box => {
-    const { height } = polaroidSize(width, true);
+    const { height } = polaroidSize(width);
     return { left: (x - width / 2) / WIDTH, top: (y - height / 2) / HEIGHT, width: width / WIDTH, height: height / HEIGHT };
   });
 };
@@ -112,31 +112,48 @@ function drawHeading(ctx: CanvasRenderingContext2D, c: Colors, input: CaptureInp
   ctx.translate(TITLE.x, TITLE.baseline);
   ctx.rotate((-2 * Math.PI) / 180);
   const title = input.title || t("case", { n: input.n });
-  const size = fitSize(ctx, title);
+  const { size, lines } = fitTitle(ctx, title);
   ctx.font = `700 ${size}px "Caveat"`;
-  const text = wrap(ctx, title, TITLE.maxWidth, 1)[0];
-  const width = ctx.measureText(text).width;
-  hatch(ctx, -10, -size * 0.42, width + 20, size * 0.46, { color: c.mustard, width: 5, gap: 9, seed: input.n, alpha: 0.75 });
+  const lineHeight = size * 0.95;
+  // Two lines rise above the one's baseline: the day stays clear of the gift.
+  const first = -(lines.length - 1) * lineHeight;
   ctx.fillStyle = c.ink;
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(text, 0, 0);
+  lines.forEach((line, i) => {
+    const y = first + i * lineHeight;
+    const width = ctx.measureText(line).width;
+    hatch(ctx, -10, y - size * 0.42, width + 20, size * 0.46, { color: c.mustard, width: 5, gap: 9, seed: input.n + i, alpha: 0.75 });
+    ctx.fillStyle = c.ink;
+    ctx.fillText(line, 0, y);
+  });
   if (input.date) {
     ctx.globalAlpha = 0.85;
     ctx.font = '500 46px "Caveat"';
-    ctx.fillText(fullDate(input.date, input.lang), 12, 64);
+    ctx.fillText(fullDate(input.date, input.lang), 12, TITLE.dayGap);
   }
   ctx.restore();
 }
 
-/** The heading's size: as big as the title fits, then no smaller than its
- *  floor (a longer one ends with an ellipsis). */
-function fitSize(ctx: CanvasRenderingContext2D, title: string): number {
-  const [biggest, smallest] = TITLE.sizes;
-  for (let size = biggest; size > smallest; size -= 4) {
+/** The heading's size and lines: one line as big as the title fits; else
+ *  two, as big as they fit; else two at their floor, the second ending with
+ *  an ellipsis. */
+function fitTitle(ctx: CanvasRenderingContext2D, title: string): { size: number; lines: string[] } {
+  const fits = (size: number, maxLines: number) => {
     ctx.font = `700 ${size}px "Caveat"`;
-    if (ctx.measureText(title).width <= TITLE.maxWidth) return size;
+    const lines = wrap(ctx, title, TITLE.maxWidth, maxLines + 1);
+    return lines.length <= maxLines && lines.every((l) => ctx.measureText(l).width <= TITLE.maxWidth) ? lines : null;
+  };
+  for (let size = TITLE.sizes[0]; size >= TITLE.sizes[1]; size -= 4) {
+    const lines = fits(size, 1);
+    if (lines) return { size, lines };
   }
-  return smallest;
+  for (let size = TITLE.twoLines[0]; size > TITLE.twoLines[1]; size -= 4) {
+    const lines = fits(size, 2);
+    if (lines) return { size, lines };
+  }
+  const size = TITLE.twoLines[1];
+  ctx.font = `700 ${size}px "Caveat"`;
+  return { size, lines: wrap(ctx, title, TITLE.maxWidth, 2) };
 }
 
 /** A round rubber stamp in red ink, a little turned: the calendar's name

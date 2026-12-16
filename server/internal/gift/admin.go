@@ -333,6 +333,7 @@ func (s *Service) ResetCase(n int) (AdminCase, error) {
 
 		if c.Reply.Souvenir != nil {
 			files = append(files, c.Reply.Souvenir.File)
+			files = append(files, recipeFiles(c.Reply.Souvenir.Recipe)...)
 		}
 
 		*c = store.Case{N: c.N}

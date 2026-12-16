@@ -157,7 +157,7 @@ func TestMakeMissingThumbs(t *testing.T) {
 	s := opened(t, nil)
 	m := addMemory(t, s, 800, 600)
 
-	if _, err := s.MakeSouvenir(1, photoOf(t, 1080, 1350)); err != nil {
+	if _, err := s.MakeSouvenir(1, photoOf(t, 1080, 1350), nil); err != nil {
 		t.Fatal(err)
 	}
 

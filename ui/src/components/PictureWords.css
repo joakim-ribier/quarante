@@ -1,0 +1,52 @@
+/* The day and the captions, handwritten on dashed lines like her word. */
+
+.picture-words {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.picture-words-day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+/* A caption's line: a small polaroid of its photo, then the line. */
+.picture-words-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.picture-words-thumb {
+  flex: none;
+  width: 40px;
+  padding: 3px 3px 8px;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(var(--shadow), 0.3);
+}
+.picture-words-caption input {
+  flex: 1;
+  min-width: 0;
+}
+.picture-words input {
+  min-height: 44px;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(var(--graphite), 0.45);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 22px;
+}
+.picture-words input::placeholder {
+  color: rgba(var(--graphite), 0.6);
+}
+.picture-words input:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}

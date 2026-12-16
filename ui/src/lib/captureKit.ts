@@ -26,6 +26,8 @@ export interface CaptureInput {
   /** How photo is framed; centred without. */
   photoCrop?: Crop;
   openedAt?: string;
+  /** What she wrote on the gift's polaroid; empty, its band blank. */
+  giftCaption: string;
   /** The memories beside the gift, slot by slot (BESIDE_SLOTS); null
    *  leaves a slot empty. */
   beside: (FramedPhoto | null)[];
@@ -143,7 +145,7 @@ export type DrawPhoto = (x: number, y: number, w: number, h: number) => void;
  *  degrees; drawPhoto fills its window. Proportions are the page's (.memory, .polaroid).
  *  Returns where its top-left corner landed. */
 export function drawPolaroid(ctx: CanvasRenderingContext2D, c: Colors, spot: PolaroidSpot, drawPhoto: DrawPhoto): Point {
-  const { pad, photoW, photoH, bottom, height } = polaroidSize(spot.width, Boolean(spot.caption));
+  const { pad, photoW, photoH, bottom, height } = polaroidSize(spot.width);
   const left = -spot.width / 2;
   const top = -height / 2;
 
@@ -207,12 +209,13 @@ function drawSketchedCard(ctx: CanvasRenderingContext2D, c: Colors, f: Rect, see
 }
 
 /** A polaroid's measures, width px wide: its margin, its photo's window,
- *  its bottom band and its whole height. */
-export function polaroidSize(width: number, hasCaption: boolean) {
+ *  its bottom band (as tall written or blank, as a real one) and its whole
+ *  height. */
+export function polaroidSize(width: number) {
   const pad = width * 0.053;
   const photoW = width - 2 * pad;
   const photoH = photoW / PHOTO_ASPECT;
-  const bottom = hasCaption ? width * 0.2 : width * 0.176;
+  const bottom = width * 0.2;
   return { pad, photoW, photoH, bottom, height: pad + photoH + bottom };
 }
 

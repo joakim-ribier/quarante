@@ -102,7 +102,7 @@ export function TestMails() {
  *  the theme shown. */
 async function drawSouvenir(): Promise<Blob> {
   const [c, people, { memories }] = await Promise.all([adminApi.case(1), adminApi.settings(), adminApi.calendar()]);
-  const input = captureInputOf(c, people, startingBeside(c, memories, people.lang), c.reply?.word ?? "");
+  const input = captureInputOf(c, people, startingBeside(c, memories), c.reply?.word ?? "");
   const { canvas } = await drawCase(input, shownTheme());
   return toJpeg(canvas);
 }

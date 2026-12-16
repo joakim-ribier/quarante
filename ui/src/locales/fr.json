@@ -2,7 +2,6 @@
   "common": {
     "case": "Case {{n}}",
     "for": "Pour {{name}}",
-    "moment": "Le moment",
     "wait": "Un instant…",
     "retry": "Réessayer",
     "close": "Fermer",
@@ -52,6 +51,7 @@
       "reply_photos_full": "Déjà {{max}} photos : retires-en une d'abord.",
       "reply_photo_duplicate": "Cette photo y est déjà.",
       "souvenir_already_made": "Ton souvenir de cette case est déjà fait.",
+      "recipe_invalid": "Ton souvenir n'a pas pu être fait : une de ses photos n'est plus là. Ferme-le et refais-le.",
       "title_required_while_active": "Désactive la case avant d'effacer son titre.",
       "date_required_while_active": "Désactive la case avant d'effacer sa date.",
       "title_required_to_activate": "Donne un titre au cadeau avant d'activer la case.",
@@ -90,8 +90,7 @@
       "readyLine_other": "Les numéros {{list}} sont prêtes, ouvre-les."
     },
     "capture": {
-      "number": "n°{{n}}",
-      "gift": "mon cadeau"
+      "number": "n°{{n}}"
     },
     "progressBar": {
       "percent": "{{percent}} %"
@@ -223,8 +222,6 @@
       "notOpened": "Pas encore ouverte",
       "photoHint": "Ta photo souvenir ici",
       "letter": "Le mot de {{sender}}",
-      "notifiedTo": "Ouverture signalée à {{sender}}",
-      "notified": "Ouverture signalée",
       "back": "Retour aux cases"
     },
     "replyHeart": {
@@ -238,6 +235,11 @@
       "left_other": "{{count}} caractères restants",
       "over": "{{count}} en trop",
       "shown": "Écrire mon mot sous l'image"
+    },
+    "pictureWords": {
+      "day": "Le jour du cadeau",
+      "giftCaption": "Légende du cadeau",
+      "caption": "Légende de la photo {{place}}"
     },
     "souvenir": {
       "button": "Mon souvenir",
@@ -595,7 +597,8 @@
       "clearWarning_one": "Les {{count}} photos du pêle-mêle seront supprimées du serveur, avec leurs titres et leurs cadrages. On ne peut pas revenir en arrière, sauf depuis une sauvegarde.",
       "clearWarning_other": "Les {{count}} photos du pêle-mêle seront supprimées du serveur, avec leurs titres et leurs cadrages. On ne peut pas revenir en arrière, sauf depuis une sauvegarde.",
       "cleared": "Pêle-mêle vidé.",
-      "unreadable": "illisible"
+      "unreadable": "illisible",
+      "herCaption": "« {{title}} » ?"
     },
     "memoryEditor": {
       "prev": "Photo précédente",
@@ -608,7 +611,8 @@
       "takenUnknown": "Date et lieu de prise de vue inconnus.",
       "taken": "Prise {{what}}.",
       "takenDay": "le {{date}}",
-      "takenTown": "à {{place}}"
+      "takenTown": "à {{place}}",
+      "useHers": "Sa légende « {{title}} »"
     },
     "originals": {
       "heading": "Les originaux",

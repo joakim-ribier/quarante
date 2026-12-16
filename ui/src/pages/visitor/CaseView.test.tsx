@@ -37,6 +37,7 @@ describe("an open case", () => {
 
     await gift();
     expect(screen.getByRole("region", { name: "Le mot de Paul" }).textContent).toContain("Bonne lecture.");
+    expect(screen.queryByText(/Ouverture signalée/)).toBeNull();
 
     await user.keyboard("{Escape}");
     await backOnCalendar();

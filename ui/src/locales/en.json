@@ -2,7 +2,6 @@
   "common": {
     "case": "Box {{n}}",
     "for": "For {{name}}",
-    "moment": "The moment",
     "wait": "Just a moment…",
     "retry": "Try again",
     "close": "Close",
@@ -52,6 +51,7 @@
       "reply_photos_full": "Already {{max}} photos: remove one first.",
       "reply_photo_duplicate": "This photo is already there.",
       "souvenir_already_made": "Your keepsake of this box is already made.",
+      "recipe_invalid": "Your keepsake could not be made: one of its photos is gone. Close it and make it again.",
       "title_required_while_active": "Deactivate the box before erasing its title.",
       "date_required_while_active": "Deactivate the box before erasing its date.",
       "title_required_to_activate": "Give the gift a title before activating the box.",
@@ -90,8 +90,7 @@
       "readyLine_other": "Boxes {{list}} are ready, open them."
     },
     "capture": {
-      "number": "No.{{n}}",
-      "gift": "my gift"
+      "number": "No.{{n}}"
     },
     "progressBar": {
       "percent": "{{percent}}%"
@@ -223,8 +222,6 @@
       "notOpened": "Not opened yet",
       "photoHint": "Your keepsake photo here",
       "letter": "{{sender}}'s note",
-      "notifiedTo": "Opening reported to {{sender}}",
-      "notified": "Opening reported",
       "back": "Back to the boxes"
     },
     "replyHeart": {
@@ -238,6 +235,11 @@
       "left_other": "{{count}} characters left",
       "over": "{{count}} too many",
       "shown": "Write my note under the picture"
+    },
+    "pictureWords": {
+      "day": "The day of the gift",
+      "giftCaption": "Caption of the gift",
+      "caption": "Caption of photo {{place}}"
     },
     "souvenir": {
       "button": "My keepsake",
@@ -595,7 +597,8 @@
       "clearWarning_one": "The collage's photo will be deleted from the server, with its title and framing. There is no going back, except from a backup.",
       "clearWarning_other": "The collage's {{count}} photos will be deleted from the server, with their titles and framings. There is no going back, except from a backup.",
       "cleared": "Collage emptied.",
-      "unreadable": "unreadable"
+      "unreadable": "unreadable",
+      "herCaption": "“{{title}}”?"
     },
     "memoryEditor": {
       "prev": "Previous photo",
@@ -608,7 +611,8 @@
       "takenUnknown": "Date and place taken unknown.",
       "taken": "Taken {{what}}.",
       "takenDay": "on {{date}}",
-      "takenTown": "in {{place}}"
+      "takenTown": "in {{place}}",
+      "useHers": "Her caption “{{title}}”"
     },
     "originals": {
       "heading": "The originals",

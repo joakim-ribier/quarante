@@ -174,10 +174,11 @@ func (s *Service) drop(r released) {
 	}
 }
 
-// isUsed tells whether a case, a reply or the collage shows photo.
+// isUsed tells whether a case, a reply, a souvenir's recipe or the collage
+// shows photo: one a recipe lays stays, to draw the souvenir again.
 func isUsed(d *store.Data, photo string) bool {
 	for _, c := range d.Cases {
-		if c.Photo == photo || slices.ContainsFunc(c.Reply.Photos, func(p store.ReplyPhoto) bool { return p.File == photo }) {
+		if c.Photo == photo || slices.ContainsFunc(c.Reply.Photos, func(p store.ReplyPhoto) bool { return p.File == photo }) || inRecipe(c, photo) {
 			return true
 		}
 	}

@@ -138,7 +138,7 @@ export function MemoriesCard() {
                 <FramedPhoto src={m.thumb} crop={m.crop} />
                 {/* The words on the band, or what is missing: seen at a glance. */}
                 <span className={"memory-words-band" + (memoryCaption(m) ? "" : " missing")}>
-                  {memoryCaption(m) || t("shared.untitledBand")}
+                  {memoryCaption(m) || (m.herCaption ? t("memories.herCaption", { title: m.herCaption }) : t("shared.untitledBand"))}
                 </span>
               </button>
             </li>

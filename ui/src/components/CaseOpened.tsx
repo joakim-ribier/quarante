@@ -22,7 +22,7 @@ interface Props {
   detail: CaseDetail;
   people: People;
   onBack: () => void;
-  /** Replaces the "he knows you opened it" line, e.g. in the preview. */
+  /** A line under the gift's facts, e.g. in the preview. */
   footnote?: ReactNode;
   /** The collage's photos: her souvenir's frame. */
   memories: Photo[];
@@ -56,21 +56,17 @@ export function CaseOpened({ detail, people, onBack, footnote, memories, onChang
         <span className="sign">{sender}</span>
       </section>
 
-      <div className="facts">
-        {detail.kind && (
-          <div>
-            <Heart />
-            <span>{detail.kind}</span>
-          </div>
-        )}
-        {footnote ?? (
-          <div>
-            <span className="dot blink" />
-            {/* Worded for one sender or several ("Paul, Léa et Tom"). */}
-            <span>{sender ? t("caseOpened.notifiedTo", { sender }) : t("caseOpened.notified")}</span>
-          </div>
-        )}
-      </div>
+      {(detail.kind || footnote) && (
+        <div className="facts">
+          {detail.kind && (
+            <div>
+              <Heart />
+              <span>{detail.kind}</span>
+            </div>
+          )}
+          {footnote}
+        </div>
+      )}
 
       <div className="case-actions">
         <div className="case-keep">

@@ -13,7 +13,17 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { CaseDetail, FramedPhoto as Photo, People } from "../api/types";
-import { type Box, captureInputOf, drawCase, momentsOf, shareCapture, startingBeside, toJpeg } from "../lib/capture";
+import {
+  type Box,
+  captureInputOf,
+  drawCase,
+  recipeOf,
+  momentsOf,
+  type PictureText,
+  shareCapture,
+  startingBeside,
+  toJpeg,
+} from "../lib/capture";
 import { useDebounced } from "../hooks/useDebounced";
 import { useDrag } from "../hooks/useDrag";
 import { type ReplyActions, useReply } from "../hooks/useReply";
@@ -26,6 +36,7 @@ import { Chevron, Cross, Moon, Sun } from "./icons";
 import { Modal } from "./Modal";
 import { MomentEditor } from "./MomentEditor";
 import { PhotoFiles } from "./PhotoFiles";
+import { PictureWords } from "./PictureWords";
 import { ReplyWord } from "./ReplyWord";
 import "./CaptureComposer.css";
 
@@ -40,13 +51,14 @@ interface Props {
 }
 
 /** The slots once her moments changed: one gone leaves its place empty, one
- *  framed again shows so; one added takes the first empty place, else the
- *  first holding none of hers. */
+ *  framed again shows so, its caption kept; one added takes the first empty
+ *  place, else the first holding none of hers. */
 function withMoments(slots: Slots, before: Photo[], after: Photo[]): Slots {
   const isAfter = (p: Photo | null) => after.some((m) => m.url === p?.url);
   const next = slots.map((p) => {
     if (!p || !before.some((m) => m.url === p.url)) return p;
-    return after.find((m) => m.url === p.url) ?? null;
+    const framed = after.find((m) => m.url === p.url);
+    return framed ? { ...framed, title: p.title } : null;
   });
   for (const added of after.filter((m) => !before.some((b) => b.url === m.url))) {
     const at = [next.indexOf(null), next.findIndex((p) => !isAfter(p))].find((i) => i >= 0);
@@ -62,13 +74,16 @@ type Slots = (Photo | null)[];
 
 export function CaptureComposer({ detail, people, memories, onChange, onClose }: Props) {
   const { t } = useTranslation("visitor");
-  // Hers, titled in her language: they go on her picture.
-  const moments = momentsOf(detail, people.lang);
+  const moments = momentsOf(detail);
   const photos = [...moments, ...memories];
-  const [beside, setBeside] = useState<Slots>(() => startingBeside(detail, memories, people.lang));
+  // A slot's caption is its photo's title, hers to change: on the picture only.
+  const [beside, setBeside] = useState<Slots>(() => startingBeside(detail, memories));
+  const caption = (slot: number, title: string) => setBeside((b) => b.map((p, i) => (i === slot && p ? { ...p, title, when: "" } : p)));
+  const [day, setDay] = useState(detail.date);
+  const [giftCaption, setGiftCaption] = useState("");
   const reply = useReply(detail, (next) => {
     onChange?.(next);
-    setBeside((b) => withMoments(b, moments, momentsOf(next, people.lang)));
+    setBeside((b) => withMoments(b, moments, momentsOf(next)));
   });
   const room = MAX_REPLY_PHOTOS - moments.length;
   // Her photo being framed, by its id: gone once removed.
@@ -78,7 +93,7 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
   const [word, setWord] = useState(detail.reply?.word ?? "");
   const [isWordShown, setWordShown] = useState(true);
   const [theme, setTheme] = useState<Theme>(shownTheme);
-  const preview = usePreview(detail, people, beside, isWordShown ? word : "", theme);
+  const preview = usePreview(detail, people, beside, isWordShown ? word : "", { day, giftCaption }, theme);
   const keepWord = useKeepWord(detail, word, onChange && reply);
   const close = () => {
     keepWord();
@@ -97,12 +112,13 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
   // while her touch still allows it.
   const make = async () => {
     if (!preview.picture) return;
-    const { blob } = preview.picture;
+    const { blob, theme: drawn } = preview.picture;
+    const recipe = recipeOf(captureInputOf(detail, people, beside, isWordShown ? word : "", { day, giftCaption }), drawn);
     setBusy(true);
     setFailed(false);
     try {
       if (onChange) keepWord();
-      await Promise.all([onChange && reply.keepSouvenir(blob), shareCapture(blob, detail.n)]);
+      await Promise.all([onChange && reply.keepSouvenir(blob, recipe), shareCapture(blob, detail.n)]);
     } catch {
       setFailed(true);
     } finally {
@@ -175,6 +191,15 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
 
         <div className="composer-side">
           <ReplyWord value={word} onChange={setWord} isLocked={!onChange} isShown={isWordShown} onShownChange={setWordShown} />
+          <PictureWords
+            day={day}
+            onDayChange={setDay}
+            gift={{ photo: detail.photo, crop: detail.photoCrop }}
+            giftCaption={giftCaption}
+            onGiftCaptionChange={setGiftCaption}
+            slots={beside}
+            onCaptionChange={caption}
+          />
 
           {(photos.length > 0 || onChange) && (
             <>
@@ -278,7 +303,7 @@ function boxStyle(box: Box) {
 
 /** The picture for these slots, her word and this theme, redrawn when they
  *  change; the last one stays shown until the next is ready to show. */
-function usePreview(detail: CaseDetail, people: People, beside: Slots, word: string, theme: Theme) {
+function usePreview(detail: CaseDetail, people: People, beside: Slots, word: string, words: PictureText, theme: Theme) {
   const [picture, setPicture] = useState<{ blob: Blob; url: string; theme: Theme } | null>(null);
   const [slots, setSlots] = useState<Box[]>([]);
   const [failed, setFailed] = useState(false);
@@ -287,7 +312,7 @@ function usePreview(detail: CaseDetail, people: People, beside: Slots, word: str
 
   useEffect(() => {
     let isStale = false;
-    drawCase(captureInputOf(base.detail, base.people, beside, word), theme)
+    drawCase(captureInputOf(base.detail, base.people, beside, word, words), theme)
       .then(async ({ canvas, slots }) => {
         const blob = await toJpeg(canvas);
         const url = URL.createObjectURL(blob);
@@ -306,7 +331,7 @@ function usePreview(detail: CaseDetail, people: People, beside: Slots, word: str
     return () => {
       isStale = true;
     };
-  }, [base, beside, word, theme]);
+  }, [base, beside, word, words.day, words.giftCaption, theme]);
 
   // A picture's address, freed once another shows or the window goes.
   useEffect(() => {

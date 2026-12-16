@@ -83,6 +83,8 @@ export interface Crop {
 
 /** A whole photo, its framing, and the words on its polaroid. */
 export interface FramedPhoto {
+  /** Names it in a souvenir's recipe. */
+  id: string;
   url: string;
   /** Its thumbnail: a few dozen kB, for the collage and the piles. */
   thumb: string;
@@ -90,6 +92,19 @@ export interface FramedPhoto {
   /** Both may be empty; when is free text ("été 2019"). */
   title: string;
   when: string;
+}
+
+/** What she drew her souvenir from, kept beside it to draw it again some
+ *  day (server: store.Recipe). */
+export interface Recipe {
+  /** The day the gift took place (YYYY-MM-DD). */
+  day: string;
+  giftCaption: string;
+  /** Her word as written on it; "" if none was. */
+  word: string;
+  theme: "notebook" | "dark";
+  /** Slot by slot; null leaves one empty. */
+  beside: ({ photo: string; crop: Crop; caption: string } | null)[];
 }
 
 /** What this installation has. */
@@ -101,7 +116,9 @@ export interface ServerStatus {
 
 /** A photo of the collage, for the admin. */
 export interface Memory extends FramedPhoto {
-  id: string;
+  /** The caption she wrote on it in a souvenir, offered as its title while
+   *  it has none. */
+  herCaption?: string;
   /** The day it was taken (YYYY-MM-DD), from its metadata; or "". */
   takenAt: string;
   /** The town nearest to where it was taken, from its metadata; or "". */

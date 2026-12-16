@@ -129,6 +129,7 @@ func (s *Service) MakeMissingThumbs() {
 
 		if err := s.makeThumb(name); err != nil {
 			failed++
+
 			s.log.Warn("thumbnail not made", "file", name, "error", err)
 
 			continue

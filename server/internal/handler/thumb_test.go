@@ -23,6 +23,7 @@ func postMemory(t *testing.T, c *http.Client, url string, w, h int) {
 	}
 
 	var body bytes.Buffer
+
 	form := multipart.NewWriter(&body)
 
 	part, err := form.CreateFormFile("photo", "photo.jpg")
@@ -80,7 +81,12 @@ func TestMemoryThumb(t *testing.T) {
 		t.Fatalf("memories = %+v, want one with its thumbnail", memories)
 	}
 
-	res, err := admin.Get(s.url + memories[0].Thumb)
+	req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, s.url+memories[0].Thumb, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	res, err := admin.Do(req)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -59,6 +59,8 @@ func size(t *testing.T, c *Cache, name string) (int, int) {
 }
 
 func TestMake(t *testing.T) {
+	t.Parallel()
+
 	c := newCache(t)
 
 	if c.Has("a.jpg") {
@@ -79,6 +81,8 @@ func TestMake(t *testing.T) {
 }
 
 func TestMake_Portrait(t *testing.T) {
+	t.Parallel()
+
 	c := newCache(t)
 
 	if err := c.Make("p.jpg", bytes.NewReader(photo(t, 1080, 1350))); err != nil {
@@ -91,6 +95,8 @@ func TestMake_Portrait(t *testing.T) {
 }
 
 func TestMake_SmallPhotoKeepsItsSize(t *testing.T) {
+	t.Parallel()
+
 	c := newCache(t)
 
 	if err := c.Make("s.jpg", bytes.NewReader(photo(t, 300, 200))); err != nil {
@@ -103,6 +109,8 @@ func TestMake_SmallPhotoKeepsItsSize(t *testing.T) {
 }
 
 func TestMake_Once(t *testing.T) {
+	t.Parallel()
+
 	c := newCache(t)
 
 	if err := c.Make("a.jpg", bytes.NewReader(photo(t, 1400, 1050))); err != nil {
@@ -116,6 +124,8 @@ func TestMake_Once(t *testing.T) {
 }
 
 func TestMake_NotAPhoto(t *testing.T) {
+	t.Parallel()
+
 	c := newCache(t)
 
 	if err := c.Make("x.jpg", strings.NewReader("not a photo")); err == nil {
@@ -128,6 +138,8 @@ func TestMake_NotAPhoto(t *testing.T) {
 }
 
 func TestRemove(t *testing.T) {
+	t.Parallel()
+
 	c := newCache(t)
 
 	if err := c.Make("a.jpg", bytes.NewReader(photo(t, 800, 600))); err != nil {
@@ -148,6 +160,8 @@ func TestRemove(t *testing.T) {
 }
 
 func TestOpen_OutsideTheFolder(t *testing.T) {
+	t.Parallel()
+
 	c := newCache(t)
 
 	if _, err := c.Open("../data.json"); err == nil {

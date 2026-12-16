@@ -50,6 +50,8 @@ type keptSouvenir struct {
 
 // framedPhoto is a photo of the collage, for the visitor.
 type framedPhoto struct {
+	// ID names it in a souvenir's recipe.
+	ID  string `json:"id"`
 	URL string `json:"url"`
 	// Thumb is its thumbnail, for the collage and the pile.
 	Thumb string     `json:"thumb"`
@@ -67,7 +69,6 @@ type memoryInput struct {
 
 // memory is a photo of the collage, for the admin.
 type memory struct {
-	ID string `json:"id"`
 	framedPhoto
 	// TakenAt helps the admin write the caption and sorts the photos.
 	TakenAt string `json:"takenAt"`
@@ -76,6 +77,9 @@ type memory struct {
 	Source string `json:"source"`
 	// HasThumb: its thumbnail is made; else something is wrong on the server.
 	HasThumb bool `json:"hasThumb"`
+	// HerCaption is hers from a souvenir, offered as its title while it has
+	// none.
+	HerCaption string `json:"herCaption,omitempty"`
 }
 
 // caseDetail is a ready or open case, whole.
@@ -208,6 +212,7 @@ func sizePath(size gift.Size) string {
 // framed is a photo of the collage, its links under prefix.
 func framed(prefix string, m gift.MemoryView) framedPhoto {
 	return framedPhoto{
+		ID:    m.ID,
 		URL:   memoryURL(prefix, m.ID, gift.Whole),
 		Thumb: memoryURL(prefix, m.ID, gift.Thumb),
 		Crop:  m.Crop,
@@ -220,12 +225,12 @@ func toMemories(memories []gift.MemoryView) []memory {
 	out := make([]memory, 0, len(memories))
 	for _, m := range memories {
 		out = append(out, memory{
-			ID:          m.ID,
 			framedPhoto: framed(adminPrefix, m),
 			TakenAt:     m.TakenAt,
 			Place:       m.Place,
 			Source:      m.Source,
 			HasThumb:    m.HasThumb,
+			HerCaption:  m.HerCaption,
 		})
 	}
 

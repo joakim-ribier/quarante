@@ -15,7 +15,7 @@ func TestMakeSouvenir_OnceForAll(t *testing.T) {
 		write(d, 2, dueDate, giftTitle, true) // ready, not opened yet
 	})
 
-	c, err := s.MakeSouvenir(1, tinyJPEG(t))
+	c, err := s.MakeSouvenir(1, tinyJPEG(t), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +45,7 @@ func TestMakeSouvenir_OnceForAll(t *testing.T) {
 		t.Errorf("kept souvenir = %d bytes at %v (%v), want it and its time", len(picture), at, err)
 	}
 
-	if _, err := s.MakeSouvenir(1, tinyJPEG(t)); !hasStateCode(err, apierr.SouvenirAlreadyMade) {
+	if _, err := s.MakeSouvenir(1, tinyJPEG(t), nil); !hasStateCode(err, apierr.SouvenirAlreadyMade) {
 		t.Errorf("a second souvenir = %v, want %s", err, apierr.SouvenirAlreadyMade)
 	}
 
@@ -53,7 +53,7 @@ func TestMakeSouvenir_OnceForAll(t *testing.T) {
 		t.Errorf("souvenir after a second = %+v, want the first kept", d.Case(1).Reply.Souvenir)
 	}
 
-	if _, err := s.MakeSouvenir(2, tinyJPEG(t)); !errors.Is(err, ErrNotFound) {
+	if _, err := s.MakeSouvenir(2, tinyJPEG(t), nil); !errors.Is(err, ErrNotFound) {
 		t.Errorf("souvenir of a case not opened = %v, want ErrNotFound", err)
 	}
 }
@@ -63,7 +63,7 @@ func TestMakeSouvenir_GoesWithTheCaseReset(t *testing.T) {
 
 	s := opened(t, nil)
 
-	if _, err := s.MakeSouvenir(1, tinyJPEG(t)); err != nil {
+	if _, err := s.MakeSouvenir(1, tinyJPEG(t), nil); err != nil {
 		t.Fatal(err)
 	}
 

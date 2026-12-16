@@ -105,6 +105,42 @@ type Reply struct {
 type Souvenir struct {
 	File string    `json:"file"`
 	At   time.Time `json:"at"`
+	// Recipe is what she drew it from, to draw it again some day, bigger
+	// or in another style; nil for those made before it was kept.
+	Recipe *Recipe `json:"recipe,omitempty"`
+}
+
+// Recipe is all her souvenir was drawn from, the case's and the settings'
+// as they were then: drawn again, it stays hers whatever the admin changes.
+type Recipe struct {
+	N       int    `json:"n"`
+	Title   string `json:"title"`
+	Message string `json:"message"`
+	// Gift is the gift's photo, framed and captioned; File "" for the
+	// drawing that stands in for a photo.
+	Gift      RecipePhoto `json:"gift"`
+	Sender    string      `json:"sender"`
+	Recipient string      `json:"recipient"`
+	// Birthday is the calendar's start (YYYY-MM-DD), on its footer.
+	Birthday string `json:"birthday"`
+	Lang     string `json:"lang"`
+	Accent   string `json:"accent"`
+	// Day is the day the gift took place (YYYY-MM-DD), the case's or hers.
+	Day string `json:"day"`
+	// Word is her word as written on it; empty, none was.
+	Word string `json:"word,omitempty"`
+	// Theme is the picture's: "notebook" by day, "dark" at night.
+	Theme string `json:"theme"`
+	// Beside are the photos by the gift, slot by slot; nil leaves one empty.
+	Beside []*RecipePhoto `json:"beside"`
+}
+
+// RecipePhoto is a photo of a souvenir: its file (photos/), framed and
+// captioned as it was.
+type RecipePhoto struct {
+	File    string `json:"file,omitempty"`
+	Crop    Crop   `json:"crop"`
+	Caption string `json:"caption,omitempty"`
 }
 
 // ReplyPhoto is one of her photos of the moment: the file, whole, and how

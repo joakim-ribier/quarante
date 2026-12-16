@@ -4,8 +4,7 @@
 // look of her pages (capturePage), mounted as a print (captureMount);
 // 1080 × 1350, a phone's portrait.
 
-import type { CaseDetail, FramedPhoto, People } from "../api/types";
-import i18n, { type Lang } from "../i18n";
+import type { CaseDetail, FramedPhoto, People, Recipe } from "../api/types";
 import { EMOJI_AN } from "./emoji";
 import type { Theme } from "./theme";
 import { APP_NAME } from "./app";
@@ -13,6 +12,7 @@ import { type Box, type CaptureInput, HEIGHT, pageColors, tryLoad, WIDTH } from 
 import { drawMount } from "./captureMount";
 import { drawCapturePage } from "./capturePage";
 import { dayOf } from "./format";
+import { memoryCaption } from "./look";
 import { visitOrder, visitRanks } from "./shuffle";
 
 export type { Box, CaptureInput } from "./captureKit";
@@ -27,27 +27,64 @@ function defaultBeside(memories: FramedPhoto[]): FramedPhoto[] {
 }
 
 /** Her photos of the moment, as photos of the strip, framed as she did,
- *  titled in her language (lang), like the picture they go on. They have
+ *  untitled: she writes their caption on the picture herself. They have
  *  no thumbnail of their own: the photo stands for it. */
-export function momentsOf(detail: CaseDetail, lang: Lang): FramedPhoto[] {
-  const title = i18n.t("moment", { lng: lang });
-  return (detail.reply?.photos ?? []).map((p) => ({ url: p.url, thumb: p.url, crop: p.crop, title, when: "" }));
+export function momentsOf(detail: CaseDetail): FramedPhoto[] {
+  return (detail.reply?.photos ?? []).map((p) => ({ id: p.id, url: p.url, thumb: p.url, crop: p.crop, title: "", when: "" }));
 }
 
 /** The photos a capture starts with beside the gift, slot by slot: her
  *  moments first, then the collage's. */
-export function startingBeside(detail: CaseDetail, memories: FramedPhoto[], lang: Lang): (FramedPhoto | null)[] {
-  const start = [...momentsOf(detail, lang), ...defaultBeside(memories)];
+export function startingBeside(detail: CaseDetail, memories: FramedPhoto[]): (FramedPhoto | null)[] {
+  const start = [...momentsOf(detail), ...defaultBeside(memories)];
   return Array.from({ length: BESIDE_SLOTS }, (_, i) => start[i] ?? null);
+}
+
+/** What she writes on the picture itself, nowhere else: the day the gift
+ *  took place (the case's without; a box often opens before its gift) and
+ *  the gift's caption. */
+export interface PictureText {
+  day?: string;
+  giftCaption?: string;
 }
 
 /** The capture of an opened case, signed by its sender and dated today,
  *  with memories beside and her word under it, in her language. */
-export function captureInputOf(detail: CaseDetail, people: People, beside: (FramedPhoto | null)[], word: string): CaptureInput {
-  const { n, date, title, message, photo, photoCrop, openedAt } = detail;
+export function captureInputOf(
+  detail: CaseDetail,
+  people: People,
+  beside: (FramedPhoto | null)[],
+  word: string,
+  { day = "", giftCaption = "" }: PictureText = {},
+): CaptureInput {
+  const { n, title, message, photo, photoCrop, openedAt } = detail;
+  const date = day || detail.date;
   const { sender, recipient, startDate: birthday, lang } = people;
   const madeOn = dayOf(new Date().toISOString());
-  return { n, date, title, message, sender, recipient, birthday, photo, photoCrop, openedAt, beside, word: word.trim(), madeOn, lang };
+  return {
+    n,
+    date,
+    title,
+    message,
+    sender,
+    recipient,
+    birthday,
+    photo,
+    photoCrop,
+    openedAt,
+    giftCaption: giftCaption.trim(),
+    beside,
+    word: word.trim(),
+    madeOn,
+    lang,
+  };
+}
+
+/** What a picture is drawn from, beyond its case: kept with it, to draw it
+ *  again some day. Her word as written on it ("" if kept off). */
+export function recipeOf(input: CaptureInput, theme: Theme): Recipe {
+  const beside = input.beside.map((p) => p && { photo: p.id, crop: p.crop, caption: memoryCaption(p) });
+  return { day: input.date, giftCaption: input.giftCaption, word: input.word, theme, beside };
 }
 
 /** The picture drawn, and where its memory slots are on it. */

@@ -77,7 +77,7 @@ func (s *Service) Calendar() Calendar {
 		Memories: []MemoryView{},
 	}
 	if d.Settings.Background == store.BackgroundCollage {
-		cal.Memories = s.memoryViews(d.Memories)
+		cal.Memories = s.memoryViews(d)
 	}
 
 	var next time.Time
