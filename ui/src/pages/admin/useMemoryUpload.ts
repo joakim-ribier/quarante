@@ -11,18 +11,10 @@ import { ApiError } from "../../api/http";
 import type { Memory } from "../../api/types";
 import type { Flash } from "../../hooks/useAction";
 import { preparePhoto } from "../../lib/image";
-import { fileHash, uploadReport, type UploadOutcome } from "../../lib/upload";
+import { fileHash, uploadReport, type UploadOutcome, type UploadProgress } from "../../lib/upload";
 
 /** A memory's longest side once sent: room to zoom in a polaroid. */
 const MEMORY_SIDE = 1400;
-
-/** How far a batch has gone: photos done, of how many, and how much of the
- *  current one is sent (0 to 1). */
-export interface UploadProgress {
-  done: number;
-  total: number;
-  sent: number;
-}
 
 /** current: the memories now; onSent gets them after each photo; show
  *  tells the outcome. */

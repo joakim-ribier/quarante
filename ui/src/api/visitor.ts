@@ -1,7 +1,7 @@
 // The visitor's side of the API.
 
 import type { PhotoUpload } from "../lib/image";
-import { download, photoForm, request } from "./http";
+import { download, photoForm, request, upload } from "./http";
 import type { CalendarData, CaseDetail, Crop, Recipe, ReplyInput } from "./types";
 
 const cases = (n: number) => `/api/cases/${n}`;
@@ -15,8 +15,8 @@ export const visitorApi = {
   /** Her heart and word back, on an open case. */
   reply: (n: number, reply: ReplyInput) => request<CaseDetail>("PUT", `${cases(n)}/reply`, reply),
   /** One more photo of the moment, MAX_REPLY_PHOTOS at most. */
-  addReplyPhoto: (n: number, photo: PhotoUpload) =>
-    request<CaseDetail>("POST", `${cases(n)}/reply/photos`, photoForm(photo, `moment-${n}.jpg`)),
+  addReplyPhoto: (n: number, photo: PhotoUpload, onProgress: (sent: number) => void) =>
+    upload<CaseDetail>(`${cases(n)}/reply/photos`, photoForm(photo, `moment-${n}.jpg`), onProgress),
   setReplyPhotoCrop: (n: number, id: string, crop: Crop) =>
     request<CaseDetail>("PUT", `${cases(n)}/reply/photos/${encodeURIComponent(id)}/crop`, { crop }),
   deleteReplyPhoto: (n: number, id: string) => request<CaseDetail>("DELETE", `${cases(n)}/reply/photos/${encodeURIComponent(id)}`),

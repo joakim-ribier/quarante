@@ -40,9 +40,6 @@ type MemoryView struct {
 	Source  string
 	// HasThumb: its thumbnail is made, for the admin to see one missing.
 	HasThumb bool
-	// HerCaption is the caption she wrote on it in a souvenir, for the
-	// admin to take as its title or not; only while it has none.
-	HerCaption string
 }
 
 // Position is where a photo was taken, in degrees.
@@ -67,24 +64,18 @@ type MemoryInput struct {
 	When  string
 }
 
-func (s *Service) memoryViews(d store.Data) []MemoryView {
-	out := make([]MemoryView, 0, len(d.Memories))
-	for _, m := range d.Memories {
-		var hers string
-		if m.Title == "" {
-			hers = herCaption(d.Cases, m.File)
-		}
-
+func (s *Service) memoryViews(memories []store.Memory) []MemoryView {
+	out := make([]MemoryView, 0, len(memories))
+	for _, m := range memories {
 		out = append(out, MemoryView{
-			ID:         photoID(m.File),
-			Crop:       m.Crop,
-			Title:      m.Title,
-			When:       m.When,
-			TakenAt:    m.TakenAt,
-			Place:      m.Place,
-			Source:     m.Source,
-			HasThumb:   s.hasThumb(m.File),
-			HerCaption: hers,
+			ID:       photoID(m.File),
+			Crop:     m.Crop,
+			Title:    m.Title,
+			When:     m.When,
+			TakenAt:  m.TakenAt,
+			Place:    m.Place,
+			Source:   m.Source,
+			HasThumb: s.hasThumb(m.File),
 		})
 	}
 
@@ -97,19 +88,19 @@ func memoryIndex(memories []store.Memory, id string) int {
 
 // Memories returns the collage's photos, in the order they were added.
 func (s *Service) Memories() []MemoryView {
-	return s.memoryViews(s.store.Get())
+	return s.memoryViews(s.store.Get().Memories)
 }
 
 // updateMemories applies fn to the memories and saves; it returns them after.
 func (s *Service) updateMemories(fn func(d *store.Data) error) ([]MemoryView, error) {
-	var after store.Data
+	var after []store.Memory
 
 	err := s.store.Update(func(d *store.Data) error {
 		if err := fn(d); err != nil {
 			return err
 		}
 
-		after = *d
+		after = d.Memories
 
 		return nil
 	})

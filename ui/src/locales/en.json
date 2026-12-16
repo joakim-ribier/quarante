@@ -266,7 +266,9 @@
       "once": "Once made, it stays as it is, and it comes to you by email.",
       "make": "Make my keepsake",
       "previous": "Previous photos",
-      "next": "Next photos"
+      "next": "Next photos",
+      "sending": "Sending your photo",
+      "sendingOf": "Sending your photo {{n}} of {{total}}"
     },
     "momentEditor": {
       "title": "Frame your photo"
@@ -575,7 +577,7 @@
     },
     "memories": {
       "heading": "The collage",
-      "help": "Memory photos, as polaroids all over the background, around the calendar, when the “Collage” background is chosen (on a computer). Each photo shows once, shuffled at each visit: with more photos than places, the background changes every time. Here, from newest to oldest (date taken). Click a photo to frame it. The photos of her replies are added too.",
+      "help": "Memory photos, as polaroids all over the background, around the calendar, when the “Collage” background is chosen (on a computer). Each photo shows once, shuffled at each visit: with more photos than places, the background changes every time. Here, from newest to oldest (date taken). Click a photo to frame it.",
       "towns": "Places: {{n, number}} towns known. The town where a photo was taken is found by itself, when it is added.",
       "noTowns": "Places: the list of towns is not installed, the photos added will have no town. Everything else works without it; to install it, see the README.",
       "sending": "Sending…",
@@ -597,8 +599,7 @@
       "clearWarning_one": "The collage's photo will be deleted from the server, with its title and framing. There is no going back, except from a backup.",
       "clearWarning_other": "The collage's {{count}} photos will be deleted from the server, with their titles and framings. There is no going back, except from a backup.",
       "cleared": "Collage emptied.",
-      "unreadable": "unreadable",
-      "herCaption": "“{{title}}”?"
+      "unreadable": "unreadable"
     },
     "memoryEditor": {
       "prev": "Previous photo",
@@ -611,8 +612,7 @@
       "takenUnknown": "Date and place taken unknown.",
       "taken": "Taken {{what}}.",
       "takenDay": "on {{date}}",
-      "takenTown": "in {{place}}",
-      "useHers": "Her caption “{{title}}”"
+      "takenTown": "in {{place}}"
     },
     "originals": {
       "heading": "The originals",

@@ -90,6 +90,77 @@ func recipeOf(d *store.Data, c *store.Case, in RecipeIn) (*store.Recipe, error) 
 	return r, nil
 }
 
+// PageDraft is her souvenir not made yet as the page knows it, both ways:
+// its photos by id, hers or the collage's, a nil for an empty place.
+type PageDraft struct {
+	Day         string            `json:"day"`
+	GiftCaption string            `json:"giftCaption"`
+	Beside      []*PageDraftPhoto `json:"beside"`
+}
+
+// PageDraftPhoto is a photo of a draft: its id and caption.
+type PageDraftPhoto struct {
+	Photo   string `json:"photo"`
+	Caption string `json:"caption"`
+}
+
+// pageDraft is d for the page: nil without one. A photo gone since keeps
+// its id, for the page to leave out.
+func pageDraft(d *store.Draft) *PageDraft {
+	if d == nil {
+		return nil
+	}
+
+	out := &PageDraft{Day: d.Day, GiftCaption: d.GiftCaption, Beside: make([]*PageDraftPhoto, 0, len(d.Beside))}
+	for _, p := range d.Beside {
+		if p == nil {
+			out.Beside = append(out.Beside, nil)
+			continue
+		}
+
+		out.Beside = append(out.Beside, &PageDraftPhoto{Photo: photoID(p.File), Caption: p.Caption})
+	}
+
+	return out
+}
+
+// draftOf checks in, sent for case c, as a recipe's texts are. A photo
+// gone meanwhile leaves its place empty: a draft is not worth refusing.
+func draftOf(d *store.Data, c *store.Case, in PageDraft) (*store.Draft, error) {
+	if err := checkDate(in.Day, false); err != nil {
+		return nil, err
+	}
+
+	if len(in.Beside) > RecipeSlots {
+		return nil, &InputError{Code: apierr.RecipeInvalid}
+	}
+
+	if err := checkTexts(textRule{value: &in.GiftCaption, field: "giftCaption", maxRunes: maxCaption}); err != nil {
+		return nil, err
+	}
+
+	draft := &store.Draft{Day: in.Day, GiftCaption: in.GiftCaption, Beside: []*store.DraftPhoto{}}
+	for _, p := range in.Beside {
+		file, ok := "", false
+		if p != nil {
+			file, ok = fileOf(d, c, p.Photo)
+		}
+
+		if !ok {
+			draft.Beside = append(draft.Beside, nil)
+			continue
+		}
+
+		if err := checkTexts(textRule{value: &p.Caption, field: "caption", maxRunes: maxCaption}); err != nil {
+			return nil, err
+		}
+
+		draft.Beside = append(draft.Beside, &store.DraftPhoto{File: file, Caption: p.Caption})
+	}
+
+	return draft, nil
+}
+
 // fileOf finds the file of photo id among her photos of c, then the
 // collage's.
 func fileOf(d *store.Data, c *store.Case, id string) (string, bool) {
@@ -104,25 +175,6 @@ func fileOf(d *store.Data, c *store.Case, id string) (string, bool) {
 	}
 
 	return "", false
-}
-
-// herCaption is the first caption she wrote on photo in a souvenir, by
-// case; "" if she wrote none.
-func herCaption(cases []store.Case, photo string) string {
-	for _, c := range cases {
-		s := c.Reply.Souvenir
-		if s == nil || s.Recipe == nil {
-			continue
-		}
-
-		for _, p := range s.Recipe.Beside {
-			if p != nil && p.File == photo && p.Caption != "" {
-				return p.Caption
-			}
-		}
-	}
-
-	return ""
 }
 
 // recipeFiles are the photos r has, the gift's and those by it; none

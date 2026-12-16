@@ -87,9 +87,6 @@ chaque photo montrée en petit (le pêle-mêle, le tas sur la table), dans `cach
 rouge, il en manque : ces photos lui arrivent en entier, plus lentes ; les logs du serveur disent
 pourquoi. Les photos en grand et les originaux restent entiers.
 
-Une photo sans titre qu'elle a légendée dans un souvenir montre sa légende, suivie de « ? » :
-ouverte, « Sa légende » la met en titre, à enregistrer ou corriger. Rien n'est repris sans toi.
-
 ![L'onglet « Pêle-mêle » : les photos souvenirs, leur titre et leur date]({{ '/assets/images/fr/admin-settings-souvenirs.png' | relative_url }})
 
 {: .note }

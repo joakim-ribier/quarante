@@ -642,7 +642,7 @@ func TestResetCase(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	replied, err := s.AddReplyPhoto(1, Upload{Photo: tinyJPEG(t)}, MemoryMeta{})
+	replied, err := s.AddReplyPhoto(1, Upload{Photo: tinyJPEG(t)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -660,9 +660,8 @@ func TestResetCase(t *testing.T) {
 		t.Errorf("photo of a reset case still on disk (%v)", err)
 	}
 
-	// The collage shows it still: it stays.
-	if _, err := s.photos.Stat(replied.Content.Reply.Photos[0].File); err != nil {
-		t.Errorf("reply photo of a reset case, still in the collage, gone from disk (%v)", err)
+	if _, err := s.photos.Stat(replied.Content.Reply.Photos[0].File); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("reply photo of a reset case still on disk (%v)", err)
 	}
 
 	if _, err := s.ResetCase(41); !errors.Is(err, ErrNotFound) {

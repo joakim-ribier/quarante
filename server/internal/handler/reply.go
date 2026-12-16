@@ -21,7 +21,7 @@ func (h *Handler) putReply(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	c, err := h.gifts.SetReply(caseNumber(r), gift.ReplyInput{Heart: in.Heart, Word: in.Word})
+	c, err := h.gifts.SetReply(caseNumber(r), gift.ReplyInput{Heart: in.Heart, Word: in.Word, Draft: in.Draft})
 	h.answerVisitorCase(w, r, c, err)
 }
 
@@ -31,13 +31,7 @@ func (h *Handler) addReplyPhoto(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// A wrong position only loses the town: her photo goes in all the same.
-	meta, err := photoMeta(r)
-	if err != nil {
-		meta.Position = nil
-	}
-
-	c, err := h.gifts.AddReplyPhoto(caseNumber(r), up, meta)
+	c, err := h.gifts.AddReplyPhoto(caseNumber(r), up)
 	h.answerVisitorCase(w, r, c, err)
 }
 

@@ -89,9 +89,6 @@ small (the collage, the pile on the table), in `cache/thumbs/`. In red, some are
 photos reach her whole, slower; the server's logs say why. The photos shown big and the originals
 stay whole.
 
-An untitled photo she captioned in a keepsake shows her caption, followed by "?": opened, "Her
-caption" makes it its title, to save or correct. Nothing is taken without you.
-
 ![The "Collage" tab: the memories, their title and their date]({{ '/assets/images/en/admin-settings-souvenirs.png' | relative_url }})
 
 {: .note }

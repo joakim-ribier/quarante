@@ -3,6 +3,17 @@
 
 import i18n from "../i18n";
 
+/** How far a batch has gone: photos done, of how many, and how much of the
+ *  current one is sent (0 to 1). */
+export interface UploadProgress {
+  done: number;
+  total: number;
+  sent: number;
+}
+
+/** A batch's progress for its bar: from 0 to 1. */
+export const progressShare = ({ done, sent, total }: UploadProgress) => (done + sent) / total;
+
 /** The SHA-256 of a file, in hex: the same photo picked twice has the
  *  same. "" where the browser cannot (outside HTTPS or localhost). */
 export async function fileHash(file: Blob): Promise<string> {

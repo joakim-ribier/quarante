@@ -92,6 +92,9 @@ export interface FramedPhoto {
   /** Both may be empty; when is free text ("été 2019"). */
   title: string;
   when: string;
+  /** The day it was taken (YYYY-MM-DD), from its metadata; or "". None for
+   *  her photos of the moment. */
+  takenAt?: string;
 }
 
 /** What she drew her souvenir from, kept beside it to draw it again some
@@ -116,10 +119,6 @@ export interface ServerStatus {
 
 /** A photo of the collage, for the admin. */
 export interface Memory extends FramedPhoto {
-  /** The caption she wrote on it in a souvenir, offered as its title while
-   *  it has none. */
-  herCaption?: string;
-  /** The day it was taken (YYYY-MM-DD), from its metadata; or "". */
   takenAt: string;
   /** The town nearest to where it was taken, from its metadata; or "". */
   place: string;
@@ -157,6 +156,8 @@ export interface Reply {
   photos: ReplyPhoto[];
   /** The picture "Mon souvenir" made of the case, once for all. */
   souvenir?: Souvenir;
+  /** Her souvenir not made yet, as she left it; none once made. */
+  draft?: Draft;
   /** When she last changed it (ISO). */
   at: string;
 }
@@ -176,7 +177,17 @@ export interface ReplyPhoto {
 }
 
 /** What the visitor writes back. */
-export type ReplyInput = Pick<Reply, "heart" | "word">;
+/** Her reply; a draft left out keeps the one there. */
+export type ReplyInput = Pick<Reply, "heart" | "word" | "draft">;
+
+/** Her souvenir not made yet: what she wrote on it, its photos by id. */
+export interface Draft {
+  /** The day of the gift she gave (YYYY-MM-DD); "" for the case's. */
+  day: string;
+  giftCaption: string;
+  /** Slot by slot; null for an empty one. A photo gone since is left out. */
+  beside: ({ photo: string; caption: string } | null)[];
+}
 
 export interface AdminCase extends CaseDetail {
   /** HH:MM, its own hour; empty: the settings' openTime. */

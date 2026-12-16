@@ -2,6 +2,7 @@ package gift
 
 import (
 	"errors"
+	"os"
 	"slices"
 	"strings"
 	"testing"
@@ -56,7 +57,7 @@ func openedWithPhotos(t *testing.T) (*Service, VisitorCase) {
 
 	for range MaxReplyPhotos {
 		var err error
-		if c, err = s.AddReplyPhoto(1, Upload{Photo: tinyJPEG(t)}, MemoryMeta{}); err != nil {
+		if c, err = s.AddReplyPhoto(1, Upload{Photo: tinyJPEG(t)}); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -72,7 +73,7 @@ func TestAddReplyPhoto_UpToTheMost(t *testing.T) {
 		t.Fatalf("%d photos, want %d", got, MaxReplyPhotos)
 	}
 
-	if _, err := s.AddReplyPhoto(1, Upload{Photo: tinyJPEG(t)}, MemoryMeta{}); !hasStateCode(err, apierr.ReplyPhotosFull) {
+	if _, err := s.AddReplyPhoto(1, Upload{Photo: tinyJPEG(t)}); !hasStateCode(err, apierr.ReplyPhotosFull) {
 		t.Errorf("one photo too many = %v, want %s", err, apierr.ReplyPhotosFull)
 	}
 
@@ -101,9 +102,9 @@ func TestDeleteReplyPhoto(t *testing.T) {
 		t.Errorf("photos after removing the second = %v, want %v and %v", got, ids[0], ids[2])
 	}
 
-	// The collage shows it still: it stays.
-	if _, err := s.photos.Stat(removed); err != nil {
-		t.Errorf("removed reply photo, still in the collage, gone from disk (%v)", err)
+	// Nothing else shows it: it goes.
+	if _, err := s.photos.Stat(removed); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("removed reply photo still on disk (%v)", err)
 	}
 
 	if _, err := s.ReplyPhoto(1, ids[1]); !errors.Is(err, ErrNotFound) {

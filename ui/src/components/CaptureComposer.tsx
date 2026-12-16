@@ -5,30 +5,36 @@
 // many as the slots, to fill them all with hers; one placed is framed with
 // a click on it (MomentEditor). Her word on the gift is written here too,
 // under the picture as she types (ReplyWord), and kept without a word: once
-// it rests, and when the window closes. The picture starts in the pages'
+// it rests, and when the window closes. So is her draft (the day, the
+// captions, the photos laid), taken up where she stopped until she makes it. The picture starts in the pages'
 // style, and turns to night or day here alone (the moon in its corner).
 // Made, it is kept once for all, and mailed to her (SouvenirView shows it
 // after); in the admin's preview it is only downloaded.
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import type { CaseDetail, FramedPhoto as Photo, People } from "../api/types";
+import type { CaseDetail, Draft, FramedPhoto as Photo, People } from "../api/types";
 import {
   type Box,
+  besideOfDraft,
   captureInputOf,
+  draftOf,
   drawCase,
   recipeOf,
   momentsOf,
   type PictureText,
   shareCapture,
   startingBeside,
+  stripOf,
   toJpeg,
 } from "../lib/capture";
 import { useDebounced } from "../hooks/useDebounced";
 import { useDrag } from "../hooks/useDrag";
 import { type ReplyActions, useReply } from "../hooks/useReply";
 import { MAX_REPLY_PHOTOS } from "../lib/app";
+import { memoryCaption } from "../lib/look";
 import { shownTheme, type Theme } from "../lib/theme";
+import { progressShare } from "../lib/upload";
 import { Flash } from "./Flash";
 import { DragGhost } from "./DragGhost";
 import { FramedPhoto } from "./FramedPhoto";
@@ -37,6 +43,7 @@ import { Modal } from "./Modal";
 import { MomentEditor } from "./MomentEditor";
 import { PhotoFiles } from "./PhotoFiles";
 import { PictureWords } from "./PictureWords";
+import { ProgressBar } from "./ProgressBar";
 import { ReplyWord } from "./ReplyWord";
 import "./CaptureComposer.css";
 
@@ -75,12 +82,23 @@ type Slots = (Photo | null)[];
 export function CaptureComposer({ detail, people, memories, onChange, onClose }: Props) {
   const { t } = useTranslation("visitor");
   const moments = momentsOf(detail);
-  const photos = [...moments, ...memories];
+  const photos = stripOf(detail, memories);
   // A slot's caption is its photo's title, hers to change: on the picture only.
-  const [beside, setBeside] = useState<Slots>(() => startingBeside(detail, memories));
+  // Taken up as she left it, else started afresh.
+  const draft = detail.reply?.draft;
+  const [beside, setBeside] = useState<Slots>(() => (draft ? besideOfDraft(draft, photos) : startingBeside(detail, memories)));
   const caption = (slot: number, title: string) => setBeside((b) => b.map((p, i) => (i === slot && p ? { ...p, title, when: "" } : p)));
-  const [day, setDay] = useState(detail.date);
-  const [giftCaption, setGiftCaption] = useState("");
+  const [day, setDay] = useState(draft?.day || detail.date);
+  // Another day lays that day's photos in the places she left as they
+  // started: those she chose or captioned stay.
+  const changeDay = (next: string) => {
+    const before = startingBeside(detail, memories, day);
+    const after = startingBeside(detail, memories, next);
+    const isAsStarted = (p: Photo | null, q: Photo | null) => p?.url === q?.url && (!p || !q || memoryCaption(p) === memoryCaption(q));
+    setBeside((b) => b.map((p, i) => (isAsStarted(p, before[i]) ? after[i] : p)));
+    setDay(next);
+  };
+  const [giftCaption, setGiftCaption] = useState(draft?.giftCaption ?? "");
   const reply = useReply(detail, (next) => {
     onChange?.(next);
     setBeside((b) => withMoments(b, moments, momentsOf(next)));
@@ -94,9 +112,9 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
   const [isWordShown, setWordShown] = useState(true);
   const [theme, setTheme] = useState<Theme>(shownTheme);
   const preview = usePreview(detail, people, beside, isWordShown ? word : "", { day, giftCaption }, theme);
-  const keepWord = useKeepWord(detail, word, onChange && reply);
+  const keepReply = useKeepReply(detail, word, draftOf(detail, beside, { day, giftCaption }), onChange && reply);
   const close = () => {
-    keepWord();
+    keepReply();
     onClose();
   };
   const [failed, setFailed] = useState(false);
@@ -117,7 +135,7 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
     setBusy(true);
     setFailed(false);
     try {
-      if (onChange) keepWord();
+      if (onChange) keepReply();
       await Promise.all([onChange && reply.keepSouvenir(blob, recipe), shareCapture(blob, detail.n)]);
     } catch {
       setFailed(true);
@@ -193,7 +211,7 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
           <ReplyWord value={word} onChange={setWord} isLocked={!onChange} isShown={isWordShown} onShownChange={setWordShown} />
           <PictureWords
             day={day}
-            onDayChange={setDay}
+            onDayChange={changeDay}
             gift={{ photo: detail.photo, crop: detail.photoCrop }}
             giftCaption={giftCaption}
             onGiftCaptionChange={setGiftCaption}
@@ -235,6 +253,16 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
                   </li>
                 ))}
               </Strip>
+              {reply.sending && (
+                <ProgressBar
+                  value={progressShare(reply.sending)}
+                  label={
+                    reply.sending.total > 1
+                      ? t("composer.sendingOf", { n: reply.sending.done + 1, total: reply.sending.total })
+                      : t("composer.sending")
+                  }
+                />
+              )}
             </>
           )}
 
@@ -343,16 +371,25 @@ function usePreview(detail: CaseDetail, people: People, beside: Slots, word: str
   return { picture, slots, failed };
 }
 
-/** Keeps her word on the case once it rests a while; returns what keeps it
- *  at once (the window closing). Quiet: her souvenir is what she makes, the
- *  word goes with it. Without reply (the admin's preview), keeps nothing. */
-function useKeepWord(detail: CaseDetail, word: string, reply: ReplyActions | undefined) {
+/** Keeps her word and her draft on the case once they rest a while;
+ *  returns what keeps them at once (the window closing). Quiet: her
+ *  souvenir is what she makes, they go with it. Once it is made, her word
+ *  alone. Without reply (the admin's preview), keeps nothing. */
+function useKeepReply(detail: CaseDetail, word: string, draft: Draft, reply: ReplyActions | undefined) {
+  // As it opened: nothing to keep until she changes it.
+  const [opened] = useState(() => JSON.stringify(detail.reply?.draft ?? draft));
+  const now = JSON.stringify({ word: word.trim(), draft });
   const keep = (next: string) => {
-    const kept = detail.reply?.word ?? "";
-    if (reply && next.trim() !== kept) void reply.send({ heart: detail.reply?.heart ?? false, word: next.trim() }, "");
+    if (!reply) return;
+    const { word: nextWord, draft: nextDraft } = JSON.parse(next) as { word: string; draft: Draft };
+    const isMade = detail.reply?.souvenir !== undefined;
+    const kept = detail.reply?.draft ? JSON.stringify(detail.reply.draft) : opened;
+    const isDraftChanged = !isMade && JSON.stringify(nextDraft) !== kept;
+    if (nextWord === (detail.reply?.word ?? "") && !isDraftChanged) return;
+    void reply.send({ heart: detail.reply?.heart ?? false, word: nextWord, ...(isDraftChanged && { draft: nextDraft }) }, "");
   };
-  const resting = useDebounced(word, WORD_KEEP);
-  // Kept when it rests, not each time the case changes.
+  const resting = useDebounced(now, WORD_KEEP);
+  // Kept when they rest, not each time the case changes.
   useEffect(() => keep(resting), [resting]);
-  return () => keep(word);
+  return () => keep(now);
 }

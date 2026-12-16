@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strconv"
 	"time"
 
@@ -25,6 +26,8 @@ func (s *Service) MakeSouvenir(n int, picture []byte, recipe *RecipeIn) (Visitor
 		return VisitorCase{}, err
 	}
 
+	var gone released
+
 	c, err := s.reply(n, func(d *store.Data, r *store.Reply) error {
 		if r.Souvenir != nil {
 			return &StateError{Code: apierr.SouvenirAlreadyMade}
@@ -40,6 +43,8 @@ func (s *Service) MakeSouvenir(n int, picture []byte, recipe *RecipeIn) (Visitor
 		}
 
 		r.Souvenir = &store.Souvenir{File: name, At: s.now(), Recipe: kept}
+		r.Draft = nil
+		gone = keepLaid(d, r)
 
 		return nil
 	})
@@ -47,7 +52,35 @@ func (s *Service) MakeSouvenir(n int, picture []byte, recipe *RecipeIn) (Visitor
 		return VisitorCase{}, errors.Join(err, s.removePhoto(name))
 	}
 
+	s.drop(gone)
+
 	return c, nil
+}
+
+// keepLaid lets go, once her souvenir is made, of her photos it does not
+// show: they were only there for it. With no recipe, which it shows is not
+// known, and all stay.
+func keepLaid(d *store.Data, r *store.Reply) released {
+	recipe := r.Souvenir.Recipe
+	if recipe == nil {
+		return released{}
+	}
+
+	laid := recipeFiles(recipe)
+
+	var unlaid []string
+
+	r.Photos = slices.DeleteFunc(r.Photos, func(p store.ReplyPhoto) bool {
+		if slices.Contains(laid, p.File) {
+			return false
+		}
+
+		unlaid = append(unlaid, p.File)
+
+		return true
+	})
+
+	return release(d, unlaid...)
 }
 
 // VisitorSouvenir opens the souvenir of case n at size, while the case is

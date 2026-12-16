@@ -58,6 +58,9 @@ type framedPhoto struct {
 	Crop  store.Crop `json:"crop"`
 	Title string     `json:"title"`
 	When  string     `json:"when"`
+	// TakenAt is the day it was taken (YYYY-MM-DD), "" unknown: her
+	// souvenir lays those of the gift's day first, the admin sorts by it.
+	TakenAt string `json:"takenAt"`
 }
 
 // memoryInput is the body that sets a photo of the collage.
@@ -70,16 +73,11 @@ type memoryInput struct {
 // memory is a photo of the collage, for the admin.
 type memory struct {
 	framedPhoto
-	// TakenAt helps the admin write the caption and sorts the photos.
-	TakenAt string `json:"takenAt"`
-	Place   string `json:"place"`
+	Place string `json:"place"`
 	// Source lets the admin's page skip a photo already sent.
 	Source string `json:"source"`
 	// HasThumb: its thumbnail is made; else something is wrong on the server.
 	HasThumb bool `json:"hasThumb"`
-	// HerCaption is hers from a souvenir, offered as its title while it has
-	// none.
-	HerCaption string `json:"herCaption,omitempty"`
 }
 
 // caseDetail is a ready or open case, whole.
@@ -105,7 +103,9 @@ type reply struct {
 	// Photos are her photos of the moment, in the order sent.
 	Photos   []replyPhoto `json:"photos"`
 	Souvenir *souvenir    `json:"souvenir,omitempty"`
-	At       time.Time    `json:"at"`
+	// Draft is her souvenir not made yet, as she left it.
+	Draft *gift.PageDraft `json:"draft,omitempty"`
+	At    time.Time       `json:"at"`
 }
 
 // souvenir is the picture she made of the case, and when.
@@ -124,8 +124,9 @@ type replyPhoto struct {
 
 // replyInput is the body that sets the heart and the word.
 type replyInput struct {
-	Heart bool   `json:"heart"`
-	Word  string `json:"word"`
+	Heart bool            `json:"heart"`
+	Word  string          `json:"word"`
+	Draft *gift.PageDraft `json:"draft"`
 }
 
 // adminCase is a case as the admin sees it.
@@ -168,7 +169,7 @@ func photoURL(prefix string, n int, id string) string {
 
 // toReply is a reply for JSON: nil before she sent any. A photo of the
 // moment's file never changes: its id is enough to cache it.
-func toReply(prefix string, n int, r store.Reply, photoIDs []string) *reply {
+func toReply(prefix string, n int, r store.Reply, photoIDs []string, draft *gift.PageDraft) *reply {
 	if r.At.IsZero() {
 		return nil
 	}
@@ -179,7 +180,7 @@ func toReply(prefix string, n int, r store.Reply, photoIDs []string) *reply {
 		photos = append(photos, replyPhoto{ID: id, URL: url, Crop: r.Photos[i].Crop})
 	}
 
-	out := &reply{Heart: r.Heart, Word: r.Word, Photos: photos, At: r.At}
+	out := &reply{Heart: r.Heart, Word: r.Word, Photos: photos, Draft: draft, At: r.At}
 	if r.Souvenir != nil {
 		out.Souvenir = &souvenir{URL: souvenirURL(prefix, n, r.Souvenir.At, gift.Whole), At: r.Souvenir.At}
 	}
@@ -212,12 +213,13 @@ func sizePath(size gift.Size) string {
 // framed is a photo of the collage, its links under prefix.
 func framed(prefix string, m gift.MemoryView) framedPhoto {
 	return framedPhoto{
-		ID:    m.ID,
-		URL:   memoryURL(prefix, m.ID, gift.Whole),
-		Thumb: memoryURL(prefix, m.ID, gift.Thumb),
-		Crop:  m.Crop,
-		Title: m.Title,
-		When:  m.When,
+		ID:      m.ID,
+		URL:     memoryURL(prefix, m.ID, gift.Whole),
+		Thumb:   memoryURL(prefix, m.ID, gift.Thumb),
+		Crop:    m.Crop,
+		Title:   m.Title,
+		When:    m.When,
+		TakenAt: m.TakenAt,
 	}
 }
 
@@ -226,11 +228,9 @@ func toMemories(memories []gift.MemoryView) []memory {
 	for _, m := range memories {
 		out = append(out, memory{
 			framedPhoto: framed(adminPrefix, m),
-			TakenAt:     m.TakenAt,
 			Place:       m.Place,
 			Source:      m.Source,
 			HasThumb:    m.HasThumb,
-			HerCaption:  m.HerCaption,
 		})
 	}
 
@@ -283,7 +283,7 @@ func toCaseDetail(c gift.VisitorCase) caseDetail {
 		d.Photo = photoURL(visitorPrefix, c.N, c.Content.PhotoID)
 		d.PhotoCrop = cropOf(d.Photo, c.Content.Crop)
 		d.OpenedAt = c.Content.OpenedAt
-		d.Reply = toReply(visitorPrefix, c.N, c.Content.Reply, c.Content.ReplyPhotoIDs)
+		d.Reply = toReply(visitorPrefix, c.N, c.Content.Reply, c.Content.ReplyPhotoIDs, c.Content.Draft)
 	}
 
 	return d
@@ -300,7 +300,7 @@ func toAdminCase(c gift.AdminCase) adminCase {
 		Photo:       photoURL(adminPrefix, c.N, c.PhotoID),
 		PhotoCrop:   cropOf(c.PhotoID, c.PhotoCrop),
 		OpenedAt:    c.OpenedAt,
-		Reply:       toReply(adminPrefix, c.N, c.Reply, c.ReplyPhotoIDs),
+		Reply:       toReply(adminPrefix, c.N, c.Reply, c.ReplyPhotoIDs, nil),
 		Time:        c.Time,
 		OpensAt:     instant(c.OpensAt),
 		Active:      c.Active,

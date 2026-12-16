@@ -14,6 +14,7 @@ import { useAction } from "../../hooks/useAction";
 import { useLoad } from "../../hooks/useLoad";
 import { memoryCaption, tilt } from "../../lib/look";
 import { newestFirst } from "../../lib/newest";
+import { progressShare } from "../../lib/upload";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { MemoryEditor } from "./MemoryEditor";
 import { PhotoFiles } from "../../components/PhotoFiles";
@@ -103,7 +104,7 @@ export function MemoriesCard() {
       </div>
       {sending && (
         <ProgressBar
-          value={(sending.done + sending.sent) / sending.total}
+          value={progressShare(sending)}
           label={sending.total > 1 ? t("memories.progressOf", { n: sending.done + 1, total: sending.total }) : t("memories.progress")}
         />
       )}
@@ -138,7 +139,7 @@ export function MemoriesCard() {
                 <FramedPhoto src={m.thumb} crop={m.crop} />
                 {/* The words on the band, or what is missing: seen at a glance. */}
                 <span className={"memory-words-band" + (memoryCaption(m) ? "" : " missing")}>
-                  {memoryCaption(m) || (m.herCaption ? t("memories.herCaption", { title: m.herCaption }) : t("shared.untitledBand"))}
+                  {memoryCaption(m) || t("shared.untitledBand")}
                 </span>
               </button>
             </li>

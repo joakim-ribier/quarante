@@ -7,8 +7,13 @@ import (
 	"github.com/joakim-ribier/quarante/server/internal/store"
 )
 
-// giftDay is the day the gift took place, as she gives it.
-const giftDay = "2027-03-09"
+// Her words on a souvenir: the day the gift took place, its caption, and
+// a photo's.
+const (
+	giftDay      = "2027-03-09"
+	giftCaption  = "Le grand jour"
+	photoCaption = "Nous deux"
+)
 
 func TestMakeSouvenir_KeepsItsRecipe(t *testing.T) {
 	t.Parallel()
@@ -36,7 +41,7 @@ func TestMakeSouvenir_KeepsItsRecipe(t *testing.T) {
 	d := s.store.Get()
 
 	r := d.Case(1).Reply.Souvenir.Recipe
-	if r == nil || r.Day != giftDay || r.Gift.Caption != "Le grand jour" || r.Word != "Merci !" || r.Theme != themeNight {
+	if r == nil || r.Day != giftDay || r.Gift.Caption != giftCaption || r.Word != "Merci !" || r.Theme != themeNight {
 		t.Fatalf("recipe = %+v, want it kept, its texts trimmed", r)
 	}
 
@@ -181,30 +186,5 @@ func TestResetCase_TakesTheFilesOnlyItsRecipeKept(t *testing.T) {
 
 	if _, err := s.photos.Stat(file); err == nil {
 		t.Errorf("photo %s still on disk, with nothing left to show it", file)
-	}
-}
-
-func TestMemories_OfferHerCaptionWhileUntitled(t *testing.T) {
-	t.Parallel()
-
-	s := opened(t, nil)
-	memory := addMemory(t, s, 640, 480)
-	recipe := &RecipeIn{Day: giftDay, Theme: themeDay, Beside: []*RecipePhotoIn{{Photo: memory.ID, Crop: store.Centered, Caption: "Nous deux"}}}
-
-	if _, err := s.MakeSouvenir(1, tinyJPEG(t), recipe); err != nil {
-		t.Fatal(err)
-	}
-
-	if got := s.Memories()[0]; got.HerCaption != "Nous deux" || got.Title != "" {
-		t.Fatalf("untitled memory = %+v, want her caption offered, no title", got)
-	}
-
-	after, err := s.UpdateMemory(memory.ID, MemoryInput{Crop: store.Centered, Title: "Le lac"})
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	if after[0].HerCaption != "" {
-		t.Errorf("titled memory = %+v, want no caption offered", after[0])
 	}
 }

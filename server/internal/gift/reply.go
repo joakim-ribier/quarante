@@ -15,6 +15,8 @@ import (
 type ReplyInput struct {
 	Heart bool
 	Word  string
+	// Draft is her souvenir not made yet; nil leaves the one kept.
+	Draft *PageDraft
 }
 
 const (
@@ -31,24 +33,28 @@ func (s *Service) SetReply(n int, in ReplyInput) (VisitorCase, error) {
 		return VisitorCase{}, err
 	}
 
-	return s.reply(n, func(_ *store.Data, r *store.Reply) error {
+	return s.reply(n, func(d *store.Data, r *store.Reply) error {
 		r.Heart, r.Word = in.Heart, in.Word
+		// Once her souvenir is made, there is no draft left to keep.
+		if in.Draft == nil || r.Souvenir != nil {
+			return nil
+		}
+
+		draft, err := draftOf(d, d.Case(n), *in.Draft)
+		if err != nil {
+			return err
+		}
+
+		r.Draft = draft
+
 		return nil
 	})
 }
 
 // AddReplyPhoto adds a photo of the moment to the reply of open case n,
-// MaxReplyPhotos at most. It joins the collage too, as if the admin had
-// sent it; meta is what her browser read on it, left aside when wrong: her
-// photo matters more.
-func (s *Service) AddReplyPhoto(n int, up Upload, meta MemoryMeta) (VisitorCase, error) {
-	town, err := s.readMeta(&meta, up)
-	if err != nil {
-		s.log.Warn("reply photo without its facts", "case", n, "error", err)
-
-		meta, town = MemoryMeta{Source: originalSource(up)}, ""
-	}
-
+// MaxReplyPhotos at most. It is hers, for her souvenir: the collage stays
+// the admin's.
+func (s *Service) AddReplyPhoto(n int, up Upload) (VisitorCase, error) {
 	s.filesMu.Lock()
 	defer s.filesMu.Unlock()
 
@@ -68,7 +74,6 @@ func (s *Service) AddReplyPhoto(n int, up Upload, meta MemoryMeta) (VisitorCase,
 
 		r.Photos = append(r.Photos, store.ReplyPhoto{File: st.photo, Crop: store.Centered})
 		recordOriginal(d, st)
-		collect(d, st.photo, meta, town)
 
 		return nil
 	})

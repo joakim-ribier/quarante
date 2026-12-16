@@ -4,7 +4,7 @@
 // look of her pages (capturePage), mounted as a print (captureMount);
 // 1080 × 1350, a phone's portrait.
 
-import type { CaseDetail, FramedPhoto, People, Recipe } from "../api/types";
+import type { CaseDetail, Draft, FramedPhoto, People, Recipe } from "../api/types";
 import { EMOJI_AN } from "./emoji";
 import type { Theme } from "./theme";
 import { APP_NAME } from "./app";
@@ -33,11 +33,42 @@ export function momentsOf(detail: CaseDetail): FramedPhoto[] {
   return (detail.reply?.photos ?? []).map((p) => ({ id: p.id, url: p.url, thumb: p.url, crop: p.crop, title: "", when: "" }));
 }
 
+/** The photos she may lay by the gift: hers of the moment first, then the
+ *  collage's. Hers join the collage as they are sent: shown once, as hers. */
+export function stripOf(detail: CaseDetail, memories: FramedPhoto[]): FramedPhoto[] {
+  const moments = momentsOf(detail);
+  return [...moments, ...memories.filter((m) => !moments.some((p) => p.id === m.id))];
+}
+
 /** The photos a capture starts with beside the gift, slot by slot: her
- *  moments first, then the collage's. */
-export function startingBeside(detail: CaseDetail, memories: FramedPhoto[]): (FramedPhoto | null)[] {
-  const start = [...momentsOf(detail), ...defaultBeside(memories)];
+ *  moments first, then the collage's taken on the gift's day (the case's
+ *  without), then others. */
+export function startingBeside(detail: CaseDetail, memories: FramedPhoto[], day = ""): (FramedPhoto | null)[] {
+  const moments = momentsOf(detail);
+  const collage = stripOf(detail, memories).slice(moments.length);
+  const isOfDay = (p: FramedPhoto) => p.takenAt === (day || detail.date);
+  const start = [...moments, ...collage.filter(isOfDay), ...defaultBeside(collage.filter((p) => !isOfDay(p)))];
   return Array.from({ length: BESIDE_SLOTS }, (_, i) => start[i] ?? null);
+}
+
+/** Her slots from her draft: each photo found again, with her caption; one
+ *  gone since leaves its place empty. */
+export function besideOfDraft(draft: Draft, photos: FramedPhoto[]): (FramedPhoto | null)[] {
+  return Array.from({ length: BESIDE_SLOTS }, (_, i) => {
+    const kept = draft.beside[i];
+    const photo = kept && photos.find((p) => p.id === kept.photo);
+    return photo ? { ...photo, title: kept.caption, when: "" } : null;
+  });
+}
+
+/** Her souvenir as it stands, to take it up later: the day "" while the
+ *  case's, the texts as the server keeps them. */
+export function draftOf(detail: CaseDetail, beside: (FramedPhoto | null)[], { day = "", giftCaption = "" }: PictureText): Draft {
+  return {
+    day: day === detail.date ? "" : day,
+    giftCaption: giftCaption.trim(),
+    beside: beside.map((p) => p && { photo: p.id, caption: memoryCaption(p).trim() }),
+  };
 }
 
 /** What she writes on the picture itself, nowhere else: the day the gift

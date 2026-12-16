@@ -97,8 +97,27 @@ type Reply struct {
 	// Souvenir is the picture "Mon souvenir" made of the case, once for
 	// all; nil until she makes it.
 	Souvenir *Souvenir `json:"souvenir,omitempty"`
+	// Draft is her souvenir as she left it, not made yet, to take it up
+	// where she stopped; nil once made.
+	Draft *Draft `json:"draft,omitempty"`
 	// At is when she last changed it.
 	At time.Time `json:"at,omitzero"`
+}
+
+// Draft is what she wrote on her souvenir not made yet, and the photos she
+// laid by the gift.
+type Draft struct {
+	// Day is the day of the gift she gave; empty, the case's.
+	Day         string `json:"day,omitempty"`
+	GiftCaption string `json:"giftCaption,omitempty"`
+	// Beside are the photos by the gift, a nil for an empty place.
+	Beside []*DraftPhoto `json:"beside"`
+}
+
+// DraftPhoto is a photo of a draft: its file (photos/) and caption.
+type DraftPhoto struct {
+	File    string `json:"file"`
+	Caption string `json:"caption,omitempty"`
 }
 
 // Souvenir is the picture of a case she made: its file (photos/), and when.

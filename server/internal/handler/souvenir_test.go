@@ -82,3 +82,27 @@ func TestMakeSouvenir_WithItsRecipe(t *testing.T) {
 		t.Errorf("souvenir and its recipe: %d %s, want it made", status, body)
 	}
 }
+
+func TestPutReply_KeepsHerDraft(t *testing.T) {
+	t.Parallel()
+	s := newTestServer(t)
+	visitor := s.visitor(t)
+
+	if status, body := call(t, visitor, http.MethodPost, s.url+"/api/cases/1/open", ""); status != http.StatusOK {
+		t.Fatalf("open: %d %s", status, body)
+	}
+
+	reply := `{"heart":false,"word":"","draft":{"day":"2027-01-16","giftCaption":"Le grand jour","beside":[null,null,null]}}`
+
+	status, body := call(t, visitor, http.MethodPut, s.url+"/api/cases/1/reply", reply)
+	want := `"draft":{"day":"2027-01-16","giftCaption":"Le grand jour","beside":[null,null,null]}`
+
+	if status != http.StatusOK || !strings.Contains(body, want) {
+		t.Errorf("reply with a draft: %d %s, want it back", status, body)
+	}
+
+	wrong := `{"heart":false,"word":"","draft":{"day":"demain","giftCaption":"","beside":[]}}`
+	if status, body := call(t, visitor, http.MethodPut, s.url+"/api/cases/1/reply", wrong); status != http.StatusBadRequest || !strings.Contains(body, apierr.DateInvalid) {
+		t.Errorf("wrong draft: %d %s, want 400 %s", status, body, apierr.DateInvalid)
+	}
+}

@@ -63,24 +63,6 @@ describe("the collage", () => {
     expect(screen.getAllByRole("button", { name: /^Cadrer la photo/ })).toHaveLength(1);
   });
 
-  it("offers her caption as a title, kept only once saved", async () => {
-    const hers = memory("c", { herCaption: "Nous deux" });
-    const calls = serve({
-      ...pages,
-      "GET /api/admin/memories": [hers],
-      "PUT /api/admin/memories/c": [{ ...hers, title: "Nous deux", herCaption: undefined }],
-    });
-    const user = openApp("/admin/reglages/souvenirs");
-
-    const frame = await button("Cadrer la photo 1");
-    expect(frame.textContent).toContain("« Nous deux » ?");
-    await user.click(frame);
-    await user.click(await button("Sa légende « Nous deux »"));
-    await user.click(await button("OK"));
-
-    await waitFor(() => expect(changes(calls).at(-1)?.body).toMatchObject({ title: "Nous deux" }));
-  });
-
   it("adds photos, leaving aside those already there, and names those that failed", async () => {
     const known = photo("known.jpg");
     const added = [...memories, memory("c")];

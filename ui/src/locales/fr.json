@@ -266,7 +266,9 @@
       "once": "Une fois fait, il reste tel quel, et il t'arrive par mail.",
       "make": "Faire mon souvenir",
       "previous": "Photos précédentes",
-      "next": "Photos suivantes"
+      "next": "Photos suivantes",
+      "sending": "Envoi de ta photo",
+      "sendingOf": "Envoi de ta photo {{n}} sur {{total}}"
     },
     "momentEditor": {
       "title": "Cadrer ta photo"
@@ -575,7 +577,7 @@
     },
     "memories": {
       "heading": "Le pêle-mêle",
-      "help": "Des photos souvenirs, en polaroïds sur tout le fond, autour du calendrier, quand le fond « Pêle-mêle » est choisi (sur ordinateur). Chaque photo apparaît une fois, mélangées à chaque visite : avec plus de photos que de places, le fond change à chaque fois. Ici, de la plus récente à la plus ancienne (date de prise de vue). Clique sur une photo pour la cadrer. Les photos de ses réponses s'y ajoutent aussi.",
+      "help": "Des photos souvenirs, en polaroïds sur tout le fond, autour du calendrier, quand le fond « Pêle-mêle » est choisi (sur ordinateur). Chaque photo apparaît une fois, mélangées à chaque visite : avec plus de photos que de places, le fond change à chaque fois. Ici, de la plus récente à la plus ancienne (date de prise de vue). Clique sur une photo pour la cadrer.",
       "towns": "Lieux des photos : {{n, number}} villes connues. La ville où une photo a été prise est trouvée toute seule, à l'ajout.",
       "noTowns": "Lieux des photos : la liste des villes n'est pas installée, les photos ajoutées n'auront pas de nom de ville. Le reste marche sans ; pour l'installer, voir le README.",
       "sending": "Envoi…",
@@ -597,8 +599,7 @@
       "clearWarning_one": "Les {{count}} photos du pêle-mêle seront supprimées du serveur, avec leurs titres et leurs cadrages. On ne peut pas revenir en arrière, sauf depuis une sauvegarde.",
       "clearWarning_other": "Les {{count}} photos du pêle-mêle seront supprimées du serveur, avec leurs titres et leurs cadrages. On ne peut pas revenir en arrière, sauf depuis une sauvegarde.",
       "cleared": "Pêle-mêle vidé.",
-      "unreadable": "illisible",
-      "herCaption": "« {{title}} » ?"
+      "unreadable": "illisible"
     },
     "memoryEditor": {
       "prev": "Photo précédente",
@@ -611,8 +612,7 @@
       "takenUnknown": "Date et lieu de prise de vue inconnus.",
       "taken": "Prise {{what}}.",
       "takenDay": "le {{date}}",
-      "takenTown": "à {{place}}",
-      "useHers": "Sa légende « {{title}} »"
+      "takenTown": "à {{place}}"
     },
     "originals": {
       "heading": "Les originaux",

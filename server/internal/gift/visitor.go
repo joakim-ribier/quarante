@@ -21,6 +21,8 @@ type Content struct {
 	// as PhotoID.
 	Reply         store.Reply
 	ReplyPhotoIDs []string
+	// Draft is the reply's, its photos by id.
+	Draft *PageDraft
 }
 
 // VisitorCase is a case as the visitor may see it.
@@ -64,6 +66,7 @@ func contentOf(c store.Case) *Content {
 		// The calendar's grid does not show it, the case's page does.
 		Reply:         c.Reply,
 		ReplyPhotoIDs: replyPhotoIDs(c.Reply),
+		Draft:         pageDraft(c.Reply.Draft),
 	}
 }
 
@@ -77,7 +80,7 @@ func (s *Service) Calendar() Calendar {
 		Memories: []MemoryView{},
 	}
 	if d.Settings.Background == store.BackgroundCollage {
-		cal.Memories = s.memoryViews(d)
+		cal.Memories = s.memoryViews(d.Memories)
 	}
 
 	var next time.Time

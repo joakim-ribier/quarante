@@ -5,6 +5,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CaseDetail, Recipe } from "../api/types";
 import { captureInputOf, drawCase, shareCapture } from "../lib/capture";
+import { CENTERED } from "../lib/frame";
 import { calendarData, emptyReply, openCase } from "../testing/data";
 import { openApp } from "../testing/openApp";
 import { refusal, serve } from "../testing/server";
@@ -14,6 +15,12 @@ vi.mock("../lib/capture", async (original) => ({
   drawCase: vi.fn(),
   toJpeg: async () => new Blob(["picture"]),
   shareCapture: vi.fn(),
+}));
+
+// Her photo's reading and shrinking need a real canvas.
+vi.mock("../lib/image", async (original) => ({
+  ...(await original<typeof import("../lib/image")>()),
+  preparePhoto: async () => ({ photo: new Blob(["small"]), meta: { takenAt: "", source: "" } }),
 }));
 
 const SOUVENIR = "/api/souvenirs/1?v=1";
@@ -128,6 +135,90 @@ describe("what she writes on the picture", () => {
     expect(recipe).toMatchObject({ day: openCase.date, giftCaption: "Le grand jour", word: "", theme: expect.any(String) });
     expect(recipe.beside.map((p) => p?.photo ?? null)).toEqual(placed.map((p) => p?.id ?? null));
     expect(recipe.beside[0]?.caption).toBe(placed[0]?.title);
+  });
+});
+
+describe("the photos laid by the gift", () => {
+  const memories = calendarData.memories.map((m) => ({ ...m, takenAt: { Rome: openCase.date, Oslo: "2026-12-05" }[m.title] ?? "" }));
+  const withDays = { ...pages, "GET /api/calendar": { ...calendarData, memories } };
+
+  it("starts with the collage's of the gift's day, then lays another day's where she left them", async () => {
+    serve(withDays);
+    const user = await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+    expect(lastDrawn().beside[0]?.title).toBe("Rome");
+
+    const second = screen.getByRole<HTMLInputElement>("textbox", { name: "Légende de la photo 2" });
+    await user.clear(second);
+    await user.type(second, "La mienne");
+    fireEvent.change(screen.getByLabelText("Le jour du cadeau"), { target: { value: "2026-12-05" } });
+
+    await waitFor(() => expect(lastDrawn().beside[0]?.title).toBe("Oslo"));
+    expect(lastDrawn().beside[1]?.title).toBe("La mienne");
+  });
+
+  it("shows how far her photos are sent", async () => {
+    let answer = (_: Response) => {};
+    const slow = () => new Promise<Response>((resolve) => (answer = resolve));
+    serve({ ...pages, "POST /api/cases/1/reply/photos": slow });
+    const user = await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+    const photo = new File(["a"], "a.jpg", { type: "image/jpeg" });
+    await user.upload(screen.getByLabelText("+ Tes photos du moment"), photo);
+
+    expect(await screen.findByRole("progressbar", { name: "Envoi de ta photo" })).toBeTruthy();
+    answer(Response.json({ ...openCase, reply: { ...emptyReply, photos: [{ id: "a", url: "/api/reply-photos/1/a", crop: CENTERED }] } }));
+    await waitFor(() => expect(screen.queryByRole("progressbar")).toBeNull());
+  });
+});
+
+describe("her souvenir not made yet", () => {
+  it("keeps what she wrote and laid as the window closes", async () => {
+    const calls = serve({ ...pages, "PUT /api/cases/1/reply": openCase });
+    const user = await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+    await user.type(screen.getByRole("textbox", { name: "Légende du cadeau" }), "Le grand jour");
+    await user.click(screen.getByRole("button", { name: "Enlever la photo de la place 3" }));
+    const laid = lastDrawn().beside;
+    await user.click(screen.getByRole("button", { name: "Fermer" }));
+
+    await waitFor(() => expect(calls.at(-1)?.route).toBe("PUT /api/cases/1/reply"));
+    expect(calls.at(-1)?.body).toEqual({
+      heart: false,
+      word: "",
+      draft: {
+        day: "",
+        giftCaption: "Le grand jour",
+        beside: [{ photo: laid[0]!.id, caption: laid[0]!.title }, { photo: laid[1]!.id, caption: laid[1]!.title }, null],
+      },
+    });
+  });
+
+  it("is taken up where she left it", async () => {
+    const [first] = calendarData.memories;
+    const draft = {
+      day: "2026-12-05",
+      giftCaption: "Le grand jour",
+      beside: [null, { photo: first.id, caption: "Nous deux" }, { photo: "gone", caption: "" }],
+    };
+    serve({ ...pages, "POST /api/cases/1/open": { ...openCase, reply: { ...emptyReply, draft } } });
+    await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+
+    expect(lastDrawn().date).toBe("2026-12-05");
+    expect(lastDrawn().giftCaption).toBe("Le grand jour");
+    expect(lastDrawn().beside.map((p) => p && { id: p.id, title: p.title })).toEqual([null, { id: first.id, title: "Nous deux" }, null]);
+  });
+
+  it("shows her photo once, though it joined the collage", async () => {
+    const [first] = calendarData.memories;
+    const hers = { id: first.id, url: "/api/reply-photos/1/" + first.id, crop: first.crop };
+    serve({ ...pages, "POST /api/cases/1/open": { ...openCase, reply: { ...emptyReply, photos: [hers] } } });
+    await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+
+    expect(screen.getAllByRole("button", { name: /^Ajouter/ })).toHaveLength(calendarData.memories.length);
+    expect(lastDrawn().beside.filter((p) => p?.id === first.id)).toHaveLength(1);
   });
 });
 

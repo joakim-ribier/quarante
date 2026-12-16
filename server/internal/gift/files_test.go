@@ -68,7 +68,12 @@ func TestFiles_SharedByHerReplyAndTheCollage(t *testing.T) {
 	orig := original(t, 1)
 	up := Upload{Photo: tinyJPEG(t), Original: orig}
 
-	c, err := s.AddReplyPhoto(1, up, MemoryMeta{})
+	// The admin's in the collage first, then hers, the same photo.
+	if _, err := s.AddMemory(up, MemoryMeta{}); err != nil {
+		t.Fatal(err)
+	}
+
+	c, err := s.AddReplyPhoto(1, up)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -125,7 +130,7 @@ func TestAddReplyPhoto_ReusesAMemorySentBeforeOriginals(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	c, err := s.AddReplyPhoto(1, Upload{Photo: tinyJPEG(t), Original: orig}, MemoryMeta{})
+	c, err := s.AddReplyPhoto(1, Upload{Photo: tinyJPEG(t), Original: orig})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -180,11 +185,11 @@ func TestAddReplyPhoto_TwiceTheSame(t *testing.T) {
 	s := opened(t, nil)
 	up := Upload{Photo: tinyJPEG(t), Original: original(t, 3)}
 
-	if _, err := s.AddReplyPhoto(1, up, MemoryMeta{}); err != nil {
+	if _, err := s.AddReplyPhoto(1, up); err != nil {
 		t.Fatal(err)
 	}
 
-	if _, err := s.AddReplyPhoto(1, up, MemoryMeta{}); !hasStateCode(err, apierr.ReplyPhotoDuplicate) {
+	if _, err := s.AddReplyPhoto(1, up); !hasStateCode(err, apierr.ReplyPhotoDuplicate) {
 		t.Errorf("the same photo twice in a reply = %v, want %s", err, apierr.ReplyPhotoDuplicate)
 	}
 
@@ -193,43 +198,27 @@ func TestAddReplyPhoto_TwiceTheSame(t *testing.T) {
 	}
 }
 
-func TestAddReplyPhoto_JoinsTheCollage(t *testing.T) {
+func TestAddReplyPhoto_StaysOutOfTheCollage(t *testing.T) {
 	t.Parallel()
 
 	s := opened(t, nil)
-	mine := Upload{Photo: tinyJPEG(t), Original: original(t, 6)}
 	hers := Upload{Photo: tinyJPEG(t), Original: original(t, 7)}
 
-	if _, err := s.AddMemory(mine, MemoryMeta{}); err != nil {
-		t.Fatal(err)
-	}
-
-	// One the collage has already, and a new one with its day and a wrong
-	// position: hers stays, without the position.
-	if _, err := s.AddReplyPhoto(1, mine, MemoryMeta{}); err != nil {
-		t.Fatal(err)
-	}
-
-	c, err := s.AddReplyPhoto(1, hers, MemoryMeta{TakenAt: "2026-06-01", Position: &Position{Lat: 500}})
+	c, err := s.AddReplyPhoto(1, hers)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	memories := s.store.Get().Memories
-	if len(memories) != 2 || memories[1].Source != sourceOf(hers.Original) {
-		t.Fatalf("collage = %+v: want mine, then hers", memories)
+	if got := s.store.Get().Memories; len(got) != 0 {
+		t.Errorf("collage = %+v, want it the admin's alone", got)
 	}
 
-	if memories[1].TakenAt != "" {
-		t.Errorf("taken on %q: a wrong position drops the facts read", memories[1].TakenAt)
-	}
-
-	if _, err := s.DeleteReplyPhoto(1, c.Content.ReplyPhotoIDs[1]); err != nil {
+	if _, err := s.DeleteReplyPhoto(1, c.Content.ReplyPhotoIDs[0]); err != nil {
 		t.Fatal(err)
 	}
 
-	if len(s.store.Get().Memories) != 2 || !s.hasFile(t, "photos", memories[1].File) {
-		t.Error("taken out of her reply, the photo must stay in the collage")
+	if s.hasFile(t, "originals", sourceOf(hers.Original)+".jpg") {
+		t.Error("taken out of her reply, nothing else keeps the photo: its original goes")
 	}
 }
 

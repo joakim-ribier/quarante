@@ -12,6 +12,10 @@
   align-items: center;
   gap: 14px;
 }
+/* The full width of the side: room for its words and its percent. */
+.composer-side > .progress-bar {
+  align-self: stretch;
+}
 .composer .help {
   margin: 0;
   text-align: center;
