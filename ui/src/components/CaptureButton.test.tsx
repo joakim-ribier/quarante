@@ -168,6 +168,19 @@ describe("the photos laid by the gift", () => {
     expect(lastDrawn().beside[0]?.title).toBe("Oslo");
   });
 
+  it("starts afresh from a draft with no photo left laid", async () => {
+    const emptied = {
+      ...openCase,
+      reply: { ...emptyReply, draft: { day: "2026-12-05", giftCaption: "Le grand jour", beside: [null, null, null] } },
+    };
+    serve({ ...withDays, "POST /api/cases/1/open": emptied });
+    await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+
+    expect(lastDrawn().beside[0]?.title).toBe("Oslo");
+    expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Légende du cadeau" }).value).toBe("Le grand jour");
+  });
+
   it("shows how far her photos are sent", async () => {
     let answer = (_: Response) => {};
     const slow = () => new Promise<Response>((resolve) => (answer = resolve));

@@ -85,9 +85,13 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
   const moments = momentsOf(detail);
   const photos = stripOf(detail, memories);
   // A slot's caption is its photo's title, hers to change: on the picture only.
-  // Taken up as she left it, else started afresh.
+  // Taken up as she left it, else started afresh: a draft with no photo
+  // left laid (hers removed since) starts afresh too, on its day.
   const draft = detail.reply?.draft;
-  const [beside, setBeside] = useState<Slots>(() => (draft ? besideOfDraft(draft, photos) : startingBeside(detail, memories)));
+  const [beside, setBeside] = useState<Slots>(() => {
+    const kept = draft && besideOfDraft(draft, photos);
+    return kept?.some(Boolean) ? kept : startingBeside(detail, memories, draft?.day);
+  });
   const caption = (slot: number, title: string) => setBeside((b) => b.map((p, i) => (i === slot && p ? { ...p, title, when: "" } : p)));
   const [day, setDay] = useState(draft?.day || giftDayOf(detail));
   // Another day lays that day's photos in the places she left as they
