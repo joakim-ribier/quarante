@@ -62,7 +62,7 @@ and a few words, which you find in the admin.
 ## Her keepsake
 
 "My keepsake" lays out a picture to keep: the gift on a polaroid, her words, and the photos
-she puts on it: hers, which stay hers and do not join your collage, or the collage's, those
+she puts on it: hers, which stay hers and do not join your collage, or the collage's, the most recent first, those
 taken on the day of the gift laid first. She captions each photo, the gift's too, and gives the
 day of the gift: the one the admin gave, or else the case's, often opened before. Until she makes it, she finds it as
 she left it. Once made, the picture stays as it is and reaches her by mail; her photos she did not lay on it are

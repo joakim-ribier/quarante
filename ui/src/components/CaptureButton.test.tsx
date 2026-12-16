@@ -181,6 +181,15 @@ describe("the photos laid by the gift", () => {
     expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Légende du cadeau" }).value).toBe("Le grand jour");
   });
 
+  it("offers the collage's most recently taken first, those of no known day last", async () => {
+    serve(withDays);
+    await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+
+    const offered = screen.getAllByRole("button", { name: /^Ajouter/ }).map((b) => b.getAttribute("aria-label"));
+    expect(offered).toEqual(["Oslo", "Rome", "Tahiti", "Lyon"].map((title) => `Ajouter « ${title} »`));
+  });
+
   it("shows how far her photos are sent", async () => {
     let answer = (_: Response) => {};
     const slow = () => new Promise<Response>((resolve) => (answer = resolve));

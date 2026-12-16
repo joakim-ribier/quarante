@@ -14,6 +14,7 @@ import { drawCapturePage } from "./capturePage";
 import { dayOf } from "./format";
 import { memoryCaption } from "./look";
 import { visitOrder, visitRanks } from "./shuffle";
+import { newestFirst } from "./newest";
 
 export type { Box, CaptureInput } from "./captureKit";
 
@@ -34,10 +35,11 @@ export function momentsOf(detail: CaseDetail): FramedPhoto[] {
 }
 
 /** The photos she may lay by the gift: hers of the moment first, then the
- *  collage's. Hers join the collage as they are sent: shown once, as hers. */
+ *  collage's, the most recently taken first, those of no known day last.
+ *  One of hers also in the collage (the same file) shows once, as hers. */
 export function stripOf(detail: CaseDetail, memories: FramedPhoto[]): FramedPhoto[] {
   const moments = momentsOf(detail);
-  return [...moments, ...memories.filter((m) => !moments.some((p) => p.id === m.id))];
+  return [...moments, ...newestFirst(memories.filter((m) => !moments.some((p) => p.id === m.id)))];
 }
 
 /** The photos a capture starts with beside the gift, slot by slot: her
