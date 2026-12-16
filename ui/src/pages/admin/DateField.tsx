@@ -20,9 +20,13 @@ interface Props {
   none?: string;
   /** The word under a day (YYYY-MM-DD). */
   markOf?: (day: string) => string | undefined;
+  /** What the field shows with no day; without it, "pick a date". */
+  placeholder?: string;
+  /** The month the calendar opens on with no day (YYYY-MM-DD in it). */
+  month?: string;
 }
 
-export function DateField({ label, value, onChange, none, markOf }: Props) {
+export function DateField({ label, value, onChange, none, markOf, placeholder, month }: Props) {
   const { t } = useTranslation("admin");
   const [isOpen, setOpen] = useState(false);
   const selected = value ? dateOf(value) : undefined;
@@ -30,7 +34,7 @@ export function DateField({ label, value, onChange, none, markOf }: Props) {
     onChange(day);
     setOpen(false);
   };
-  const shown = value ? fullDate(value, currentLang(), "short") : t("date.pick");
+  const shown = value ? fullDate(value, currentLang(), "short") : (placeholder ?? t("date.pick"));
 
   return (
     <Popover open={isOpen} onOpenChange={setOpen}>
@@ -45,7 +49,7 @@ export function DateField({ label, value, onChange, none, markOf }: Props) {
           autoFocus
           locale={currentLang() === "fr" ? fr : enGB}
           selected={selected}
-          defaultMonth={selected}
+          defaultMonth={selected ?? (month ? dateOf(month) : undefined)}
           onSelect={(day: Date) => pick(isoDay(day))}
           markOf={(day) => markOf?.(isoDay(day))}
         />

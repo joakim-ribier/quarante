@@ -68,7 +68,10 @@ type Case struct {
 	Date string `json:"date"`
 	// Time is the hour the case opens on its day (calendar.ClockLayout);
 	// empty: the settings' OpenTime.
-	Time    string `json:"time,omitempty"`
+	Time string `json:"time,omitempty"`
+	// GiftDay is the day the gift takes place (calendar.DateLayout), when
+	// the admin knows it (a dinner, a voucher); empty: the case's date.
+	GiftDay string `json:"giftDay,omitempty"`
 	Title   string `json:"title"`
 	Message string `json:"message"`
 	Kind    string `json:"kind"`

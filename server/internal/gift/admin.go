@@ -26,6 +26,7 @@ type AdminCase struct {
 type CaseInput struct {
 	Date    string // empty: not decided yet
 	Time    string // empty: the settings' hour
+	GiftDay string // empty: the case's date
 	Title   string
 	Message string
 	Kind    string
@@ -150,7 +151,8 @@ func (s *Service) UpdateCase(n int, in CaseInput) (AdminCase, error) {
 			}
 		}
 
-		c.Date, c.Time, c.Title, c.Message, c.Kind = in.Date, in.Time, in.Title, in.Message, in.Kind
+		c.Date, c.Time, c.GiftDay = in.Date, in.Time, in.GiftDay
+		c.Title, c.Message, c.Kind = in.Title, in.Message, in.Kind
 
 		return nil
 	})

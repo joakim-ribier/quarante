@@ -44,7 +44,8 @@ already opened.
 ## A box
 
 - **The gift**: its title, your note, its kind (to give by hand, a voucher, coming soon, or
-  another, written in), its date and, if need be, a time of its own.
+  another, written in), its date and, if need be, a time of its own. And the day the gift takes
+  place, if you already know it (a dinner, a voucher): her keepsake offers it, she can change it.
 - **The photo**, to frame; or, with no photo, a drawing from the catalogue (flowers,
   chocolates, breakfast in bed…).
 - **The opening**: activate the box once the gift is ready. It needs a title and a date; before

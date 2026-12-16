@@ -64,7 +64,7 @@ and a few words, which you find in the admin.
 "My keepsake" lays out a picture to keep: the gift on a polaroid, her words, and the photos
 she puts on it: hers, which stay hers and do not join your collage, or the collage's, those
 taken on the day of the gift laid first. She captions each photo, the gift's too, and gives the
-day of the gift: the case's by default, often opened before. Until she makes it, she finds it as
+day of the gift: the one the admin gave, or else the case's, often opened before. Until she makes it, she finds it as
 she left it. Once made, the picture stays as it is and reaches her by mail; her photos she did not lay on it are
 deleted. The server also keeps what it takes to draw it again (her texts, her
 photos and their framing, the case's as they were): what the admin changes later does not touch

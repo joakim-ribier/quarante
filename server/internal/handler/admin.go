@@ -200,6 +200,7 @@ func (h *Handler) putCase(w http.ResponseWriter, r *http.Request) {
 	c, err := h.gifts.UpdateCase(caseNumber(r), gift.CaseInput{
 		Date:    in.Date,
 		Time:    in.Time,
+		GiftDay: in.GiftDay,
 		Title:   in.Title,
 		Message: in.Message,
 		Kind:    in.Kind,

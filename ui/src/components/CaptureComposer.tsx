@@ -20,6 +20,7 @@ import {
   captureInputOf,
   draftOf,
   drawCase,
+  giftDayOf,
   recipeOf,
   momentsOf,
   type PictureText,
@@ -88,7 +89,7 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
   const draft = detail.reply?.draft;
   const [beside, setBeside] = useState<Slots>(() => (draft ? besideOfDraft(draft, photos) : startingBeside(detail, memories)));
   const caption = (slot: number, title: string) => setBeside((b) => b.map((p, i) => (i === slot && p ? { ...p, title, when: "" } : p)));
-  const [day, setDay] = useState(draft?.day || detail.date);
+  const [day, setDay] = useState(draft?.day || giftDayOf(detail));
   // Another day lays that day's photos in the places she left as they
   // started: those she chose or captioned stay.
   const changeDay = (next: string) => {

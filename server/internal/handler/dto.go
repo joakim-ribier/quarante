@@ -88,7 +88,9 @@ type caseDetail struct {
 	Title   string         `json:"title"`
 	Message string         `json:"message"`
 	Kind    string         `json:"kind"`
-	Photo   string         `json:"photo,omitempty"`
+	// GiftDay is the day the gift takes place; empty: the case's date.
+	GiftDay string `json:"giftDay,omitempty"`
+	Photo   string `json:"photo,omitempty"`
 	// PhotoCrop frames Photo in the polaroid; it comes with Photo.
 	PhotoCrop *store.Crop `json:"photoCrop,omitempty"`
 	OpenedAt  *time.Time  `json:"openedAt,omitempty"`
@@ -145,6 +147,7 @@ type adminCase struct {
 type caseInput struct {
 	Date    string `json:"date"`
 	Time    string `json:"time"`
+	GiftDay string `json:"giftDay"`
 	Title   string `json:"title"`
 	Message string `json:"message"`
 	Kind    string `json:"kind"`
@@ -280,6 +283,7 @@ func toCaseDetail(c gift.VisitorCase) caseDetail {
 	d := caseDetail{N: c.N, Date: c.Date, State: c.State}
 	if c.Content != nil {
 		d.Title, d.Message, d.Kind = c.Content.Title, c.Content.Message, c.Content.Kind
+		d.GiftDay = c.Content.GiftDay
 		d.Photo = photoURL(visitorPrefix, c.N, c.Content.PhotoID)
 		d.PhotoCrop = cropOf(d.Photo, c.Content.Crop)
 		d.OpenedAt = c.Content.OpenedAt
@@ -297,6 +301,7 @@ func toAdminCase(c gift.AdminCase) adminCase {
 		Title:       c.Title,
 		Message:     c.Message,
 		Kind:        c.Kind,
+		GiftDay:     c.GiftDay,
 		Photo:       photoURL(adminPrefix, c.N, c.PhotoID),
 		PhotoCrop:   cropOf(c.PhotoID, c.PhotoCrop),
 		OpenedAt:    c.OpenedAt,

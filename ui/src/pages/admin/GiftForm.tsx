@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { adminApi } from "../../api/admin";
 import type { AdminCase, CaseInput } from "../../api/types";
 import { useLoad } from "../../hooks/useLoad";
+import { shortDate } from "../../lib/format";
 import type { CaseActions } from "./CaseEdit";
 import { DateField } from "./DateField";
 import { EmojiField } from "./EmojiField";
@@ -87,6 +88,20 @@ export function GiftForm({ c, form, onChange, isDirty, actions, cases }: Props) 
           />
         </div>
         <small className="help">{t("gift.timeHelp")}</small>
+      </div>
+      <div className="field">
+        <span>{t("gift.giftDay")}</span>
+        <div className="when">
+          <DateField
+            label={t("gift.giftDay")}
+            value={form.giftDay}
+            onChange={(giftDay) => set({ giftDay })}
+            none={t("gift.giftDayNone")}
+            placeholder={form.date ? t("gift.giftDayOfCase", { date: shortDate(form.date) }) : t("gift.giftDayNone")}
+            month={form.date}
+          />
+        </div>
+        <small className="help">{t("gift.giftDayHelp")}</small>
       </div>
       <div className="btns">
         <button className="btn" disabled={actions.busy || !isDirty}>

@@ -24,7 +24,14 @@ import { ResetCard } from "./ResetCard";
 import { StatusBadge } from "./StatusBadge";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
-const inputOf = (c: AdminCase): CaseInput => ({ date: c.date, time: c.time, title: c.title, message: c.message, kind: c.kind });
+const inputOf = (c: AdminCase): CaseInput => ({
+  date: c.date,
+  time: c.time,
+  giftDay: c.giftDay ?? "",
+  title: c.title,
+  message: c.message,
+  kind: c.kind,
+});
 
 /** What the cards below can do to the case. */
 export interface CaseActions {

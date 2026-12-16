@@ -46,7 +46,7 @@ export function stripOf(detail: CaseDetail, memories: FramedPhoto[]): FramedPhot
 export function startingBeside(detail: CaseDetail, memories: FramedPhoto[], day = ""): (FramedPhoto | null)[] {
   const moments = momentsOf(detail);
   const collage = stripOf(detail, memories).slice(moments.length);
-  const isOfDay = (p: FramedPhoto) => p.takenAt === (day || detail.date);
+  const isOfDay = (p: FramedPhoto) => p.takenAt === (day || giftDayOf(detail));
   const start = [...moments, ...collage.filter(isOfDay), ...defaultBeside(collage.filter((p) => !isOfDay(p)))];
   return Array.from({ length: BESIDE_SLOTS }, (_, i) => start[i] ?? null);
 }
@@ -61,18 +61,22 @@ export function besideOfDraft(draft: Draft, photos: FramedPhoto[]): (FramedPhoto
   });
 }
 
+/** The day her souvenir gives the gift unless she picks another: the
+ *  admin's, when known, or the case's. */
+export const giftDayOf = (detail: CaseDetail) => detail.giftDay || detail.date;
+
 /** Her souvenir as it stands, to take it up later: the day "" while the
- *  case's, the texts as the server keeps them. */
+ *  one given (giftDayOf), the texts as the server keeps them. */
 export function draftOf(detail: CaseDetail, beside: (FramedPhoto | null)[], { day = "", giftCaption = "" }: PictureText): Draft {
   return {
-    day: day === detail.date ? "" : day,
+    day: day === giftDayOf(detail) ? "" : day,
     giftCaption: giftCaption.trim(),
     beside: beside.map((p) => p && { photo: p.id, caption: memoryCaption(p).trim() }),
   };
 }
 
 /** What she writes on the picture itself, nowhere else: the day the gift
- *  took place (the case's without; a box often opens before its gift) and
+ *  took place (giftDayOf without; a box often opens before its gift) and
  *  the gift's caption. */
 export interface PictureText {
   day?: string;
@@ -89,7 +93,7 @@ export function captureInputOf(
   { day = "", giftCaption = "" }: PictureText = {},
 ): CaptureInput {
   const { n, title, message, photo, photoCrop, openedAt } = detail;
-  const date = day || detail.date;
+  const date = day || giftDayOf(detail);
   const { sender, recipient, startDate: birthday, lang } = people;
   const madeOn = dayOf(new Date().toISOString());
   return {

@@ -41,7 +41,8 @@ ou si une case qui devrait reculer est déjà ouverte.
 ## Une case
 
 - **Le cadeau** : son titre, ton mot, son type (à offrir en main propre, bon à valoir, à venir,
-  ou un autre, à écrire), sa date et, si besoin, son heure à elle.
+  ou un autre, à écrire), sa date et, si besoin, son heure à elle. Et le jour où le cadeau a lieu,
+  si tu le connais déjà (un resto, un bon à valoir) : son souvenir le propose, elle peut le changer.
 - **La photo**, à cadrer ; ou, faute de photo, un dessin du catalogue (bouquet, chocolats,
   petit-déj au lit…).
 - **L'ouverture** : activer la case quand le cadeau est prêt. Il lui faut un titre et une date ;

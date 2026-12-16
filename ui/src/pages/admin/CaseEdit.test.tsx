@@ -45,7 +45,10 @@ describe("the gift", () => {
 
     expect(await screen.findByText("Enregistré.")).toBeTruthy();
     expect(changes(calls)).toEqual([
-      { route: "PUT /api/admin/cases/3", body: { date: "2026-12-19", time: "", title: "Un opéra", message: "", kind: "Bon à valoir" } },
+      {
+        route: "PUT /api/admin/cases/3",
+        body: { date: "2026-12-19", time: "", giftDay: "", title: "Un opéra", message: "", kind: "Bon à valoir" },
+      },
     ]);
     expect(save.disabled).toBe(true);
   });
@@ -103,6 +106,30 @@ describe("when it opens", () => {
     await pick("Minutes", "30");
     await user.click(await button("Enregistrer"));
     await waitFor(() => expect(changes(calls)[0]?.body).toMatchObject({ time: "08:30" }));
+  });
+});
+
+describe("the day the gift takes place", () => {
+  it("is the case's until picked, in its month, then saved", async () => {
+    const { calls, user } = openCasePage(planned, { "PUT /api/admin/cases/3": planned });
+
+    await user.click(await button("Le cadeau a lieu le : Celui de la case, 19 déc."));
+    const month = within(await screen.findByRole("dialog"));
+    expect(month.getByText("décembre 2026")).toBeTruthy();
+    await user.click(month.getByRole("button", { name: /jeudi 24 décembre/ }));
+    await user.click(await button("Enregistrer"));
+
+    await waitFor(() => expect(changes(calls)[0]?.body).toMatchObject({ date: "2026-12-19", giftDay: "2026-12-24" }));
+  });
+
+  it("goes back to the case's", async () => {
+    const { calls, user } = openCasePage({ ...planned, giftDay: "2026-12-24" }, { "PUT /api/admin/cases/3": planned });
+
+    await user.click(await button("Le cadeau a lieu le : jeu. 24 décembre 2026"));
+    await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Le jour de la case" }));
+    await user.click(await button("Enregistrer"));
+
+    await waitFor(() => expect(changes(calls)[0]?.body).toMatchObject({ giftDay: "" }));
   });
 });
 

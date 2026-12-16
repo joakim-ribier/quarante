@@ -211,6 +211,7 @@ func TestStatusCodes(t *testing.T) {
 		{name: "open a ready case", client: visitor, method: http.MethodPost, path: "/api/cases/1/open", expected: http.StatusOK},
 		{name: "unknown json field", client: admin, method: http.MethodPut, path: "/api/admin/cases/4", body: `{"oops":1}`, expected: http.StatusBadRequest, code: apierr.BadRequest},
 		{name: "malformed date", client: admin, method: http.MethodPut, path: "/api/admin/cases/4", body: `{"date":"demain","title":"","message":"","kind":""}`, expected: http.StatusBadRequest, code: apierr.DateInvalid},
+		{name: "malformed gift day", client: admin, method: http.MethodPut, path: "/api/admin/cases/4", body: `{"date":"","giftDay":"demain","title":"","message":"","kind":""}`, expected: http.StatusBadRequest, code: apierr.DateInvalid},
 		{name: "activate an empty case", client: admin, method: http.MethodPost, path: "/api/admin/cases/4/activate", expected: http.StatusConflict, code: apierr.TitleRequiredToActivate},
 		{name: "swap with an activated case", client: admin, method: http.MethodPost, path: "/api/admin/cases/3/swap", body: `{"with":1}`, expected: http.StatusConflict, code: apierr.CaseNotMovable},
 		{name: "swap a case with itself", client: admin, method: http.MethodPost, path: "/api/admin/cases/3/swap", body: `{"with":3}`, expected: http.StatusBadRequest, code: apierr.CaseSame},

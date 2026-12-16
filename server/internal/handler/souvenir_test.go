@@ -106,3 +106,18 @@ func TestPutReply_KeepsHerDraft(t *testing.T) {
 		t.Errorf("wrong draft: %d %s, want 400 %s", status, body, apierr.DateInvalid)
 	}
 }
+
+func TestPutCase_GiftDayForHerSouvenir(t *testing.T) {
+	t.Parallel()
+	s := newTestServer(t)
+
+	gift := `{"date":"2027-01-16","time":"","giftDay":"2027-02-14","title":"SECRET-ONE","message":"","kind":""}`
+	if status, body := call(t, s.admin(t), http.MethodPut, s.url+"/api/admin/cases/1", gift); status != http.StatusOK || !strings.Contains(body, `"giftDay":"2027-02-14"`) {
+		t.Fatalf("gift day: %d %s, want it back", status, body)
+	}
+
+	status, body := call(t, s.visitor(t), http.MethodPost, s.url+"/api/cases/1/open", "")
+	if status != http.StatusOK || !strings.Contains(body, `"giftDay":"2027-02-14"`) {
+		t.Errorf("her opened case: %d %s, want its gift day", status, body)
+	}
+}

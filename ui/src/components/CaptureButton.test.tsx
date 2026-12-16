@@ -157,6 +157,17 @@ describe("the photos laid by the gift", () => {
     expect(lastDrawn().beside[1]?.title).toBe("La mienne");
   });
 
+  it("starts on the day the admin gave the gift, with that day's photos", async () => {
+    const given = { ...openCase, giftDay: "2026-12-05" };
+    serve({ ...withDays, "POST /api/cases/1/open": given });
+    await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+
+    expect(screen.getByLabelText<HTMLInputElement>("Le jour du cadeau").value).toBe("2026-12-05");
+    expect(lastDrawn().date).toBe("2026-12-05");
+    expect(lastDrawn().beside[0]?.title).toBe("Oslo");
+  });
+
   it("shows how far her photos are sent", async () => {
     let answer = (_: Response) => {};
     const slow = () => new Promise<Response>((resolve) => (answer = resolve));

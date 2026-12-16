@@ -369,7 +369,11 @@
       "at": "à",
       "onDay": "n° {{numbers}}",
       "commonTime": "Heure commune ({{time}})",
-      "timeHelp": "Par défaut, la case s'ouvre à l'heure commune à toutes les cases, choisie dans Réglages › Calendrier."
+      "timeHelp": "Par défaut, la case s'ouvre à l'heure commune à toutes les cases, choisie dans Réglages › Calendrier.",
+      "giftDay": "Le cadeau a lieu le",
+      "giftDayNone": "Le jour de la case",
+      "giftDayOfCase": "Celui de la case, {{date}}",
+      "giftDayHelp": "Un resto, un bon à valoir : si tu connais déjà le jour, son souvenir le propose. Elle peut le changer."
     },
     "photo": {
       "heading": "La photo",

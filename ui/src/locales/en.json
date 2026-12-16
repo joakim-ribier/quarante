@@ -369,7 +369,11 @@
       "at": "at",
       "onDay": "no. {{numbers}}",
       "commonTime": "Shared time ({{time}})",
-      "timeHelp": "By default, the box opens at the time shared by all boxes, chosen in Settings › Calendar."
+      "timeHelp": "By default, the box opens at the time shared by all boxes, chosen in Settings › Calendar.",
+      "giftDay": "The gift takes place on",
+      "giftDayNone": "The box's day",
+      "giftDayOfCase": "The box's, {{date}}",
+      "giftDayHelp": "A dinner, a voucher: if you already know the day, her keepsake offers it. She can change it."
     },
     "photo": {
       "heading": "The photo",

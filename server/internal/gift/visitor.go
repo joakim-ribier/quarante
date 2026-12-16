@@ -13,6 +13,8 @@ type Content struct {
 	Title   string
 	Message string
 	Kind    string
+	// GiftDay is the day the gift takes place; empty: the case's date.
+	GiftDay string
 	PhotoID string // empty without a photo; changes with each new photo
 	// Crop frames the photo in its polaroid.
 	Crop     store.Crop
@@ -60,6 +62,7 @@ func contentOf(c store.Case) *Content {
 		Title:    c.Title,
 		Message:  c.Message,
 		Kind:     c.Kind,
+		GiftDay:  c.GiftDay,
 		PhotoID:  photoID(c.Photo),
 		Crop:     c.PhotoCrop,
 		OpenedAt: c.OpenedAt,

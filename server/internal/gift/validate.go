@@ -131,6 +131,10 @@ func validateCase(in *CaseInput) error {
 		return err
 	}
 
+	if err := checkDate(in.GiftDay, false); err != nil {
+		return err
+	}
+
 	if err := checkClock(in.Time, false); err != nil {
 		return err
 	}

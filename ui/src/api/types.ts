@@ -140,6 +140,9 @@ export interface CaseDetail {
   title: string;
   message: string;
   kind: string;
+  /** YYYY-MM-DD, the day the gift takes place, when the admin knows it;
+   *  empty or none: the case's date. */
+  giftDay?: string;
   photo?: string;
   /** How photo is framed in its polaroid; comes with photo. */
   photoCrop?: Crop;
@@ -202,7 +205,7 @@ export interface AdminCase extends CaseDetail {
 }
 
 /** What the admin writes in a case. */
-export type CaseInput = Pick<AdminCase, "date" | "time" | "title" | "message" | "kind">;
+export type CaseInput = Pick<AdminCase, "date" | "time" | "title" | "message" | "kind"> & { giftDay: string };
 
 /** Where the reminder mails go, and whether the server can send any. */
 export interface MailSettings {
