@@ -185,6 +185,8 @@
       "label": "Progress",
       "count_one": "{{count}} box opened out of {{total}}",
       "count_other": "{{count}} boxes opened out of {{total}}",
+      "souvenirs_one": ", {{count}} of them kept as a keepsake",
+      "souvenirs_other": ", {{count}} of them kept as keepsakes",
       "toOpen": "open me!",
       "inDays_other": "in {{count}} days",
       "inDays_one": "tomorrow",

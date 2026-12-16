@@ -31,11 +31,11 @@ admin, their place is shown in brackets ("[SUBTITLE]").
 
 ## The calendar page
 
-Beside the 40 small boxes, crossed in red once opened, a tear-off calendar page shows the next
-box's day.
+Beside the 40 small boxes, crossed in red once opened and filled once her keepsake is made, a
+tear-off calendar page shows the next box's day.
 
 <div class="shot-narrow" markdown="1">
-![The 40 small boxes, eight crossed in red, and the page of 2 March, ready to open]({{ '/assets/images/en/progress.png' | relative_url }})
+![The 40 small boxes, eight crossed in red, three of them filled, and the page of 2 March, ready to open]({{ '/assets/images/en/progress.png' | relative_url }})
 </div>
 
 - A box is ready: the page sways now and then. A touch tears it off, it falls, and the box

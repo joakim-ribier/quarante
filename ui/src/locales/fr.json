@@ -185,6 +185,8 @@
       "label": "Progression",
       "count_one": "{{count}} case ouverte sur {{total}}",
       "count_other": "{{count}} cases ouvertes sur {{total}}",
+      "souvenirs_one": ", dont {{count}} en souvenir",
+      "souvenirs_other": ", dont {{count}} en souvenir",
       "toOpen": "à ouvrir !",
       "inDays_other": "dans {{count}} jours",
       "inDays_one": "demain",

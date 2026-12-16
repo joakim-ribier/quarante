@@ -28,11 +28,11 @@ l'admin, leur place est montrée entre crochets (« [SOUS-TITRE] »).
 
 ## La feuille de calendrier
 
-À côté des 40 petites cases, cochées en rouge une fois ouvertes, une feuille de calendrier
-montre le jour de la prochaine case.
+À côté des 40 petites cases, cochées en rouge une fois ouvertes et remplies une fois son souvenir
+fait, une feuille de calendrier montre le jour de la prochaine case.
 
 <div class="shot-narrow" markdown="1">
-![Les 40 petites cases, huit barrées en rouge, et la feuille du 2 mars, à ouvrir]({{ '/assets/images/fr/progress.png' | relative_url }})
+![Les 40 petites cases, huit barrées en rouge dont trois remplies, et la feuille du 2 mars, à ouvrir]({{ '/assets/images/fr/progress.png' | relative_url }})
 </div>
 
 - Une case est prête : la feuille se balance de temps en temps. Un toucher l'arrache, elle

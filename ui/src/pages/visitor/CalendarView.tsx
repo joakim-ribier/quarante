@@ -29,7 +29,7 @@ interface Props {
 
 export function CalendarView({ data, themeToggle, linkTo, opensLocked }: Props) {
   const { t } = useTranslation("visitor");
-  const { settings, cases, next, nextAt, memories } = data;
+  const { settings, cases, next, nextAt, memories, souvenirs } = data;
   const ready = cases.filter((c) => c.state === "ready").map((c) => c.n);
   const openable = cases.filter((c) => c.state !== "locked").map((c) => c.n);
   const anyLocked = cases.some((c) => c.state === "locked");
@@ -38,7 +38,13 @@ export function CalendarView({ data, themeToggle, linkTo, opensLocked }: Props) 
       <MarginDoodles />
       {themeToggle}
       <CalendarHeader settings={settings} />
-      <Progress cases={cases} next={anyLocked ? (next ?? "") : undefined} nextAt={nextAt} linkTo={linkTo} />
+      <Progress
+        cases={cases}
+        souvenirs={souvenirs.map((s) => s.n)}
+        next={anyLocked ? (next ?? "") : undefined}
+        nextAt={nextAt}
+        linkTo={linkTo}
+      />
       <ReadyPostit ready={ready} linkTo={linkTo} />
       <HandNote text={settings.note || t("placeholders.note")} />
 

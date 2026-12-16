@@ -80,6 +80,16 @@ describe("her calendar", () => {
     expect(boxes.querySelectorAll(".cross")).toHaveLength(1);
   });
 
+  it("fills the cases she made her souvenir of", async () => {
+    const kept = { n: 1, url: "/s/1.jpg", thumb: "/s/1-thumb.jpg", at: "2026-12-02T10:00:00+04:00" };
+    serve({ "GET /api/calendar": { ...calendarData, souvenirs: [kept] } });
+    openApp("/");
+
+    const boxes = await screen.findByRole("img", { name: "1 case ouverte sur 40, dont 1 en souvenir" });
+    expect(boxes.querySelectorAll(".box.kept")).toHaveLength(1);
+    expect(boxes.querySelectorAll(".cross")).toHaveLength(1);
+  });
+
   it("tears off the ready case's day to open it", async () => {
     serve({ "GET /api/calendar": calendarData });
     const user = openApp("/");

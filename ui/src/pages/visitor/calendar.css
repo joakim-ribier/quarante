@@ -61,6 +61,15 @@
   stroke: var(--accent);
   stroke-width: 2.2;
 }
+/* Her souvenir made: the box filled, its cross still drawn over it. */
+.case-boxes .box.kept {
+  fill: var(--accent);
+  stroke: var(--accent);
+  opacity: 1;
+}
+.case-boxes .box.kept + .cross {
+  stroke: var(--paper);
+}
 
 /* The tear-off calendar: its pages hang from two rings. */
 .tear-off {
