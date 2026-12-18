@@ -130,7 +130,7 @@ describe("a case intercaled in the grid", () => {
     await user.click(screen.getByRole("button", { name: "Intercaler" }));
     await user.click(await tile(2));
     const dialog = await screen.findByRole("dialog");
-    expect([...dialog.querySelectorAll("li")].map((li) => li.textContent)).toEqual([
+    expect([...dialog.querySelectorAll(".insert-moves li")].map((li) => li.textContent)).toEqual([
       "2→3Un dîner10 déc. · activée",
       "3→4Un concert19 déc.",
       "4→5Un livre rareSans date",
@@ -189,7 +189,7 @@ describe("an empty case removed in the grid", () => {
     await user.click(screen.getByRole("button", { name: "Enlever" }));
     await user.click(await tile(2));
     const dialog = await screen.findByRole("dialog");
-    expect([...dialog.querySelectorAll("li")].map((li) => li.textContent)).toEqual([
+    expect([...dialog.querySelectorAll(".insert-moves li")].map((li) => li.textContent)).toEqual([
       "2Enlevéesa date disparaît : 5 déc.",
       "3→2Un dîner10 déc. · activée",
       "4→3Un concert19 déc.",

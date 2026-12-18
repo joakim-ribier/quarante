@@ -5,13 +5,12 @@
 import { useTranslation } from "react-i18next";
 import { adminApi } from "../../api/admin";
 import type { AdminCase } from "../../api/types";
-import { Flash } from "../../components/Flash";
 import { useAction } from "../../hooks/useAction";
 import { isLastCase } from "../../lib/app";
 
 export function MailsCard({ c }: { c: AdminCase }) {
   const { t } = useTranslation("admin");
-  const { busy, flash, run } = useAction();
+  const { busy, run } = useAction();
   const canRemind = c.state !== "locked";
   const hasSouvenir = !!c.reply?.souvenir;
 
@@ -37,7 +36,6 @@ export function MailsCard({ c }: { c: AdminCase }) {
           {t("mails.resendSouvenir")}
         </button>
       </div>
-      <Flash flash={flash} />
     </section>
   );
 }

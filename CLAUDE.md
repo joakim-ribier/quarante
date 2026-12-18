@@ -94,6 +94,7 @@ Development happens in HangAIr, which shows each project's images and notes.
 - All the data is in one JSON file (`data/data.json`), with the version of its layout (`currentVersion` in `internal/store`): a change of layout raises it and converts the older files.
 - Dates are always the server's, read in the `Indian/Reunion` time zone.
 - The notebook's look is custom CSS, its colors the variables of `styles/base.css`. The shadcn/ui components (`components/ui/`) take them through `styles/tailwind.css`, where Tailwind's classes work: nowhere else, the pages have class names of their own.
+- How an action went is said by a toast, the same on every page: `useAction` (`hooks/`) shows it through `components/Toasts` (shadcn/ui's Sonner), in the window open if there is one. Only a screen that could not load says so in place, with its retry button.
 - No ESLint yet: `typescript-eslint` does not support TypeScript 7. Before each commit: `npm run clean:code` in `ui/`.
 - The documentation site (`docs/`, `make docs`) is in French and English, its pictures per language in `docs/assets/images/<lang>/`. `make screenshots` takes them again, and the README's (`ui/scripts/screenshots.mjs`), from the made-up calendars versioned in `demo/fr` and `demo/en`: never from `data/`. Everything the docs are made from is versioned.
 

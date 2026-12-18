@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { adminApi } from "../../api/admin";
 import type { AdminCase } from "../../api/types";
-import { Flash } from "../../components/Flash";
 import { useAction } from "../../hooks/useAction";
 import { useLoad } from "../../hooks/useLoad";
 import { CASE_COUNT } from "../../lib/app";
@@ -54,7 +53,7 @@ export function CaseList() {
     localStorage.setItem(VIEW_KEY, v);
   };
 
-  const { busy, flash, run, show } = useAction();
+  const { busy, run, show } = useAction();
   // What the bar says while the server works: a move, an insert or a removal.
   const [working, setWorking] = useState("");
   const change = async (label: string, call: () => Promise<AdminCase[]>, done: string) => {
@@ -145,7 +144,7 @@ export function CaseList() {
         </div>
         {shifting ? <p className="help insert-pick">{t(`${shifting}.pick`)}</p> : <p className="help drag-help">{t("move.dragHelp")}</p>}
         {busy && <ProgressBar label={working} />}
-        <Flash flash={flash ?? (error && { ok: false, text: error.message })} />
+        {error && <p className="msg error">{error.message}</p>}
         {view === "grid" ? (
           <CaseGrid cases={cases ?? []} keep={FILTERS[filter].keep} drag={pick} />
         ) : (

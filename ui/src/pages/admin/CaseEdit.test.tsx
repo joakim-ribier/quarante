@@ -71,7 +71,7 @@ describe("the gift", () => {
     await user.type(title, " aux chandelles");
     await user.click(await button("Enregistrer"));
 
-    expect(await screen.findByText(/titre/i, { selector: ".msg" })).toBeTruthy();
+    expect(await screen.findByText("Désactive la case avant d'effacer son titre.")).toBeTruthy();
     expect(title.value).toBe("Un dîner aux chandelles");
   });
 });

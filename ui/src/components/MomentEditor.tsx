@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import type { ReplyPhoto } from "../api/types";
 import { useFraming } from "../hooks/useFraming";
 import type { ReplyActions } from "../hooks/useReply";
-import { Flash } from "./Flash";
 import { FrameEditor } from "./FrameEditor";
 import { Modal } from "./Modal";
 
@@ -27,7 +26,6 @@ export function MomentEditor({ photo, reply, onClose }: Props) {
 
   return (
     <Modal label={t("momentEditor.title")} onClose={onClose}>
-      <Flash flash={reply.flash} />
       <FrameEditor
         photo={photo.url}
         framing={framing}

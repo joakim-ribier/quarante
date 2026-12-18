@@ -5,7 +5,6 @@ import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { adminApi } from "../../api/admin";
 import type { MailSettings } from "../../api/types";
-import { Flash } from "../../components/Flash";
 import { useAction } from "../../hooks/useAction";
 import { captureInputOf, drawCase, startingBeside, toJpeg } from "../../lib/capture";
 import { shownTheme } from "../../lib/theme";
@@ -40,7 +39,7 @@ export function MailField({ mail, draft, onChange }: Props) {
 export function SenderName({ mail, onSaved }: { mail: MailSettings; onSaved: (mail: MailSettings) => void }) {
   const { t } = useTranslation("admin");
   const [from, setFrom] = useState(mail.from);
-  const { busy, flash, run } = useAction();
+  const { busy, run } = useAction();
   const save = async (e: FormEvent) => {
     e.preventDefault();
     const saved = await run(() => adminApi.saveMailFrom(from), t("mail.senderSaved"));
@@ -59,7 +58,6 @@ export function SenderName({ mail, onSaved }: { mail: MailSettings; onSaved: (ma
           {t("shared.save")}
         </button>
       </div>
-      <Flash flash={flash} />
     </form>
   );
 }
@@ -68,7 +66,7 @@ export function SenderName({ mail, onSaved }: { mail: MailSettings; onSaved: (ma
 export function TestMails() {
   const { t } = useTranslation("admin");
   const [to, setTo] = useState("");
-  const { busy, flash, run } = useAction();
+  const { busy, run } = useAction();
   const canTest = !busy && to.includes("@");
   const testReminder = () => run(() => adminApi.testMail(to), t("mail.testReminderSent", { to }));
   const testSouvenir = () => run(async () => adminApi.testSouvenir(to, await drawSouvenir()), t("mail.testSouvenirSent", { to }));
@@ -93,7 +91,6 @@ export function TestMails() {
         </button>
       </div>
       <small className="help">{t("mail.testHelp")}</small>
-      <Flash flash={flash} />
     </div>
   );
 }

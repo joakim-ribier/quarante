@@ -4,6 +4,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { Loading } from "./components/Notice";
+import { Toasts } from "./components/Toasts";
 import { Calendar } from "./pages/visitor/Calendar";
 import { CaseView } from "./pages/visitor/CaseView";
 import { MemoriesView } from "./pages/visitor/MemoriesView";
@@ -15,6 +16,7 @@ const AdminRoutes = lazy(() => import("./pages/admin/AdminRoutes"));
 export function App() {
   return (
     <BrowserRouter>
+      <Toasts />
       <Routes>
         <Route
           path="/admin/*"

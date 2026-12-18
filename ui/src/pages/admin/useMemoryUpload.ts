@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { adminApi } from "../../api/admin";
 import { ApiError } from "../../api/http";
 import type { Memory } from "../../api/types";
-import type { Flash } from "../../hooks/useAction";
+import type { Notice } from "../../components/Toasts";
 import { preparePhoto } from "../../lib/image";
 import { fileHash, uploadReport, type UploadOutcome, type UploadProgress } from "../../lib/upload";
 
@@ -18,7 +18,7 @@ const MEMORY_SIDE = 1400;
 
 /** current: the memories now; onSent gets them after each photo; show
  *  tells the outcome. */
-export function useMemoryUpload(current: Memory[], onSent: (after: Memory[]) => void, show: (flash: Flash | null) => void) {
+export function useMemoryUpload(current: Memory[], onSent: (after: Memory[]) => void, show: (notice: Notice | null) => void) {
   const { t } = useTranslation("admin");
   const [progress, setProgress] = useState<UploadProgress | null>(null);
 

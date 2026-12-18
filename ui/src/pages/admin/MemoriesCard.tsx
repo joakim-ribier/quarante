@@ -5,7 +5,6 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { adminApi } from "../../api/admin";
 import type { Memory, MemoryInput } from "../../api/types";
-import { Flash } from "../../components/Flash";
 import { MemoryPolaroid } from "../../components/decor/MemoryPolaroid";
 import { FramedPhoto } from "../../components/FramedPhoto";
 import { Modal } from "../../components/Modal";
@@ -25,7 +24,7 @@ export function MemoriesCard() {
   const { data: sent, setData, error } = useLoad(adminApi.memories, []);
   const memories = useMemo(() => sent && newestFirst(sent), [sent]);
   const { data: status } = useLoad(adminApi.status, []);
-  const { busy, flash, run, show } = useAction();
+  const { busy, run, show } = useAction();
   const [editing, setEditing] = useState<string | null>(null);
   // The photo under the mouse, shown over its tile at its size on the collage.
   const [hovered, setHovered] = useState<string | null>(null);
@@ -68,10 +67,9 @@ export function MemoriesCard() {
           {t(withThumb < count ? "memories.thumbsMissing" : "memories.thumbs", { n: withThumb, total: count })}
         </p>
       )}
-      {!edited && <Flash flash={flash ?? (error && { ok: false, text: error.message })} />}
+      {!edited && error && <p className="msg error">{error.message}</p>}
       {edited && (
         <Modal label={t("shared.framePhoto")} onClose={() => setEditing(null)}>
-          <Flash flash={flash} />
           <MemoryEditor
             key={edited.id}
             memory={edited}

@@ -222,25 +222,6 @@
   background: var(--postit);
 }
 
-.msg {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: 6px;
-  font-size: 14px;
-}
-.msg.error {
-  background: var(--error-bg);
-  color: var(--error-fg);
-}
-.msg.ok {
-  background: var(--ok-bg);
-  color: var(--ok-fg);
-}
-.msg.info {
-  background: var(--info-bg);
-  color: var(--info-fg);
-}
-
 /* The list of cases */
 .case-rows {
   list-style: none;

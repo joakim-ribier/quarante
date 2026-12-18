@@ -2,9 +2,9 @@
 // pencilled on it), to download again. It is fetched as the window opens: on a phone the
 // share sheet then opens at once, while her touch still allows it.
 
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Souvenir } from "../api/types";
+import { useAction } from "../hooks/useAction";
 import { useSouvenirPicture } from "../hooks/useSouvenirPicture";
 import { shareCapture } from "../lib/capture";
 import { Cross } from "./icons";
@@ -21,12 +21,12 @@ interface Props {
 export function SouvenirView({ n, souvenir, onClose }: Props) {
   const { t } = useTranslation("visitor");
   const { picture, error } = useSouvenirPicture(souvenir.url);
-  const [failed, setFailed] = useState(false);
+  const { show } = useAction();
 
   const download = () => {
     if (!picture) return;
-    setFailed(false);
-    shareCapture(picture, n).catch(() => setFailed(true));
+    show(null);
+    shareCapture(picture, n).catch(() => show({ ok: false, text: t("souvenir.downloadFailed") }));
   };
 
   return (
@@ -38,7 +38,7 @@ export function SouvenirView({ n, souvenir, onClose }: Props) {
             <Cross />
           </button>
         </div>
-        {(error || failed) && <p className="msg error">{t("souvenir.downloadFailed")}</p>}
+        {error && <p className="msg error">{t("souvenir.downloadFailed")}</p>}
         <button type="button" className="big-btn" disabled={!picture} onClick={download}>
           {t("souvenir.download")}
         </button>

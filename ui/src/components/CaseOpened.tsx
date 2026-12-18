@@ -8,7 +8,6 @@ import { useTranslation } from "react-i18next";
 import type { CaseDetail, FramedPhoto as Photo, People } from "../api/types";
 import { useReply } from "../hooks/useReply";
 import { CaptureButton } from "./CaptureButton";
-import { Flash } from "./Flash";
 import { ReplyHeart } from "./ReplyHeart";
 import { longDay, shortDate } from "../lib/format";
 import { standIn, tape } from "../lib/look";
@@ -79,7 +78,6 @@ export function CaseOpened({ detail, people, onBack, footnote, memories, onChang
         </button>
       </div>
       {/* A heart that failed to go says so. */}
-      <Flash flash={reply.flash} />
     </article>
   );
 }

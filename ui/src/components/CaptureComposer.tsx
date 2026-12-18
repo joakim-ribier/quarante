@@ -32,13 +32,13 @@ import {
 } from "../lib/capture";
 import { HEIGHT, WIDTH } from "../lib/captureKit";
 import { useDebounced } from "../hooks/useDebounced";
+import { useAction } from "../hooks/useAction";
 import { useDrag } from "../hooks/useDrag";
 import { type ReplyActions, useReply } from "../hooks/useReply";
 import { MAX_REPLY_PHOTOS } from "../lib/app";
 import { memoryCaption } from "../lib/look";
 import { shownTheme, type Theme } from "../lib/theme";
 import { progressShare } from "../lib/upload";
-import { Flash } from "./Flash";
 import { DragGhost } from "./DragGhost";
 import { FramedPhoto } from "./FramedPhoto";
 import { Chevron, Cross, Moon, Sun } from "./icons";
@@ -128,8 +128,7 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
     keepReply();
     onClose();
   };
-  // Why it failed, as she can read it; null while it has not.
-  const [failed, setFailed] = useState<string | null>(null);
+  const { show } = useAction();
   const [busy, setBusy] = useState(false);
   const drag = useDrag<Photo>((photo, slot) => setBeside((b) => b.map((p, i) => (i === slot ? photo : p))), { touch: "upwards" });
 
@@ -145,14 +144,14 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
     const { blob, theme: drawn } = preview.picture;
     const recipe = recipeOf(captureInputOf(detail, people, beside, isWordShown ? word : "", { day, giftCaption }), drawn);
     setBusy(true);
-    setFailed(null);
+    show(null);
     try {
       if (onChange) keepReply();
       await Promise.all([onChange && reply.keepSouvenir(blob, recipe), shareCapture(blob, detail.n)]);
     } catch (e) {
       // An input refused says which one; anything else, to try again.
       const err = toApiError(e);
-      setFailed(err.status === 400 ? err.message : t(onChange ? "composer.makeFailed" : "souvenir.downloadFailed"));
+      show({ ok: false, text: err.status === 400 ? err.message : t(onChange ? "composer.makeFailed" : "souvenir.downloadFailed") });
     } finally {
       setBusy(false);
     }
@@ -288,10 +287,7 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
               )}
             </>
           )}
-
-          {!edited && <Flash flash={reply.flash} />}
           {edited && <MomentEditor key={edited.id} photo={edited} reply={reply} onClose={() => setEditing(null)} />}
-          {failed && <p className="msg error">{failed}</p>}
           {onChange && <p className="help">{t("composer.once")}</p>}
           <button type="button" className="big-btn" disabled={!preview.picture || busy} onClick={make}>
             {busy ? t("wait", { ns: "common" }) : t(onChange ? "composer.make" : "souvenir.download")}

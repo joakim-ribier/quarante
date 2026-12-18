@@ -93,6 +93,26 @@ button {
   outline-offset: 3px;
 }
 
+/* An outcome or an error, on the admin's pages as on hers. */
+.msg {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.msg.error {
+  background: var(--error-bg);
+  color: var(--error-fg);
+}
+.msg.ok {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.msg.info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

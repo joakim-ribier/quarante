@@ -5,6 +5,8 @@
     "wait": "Un instant…",
     "retry": "Réessayer",
     "close": "Fermer",
+    "toasts": "Messages",
+    "closeToast": "Fermer le message",
     "oops": "Oups",
     "errors": {
       "unexpected": "Erreur inattendue.",

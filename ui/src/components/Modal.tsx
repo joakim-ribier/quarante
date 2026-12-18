@@ -2,6 +2,7 @@
 // scrolled: the browser's modal dialog. Escape or a click beside it closes.
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { useToastLayer } from "./Toasts";
 import "./Modal.css";
 
 interface Props {
@@ -16,6 +17,7 @@ export function Modal({ label, onClose, children }: Props) {
   // Whether the press started beside it: a text selected inside and let go
   // beside it clicks the dialog too, and must not close it.
   const pressedBeside = useRef(false);
+  useToastLayer(dialog);
 
   useEffect(() => {
     const d = dialog.current;

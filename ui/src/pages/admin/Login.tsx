@@ -2,7 +2,6 @@ import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Copyright } from "../../components/Copyright";
 import { adminApi } from "../../api/admin";
-import { Flash } from "../../components/Flash";
 import { useAction } from "../../hooks/useAction";
 import { AppTitle } from "../../components/AppTitle";
 import { PageStyle } from "../../components/decor/PageStyle";
@@ -17,7 +16,7 @@ export function Login({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation("admin");
   usePageTitle(t("login.title"));
   const [password, setPassword] = useState("");
-  const { busy, flash, run } = useAction();
+  const { busy, run } = useAction();
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -49,7 +48,6 @@ export function Login({ onDone }: { onDone: () => void }) {
               autoFocus
             />
           </label>
-          <Flash flash={flash} />
           <button className="btn" disabled={busy}>
             {t("login.enter")}
           </button>

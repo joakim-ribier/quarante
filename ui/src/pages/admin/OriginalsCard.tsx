@@ -8,7 +8,6 @@ import { useTranslation } from "react-i18next";
 import { adminApi } from "../../api/admin";
 import type { PhotoUse } from "../../api/types";
 import { CardNote } from "../../components/CardNote";
-import { Flash } from "../../components/Flash";
 import { PhotoFiles } from "../../components/PhotoFiles";
 import { ProgressBar } from "../../components/ProgressBar";
 import { useAction } from "../../hooks/useAction";
@@ -19,7 +18,7 @@ import { findOriginals, type Found, type Proposal } from "./findOriginals";
 export function OriginalsCard() {
   const { t } = useTranslation("admin");
   const { data: photos, setData, error, reload } = useLoad(adminApi.library, []);
-  const { flash, show } = useAction();
+  const { show } = useAction();
   const [found, setFound] = useState<Found | null>(null);
   const [progress, setProgress] = useState<{ label: string; value: number } | null>(null);
 
@@ -66,7 +65,6 @@ export function OriginalsCard() {
           : t("originals.someKept", { count: photos.length - missing.length, total: photos.length })}
       </p>
       {missing.length > 0 && !found && <p className="help">{t("originals.lookHelp")}</p>}
-      <Flash flash={flash} />
 
       {found ? (
         <Proposals found={found} onAttach={(chosen) => void attach(chosen)} onCancel={() => setFound(null)} />

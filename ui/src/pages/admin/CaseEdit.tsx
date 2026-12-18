@@ -6,9 +6,8 @@ import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
 import { adminApi } from "../../api/admin";
 import type { AdminCase, CaseInput } from "../../api/types";
-import { Flash } from "../../components/Flash";
 import { Chevron } from "../../components/icons";
-import { useAction, type Flash as FlashMessage } from "../../hooks/useAction";
+import { useAction } from "../../hooks/useAction";
 import { useLoad } from "../../hooks/useLoad";
 import { isEmptyCase } from "../../lib/status";
 import { CaseNav } from "./CaseNav";
@@ -36,8 +35,6 @@ const inputOf = (c: AdminCase): CaseInput => ({
 /** What the cards below can do to the case. */
 export interface CaseActions {
   busy: boolean;
-  /** The last action's outcome: shown in a window too, over the page's. */
-  flash: FlashMessage | null;
   /** Runs an API call that answers the case, then shows it and done;
    *  whether it went through. What is typed and not saved yet gives way to
    *  the case, unless keepsTyped: the call is not about it. */
@@ -54,7 +51,7 @@ export function CaseEdit() {
   // The others, read again as this one changes: their days, what they hold.
   const { data: cases } = useLoad(adminApi.cases, [c]);
   const [form, setForm] = useState<CaseInput | null>(null);
-  const { busy, flash, run } = useAction();
+  const { busy, run } = useAction();
 
   const keepsForm = useRef(false);
   useEffect(() => {
@@ -66,14 +63,13 @@ export function CaseEdit() {
     return (
       <>
         <Back />
-        <Flash flash={error && { ok: false, text: error.message }} />
+        {error && <p className="msg error">{error.message}</p>}
       </>
     );
   }
 
   const actions: CaseActions = {
     busy,
-    flash,
     read: run,
     apply: async (call, done, keepsTyped = false) => {
       const next = await run(call, done);
@@ -93,7 +89,6 @@ export function CaseEdit() {
         <span className="brand">{t("shared.caseN", { n })}</span>
         <StatusBadge c={c} />
       </header>
-      <Flash flash={flash} />
 
       {c.reply && <ReplyView reply={c.reply} />}
       <GiftForm c={c} form={form} onChange={setForm} isDirty={isDirty} actions={actions} cases={cases ?? []} />

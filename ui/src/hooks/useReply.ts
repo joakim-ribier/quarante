@@ -14,7 +14,7 @@ import { useAction } from "./useAction";
 const MOMENT_SIDE = 1600;
 
 export function useReply(detail: CaseDetail, onChange: (detail: CaseDetail) => void) {
-  const { busy, flash, run } = useAction();
+  const { busy, run } = useAction();
   const [sending, setSending] = useState<UploadProgress | null>(null);
   const n = detail.n;
 
@@ -26,7 +26,6 @@ export function useReply(detail: CaseDetail, onChange: (detail: CaseDetail) => v
 
   return {
     busy,
-    flash,
     /** Her photos being sent; null when none is. */
     sending,
     send: (reply: ReplyInput, done: string) => apply(() => visitorApi.reply(n, reply), done),

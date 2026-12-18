@@ -4,14 +4,13 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { adminApi } from "../../api/admin";
-import { Flash } from "../../components/Flash";
 import { useAction } from "../../hooks/useAction";
 import { useLoad } from "../../hooks/useLoad";
 
 export function VisitorLink() {
   const { t } = useTranslation("admin");
   const { data, setData } = useLoad(adminApi.link, []);
-  const { busy, flash, run } = useAction();
+  const { busy, run } = useAction();
   const [isCopied, setCopied] = useState(false);
   // "Changer le lien" asks once more: the old link stops working.
   const [isRenewing, setRenewing] = useState(false);
@@ -64,7 +63,6 @@ export function VisitorLink() {
           </>
         )}
       </div>
-      <Flash flash={flash} />
     </section>
   );
 }

@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 import { adminApi } from "../../api/admin";
 import { download } from "../../api/http";
 import type { AdminCase, Crop } from "../../api/types";
-import { Flash } from "../../components/Flash";
 import { FramedPhoto } from "../../components/FramedPhoto";
 import { Modal } from "../../components/Modal";
 import { PhotoFiles } from "../../components/PhotoFiles";
@@ -102,7 +101,6 @@ export function PhotoCard({ c, actions }: { c: AdminCase; actions: CaseActions }
       )}
       {isFraming && (
         <Modal label={t("shared.framePhoto")} onClose={() => setFraming(false)}>
-          {!isDrawing && <Flash flash={actions.flash} />}
           {!isDrawing && sending}
           {/* A new photo starts its framing again. */}
           <PhotoFraming
@@ -138,7 +136,6 @@ export function PhotoCard({ c, actions }: { c: AdminCase; actions: CaseActions }
           onPick={(id) => void sendPicked(drawingFile(id), t("drawings.saved"))}
           onClose={() => setDrawing(false)}
         >
-          {actions.flash && !actions.flash.ok && <Flash flash={actions.flash} />}
           {sending}
         </DrawingPicker>
       )}

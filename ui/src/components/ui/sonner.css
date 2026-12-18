@@ -1,0 +1,29 @@
+/* The notebook's colours under names of their own: Sonner's are the same
+   as the page's (--error-bg), and a variable set to itself is void. */
+:root {
+  --toast-ok-bg: var(--ok-bg);
+  --toast-ok-fg: var(--ok-fg);
+  --toast-error-bg: var(--error-bg);
+  --toast-error-fg: var(--error-fg);
+}
+/* Over Sonner's own, written in the page after ours. */
+[data-sonner-toaster][data-sonner-theme][dir] {
+  --normal-bg: var(--card);
+  --normal-text: var(--ink);
+  --normal-border: var(--line);
+  --success-bg: var(--toast-ok-bg);
+  --success-text: var(--toast-ok-fg);
+  --success-border: var(--toast-ok-fg);
+  --error-bg: var(--toast-error-bg);
+  --error-text: var(--toast-error-fg);
+  --error-border: var(--toast-error-fg);
+  /* Its cross in the right corner, by the hand that reads it. */
+  --toast-close-button-start: unset;
+  --toast-close-button-end: 0;
+  --toast-close-button-transform: translate(35%, -35%);
+  font-family: var(--text);
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(var(--shadow), 0.25);
+}

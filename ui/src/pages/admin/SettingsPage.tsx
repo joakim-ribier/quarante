@@ -9,7 +9,6 @@ import { Navigate, NavLink, useParams } from "react-router";
 import { adminApi } from "../../api/admin";
 import type { Background, Settings } from "../../api/types";
 import { CardNote } from "../../components/CardNote";
-import { Flash } from "../../components/Flash";
 import { useAction } from "../../hooks/useAction";
 import { useLoad } from "../../hooks/useLoad";
 import { LANGS } from "../../i18n";
@@ -55,7 +54,7 @@ export function SettingsPage() {
   // page carries those): its own draft, saved with them.
   const { data: mail, setData: setMail } = useLoad(adminApi.mail, []);
   const [mailTo, setMailTo] = useState<string | null>(null);
-  const { busy, flash, run } = useAction();
+  const { busy, run } = useAction();
 
   if (!isSection(section)) return <Navigate to={`/admin/reglages/${SECTIONS[0]}`} replace />;
   const set = (patch: Partial<Settings>) => s && setData({ ...s, ...patch });
@@ -84,7 +83,6 @@ export function SettingsPage() {
           </NavLink>
         ))}
       </nav>
-      <Flash flash={flash} />
       {section === "souvenirs" ? (
         <MemoriesCard />
       ) : section === "originaux" ? (
