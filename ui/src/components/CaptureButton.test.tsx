@@ -62,6 +62,16 @@ describe("composing her souvenir", () => {
     expect(sent.get("souvenir")).toBeInstanceOf(File);
   });
 
+  it("keeps the picture's place while it is drawn", async () => {
+    serve(pages);
+    vi.mocked(drawCase).mockReturnValue(new Promise(() => {}));
+    await openSouvenir();
+
+    expect((await screen.findByRole("status")).textContent).toBe("Un instant…");
+    expect(document.querySelector(".composer-wait")).toBeTruthy();
+    expect((await makeButton()).disabled).toBe(true);
+  });
+
   it("says so when it could not be kept, and lets her try again", async () => {
     serve({ ...pages, "POST /api/cases/1/souvenir": () => refusal(500, "server_error") });
     const user = await openSouvenir();

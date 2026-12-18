@@ -30,6 +30,7 @@ import {
   stripOf,
   toJpeg,
 } from "../lib/capture";
+import { HEIGHT, WIDTH } from "../lib/captureKit";
 import { useDebounced } from "../hooks/useDebounced";
 import { useDrag } from "../hooks/useDrag";
 import { type ReplyActions, useReply } from "../hooks/useReply";
@@ -48,6 +49,10 @@ import { PictureWords } from "./PictureWords";
 import { ProgressBar } from "./ProgressBar";
 import { ReplyWord } from "./ReplyWord";
 import "./CaptureComposer.css";
+
+/** An empty picture of the souvenir's size: its place kept, at the size it
+ *  will have, while it is drawn. */
+const BLANK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}"/>`)}`;
 
 interface Props {
   detail: CaseDetail;
@@ -162,7 +167,16 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
           {preview.picture ? (
             <img src={preview.picture.url} alt={t("composer.alt", { n: detail.n })} draggable={false} />
           ) : (
-            <p className="help">{preview.failed ? t("composer.failed") : t("wait", { ns: "common" })}</p>
+            <>
+              <img className="composer-wait" src={BLANK} alt="" draggable={false} />
+              {preview.failed ? (
+                <p className="help">{t("composer.failed")}</p>
+              ) : (
+                <div className="composer-developing" role="status">
+                  <span className="visually-hidden">{t("wait", { ns: "common" })}</span>
+                </div>
+              )}
+            </>
           )}
           {preview.picture &&
             preview.slots.map((box, i) => (

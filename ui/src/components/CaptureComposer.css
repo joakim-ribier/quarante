@@ -67,9 +67,50 @@
     max-height: calc(100dvh - 80px);
   }
 }
+/* While it is drawn: its place, at its size, waiting in the middle. */
+.composer-picture .composer-wait {
+  background: rgba(var(--shadow), 0.08);
+  box-shadow: none;
+  animation: none;
+}
+/* While it is drawn: a polaroid developing, its photo coming out of the
+   dark, again and again. */
+.composer-developing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84px;
+  padding: 7px 7px 24px;
+  background: var(--card);
+  box-shadow: 0 4px 12px rgba(var(--shadow), 0.3);
+  transform: translate(-50%, -50%) rotate(-4deg);
+}
+.composer-developing::before {
+  content: "";
+  display: block;
+  aspect-ratio: 1;
+  background: var(--ink);
+  animation: developing 2.4s ease-in-out infinite;
+}
+@keyframes developing {
+  60%,
+  100% {
+    background: var(--paper);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .composer-developing::before {
+    animation: none;
+    background: var(--paper);
+  }
+}
 .composer-picture .help {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1.4;
-  padding: 80px 0;
 }
 /* Over the picture's frame: the moon (or the sun) in its top left corner,
    the close button in its top right one. */
