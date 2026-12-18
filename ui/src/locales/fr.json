@@ -78,7 +78,9 @@
       "when": "Date",
       "message": "Message",
       "kind": "Type",
-      "word": "Ton mot"
+      "word": "Ton mot",
+      "caption": "Une légende",
+      "giftCaption": "La légende du cadeau"
     },
     "format": {
       "firstDay": "1er",

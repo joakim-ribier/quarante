@@ -78,7 +78,9 @@
       "when": "Date",
       "message": "Message",
       "kind": "Type",
-      "word": "Your note"
+      "word": "Your note",
+      "caption": "A caption",
+      "giftCaption": "The gift's caption"
     },
     "format": {
       "firstDay": "1",

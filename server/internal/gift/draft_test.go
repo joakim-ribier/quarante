@@ -60,6 +60,20 @@ func TestSetReply_LeavesHerDraftWithoutOne(t *testing.T) {
 	}
 }
 
+// A collage's photo keeps its whole caption on her souvenir, the longest
+// title and when it can have.
+func TestSetReply_TakesTheLongestCollageCaption(t *testing.T) {
+	t.Parallel()
+
+	s, c := openedWithPhotos(t)
+	caption := strings.Repeat("é", maxMemoryTitle) + " · " + strings.Repeat("a", maxMemoryWhen)
+	draft := PageDraft{Beside: []*PageDraftPhoto{{Photo: c.Content.ReplyPhotoIDs[0], Caption: caption}}}
+
+	if _, err := s.SetReply(1, ReplyInput{Draft: &draft}); err != nil {
+		t.Fatalf("SetReply = %v, want it kept", err)
+	}
+}
+
 func TestSetReply_RefusesAWrongDraft(t *testing.T) {
 	t.Parallel()
 

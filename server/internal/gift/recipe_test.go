@@ -1,6 +1,7 @@
 package gift
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/joakim-ribier/quarante/server/internal/apierr"
@@ -77,7 +78,7 @@ func TestMakeSouvenir_KeepsTheCaseAsItWas(t *testing.T) {
 func TestMakeSouvenir_RefusesAWrongRecipe(t *testing.T) {
 	t.Parallel()
 
-	long := "Une légende bien trop longue pour un polaroïd"
+	long := strings.Repeat("a", maxCaption+1)
 	tests := []struct {
 		name   string
 		recipe RecipeIn

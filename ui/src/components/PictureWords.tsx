@@ -11,8 +11,9 @@ import { memoryCaption } from "../lib/look";
 import { FramedPhoto } from "./FramedPhoto";
 import "./PictureWords.css";
 
-/** What a polaroid's band holds on one line, at its size on the picture. */
-const CAPTION_MAX = 30;
+/** As long as a collage's caption can be (server: gift.maxCaption), the
+ *  picture ending it with an ellipsis when it does not fit. */
+const CAPTION_MAX = 53;
 
 interface Props {
   day: string;

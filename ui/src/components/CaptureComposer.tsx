@@ -13,6 +13,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { toApiError } from "../api/http";
 import type { CaseDetail, Draft, FramedPhoto as Photo, People } from "../api/types";
 import {
   type Box,
@@ -122,7 +123,8 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
     keepReply();
     onClose();
   };
-  const [failed, setFailed] = useState(false);
+  // Why it failed, as she can read it; null while it has not.
+  const [failed, setFailed] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const drag = useDrag<Photo>((photo, slot) => setBeside((b) => b.map((p, i) => (i === slot ? photo : p))), { touch: "upwards" });
 
@@ -138,12 +140,14 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
     const { blob, theme: drawn } = preview.picture;
     const recipe = recipeOf(captureInputOf(detail, people, beside, isWordShown ? word : "", { day, giftCaption }), drawn);
     setBusy(true);
-    setFailed(false);
+    setFailed(null);
     try {
       if (onChange) keepReply();
       await Promise.all([onChange && reply.keepSouvenir(blob, recipe), shareCapture(blob, detail.n)]);
-    } catch {
-      setFailed(true);
+    } catch (e) {
+      // An input refused says which one; anything else, to try again.
+      const err = toApiError(e);
+      setFailed(err.status === 400 ? err.message : t(onChange ? "composer.makeFailed" : "souvenir.downloadFailed"));
     } finally {
       setBusy(false);
     }
@@ -273,7 +277,7 @@ export function CaptureComposer({ detail, people, memories, onChange, onClose }:
 
           {!edited && <Flash flash={reply.flash} />}
           {edited && <MomentEditor key={edited.id} photo={edited} reply={reply} onClose={() => setEditing(null)} />}
-          {failed && <p className="msg error">{t(onChange ? "composer.makeFailed" : "souvenir.downloadFailed")}</p>}
+          {failed && <p className="msg error">{failed}</p>}
           {onChange && <p className="help">{t("composer.once")}</p>}
           <button type="button" className="big-btn" disabled={!preview.picture || busy} onClick={make}>
             {busy ? t("wait", { ns: "common" }) : t(onChange ? "composer.make" : "souvenir.download")}

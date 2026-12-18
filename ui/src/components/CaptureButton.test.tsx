@@ -72,6 +72,18 @@ describe("composing her souvenir", () => {
     expect((await makeButton()).disabled).toBe(false);
   });
 
+  it("says which of her words the server refused", async () => {
+    serve({
+      ...pages,
+      "POST /api/cases/1/souvenir": () => Response.json({ error: "field_too_long", params: { field: "caption" } }, { status: 400 }),
+    });
+    const user = await openSouvenir();
+    await screen.findByAltText("L'image souvenir de la case 1");
+    await user.click(await makeButton());
+
+    expect(await screen.findByText("Une légende : trop long.")).toBeTruthy();
+  });
+
   it("swaps a photo of the collage for another", async () => {
     serve(pages);
     const user = await openSouvenir();
