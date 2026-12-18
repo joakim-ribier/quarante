@@ -11,10 +11,10 @@ const (
 	// RecipeSlots is how many photos a souvenir lays by the gift (ui:
 	// lib/capture, BESIDE_SLOTS).
 	RecipeSlots = 3
-	// maxCaption is a polaroid's band (ui: PictureWords): as long as a
-	// collage's caption can be, "title · when", the picture ending it with
-	// an ellipsis when it does not fit.
-	maxCaption = maxMemoryTitle + len(" · ") - 1 + maxMemoryWhen
+	// maxCaption is a caption on her souvenir (ui: lib/look, CAPTION_MAX):
+	// as long as a collage's can be, "title · when" (3 runes between), the
+	// picture ending it with an ellipsis when it does not fit.
+	maxCaption = maxMemoryTitle + 3 + maxMemoryWhen
 )
 
 // The picture's themes (ui: lib/theme).

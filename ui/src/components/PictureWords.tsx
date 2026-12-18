@@ -7,13 +7,9 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { Crop, FramedPhoto as Photo } from "../api/types";
 import { CENTERED } from "../lib/frame";
-import { memoryCaption } from "../lib/look";
+import { CAPTION_MAX, memoryCaption } from "../lib/look";
 import { FramedPhoto } from "./FramedPhoto";
 import "./PictureWords.css";
-
-/** As long as a collage's caption can be (server: gift.maxCaption), the
- *  picture ending it with an ellipsis when it does not fit. */
-const CAPTION_MAX = 53;
 
 interface Props {
   day: string;

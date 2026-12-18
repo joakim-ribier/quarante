@@ -8,14 +8,10 @@ import type { TFunction } from "i18next";
 import type { Memory, MemoryInput } from "../../api/types";
 import { Chevron } from "../../components/icons";
 import { longDate, monthYear } from "../../lib/format";
-import { memoryCaption } from "../../lib/look";
+import { MEMORY_TITLE_MAX, MEMORY_WHEN_MAX, memoryCaption } from "../../lib/look";
 import { FrameEditor } from "../../components/FrameEditor";
 import { useFraming } from "../../hooks/useFraming";
 import { EmojiField } from "./EmojiField";
-
-/** The server's limits (gift/validate.go): one line under the photo. */
-const MEMORY_TITLE_MAX = 30;
-const MEMORY_WHEN_MAX = 20;
 
 /** Where the photo stands among the collage's, from 0. */
 interface Place {

@@ -109,7 +109,8 @@ func validateSettings(s *store.Settings) error {
 	return nil
 }
 
-// The words on a memory's polaroid: one short line under a 170 px photo.
+// The words on a memory's polaroid: one short line under a 170 px photo
+// (ui: lib/look). A souvenir's captions follow them (maxCaption).
 const (
 	maxMemoryTitle = 30
 	maxMemoryWhen  = 20

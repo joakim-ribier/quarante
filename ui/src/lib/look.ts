@@ -38,8 +38,20 @@ export function standIn(n: number): string {
 /** The polaroid photo's proportions (width / height), for the crop too. */
 export const PHOTO_ASPECT = 276 / 262;
 
+/** What a memory's title and when are, each at most (server:
+ *  gift/validate.go): one line under the photo. */
+export const MEMORY_TITLE_MAX = 30;
+export const MEMORY_WHEN_MAX = 20;
+
+/** Between a memory's title and its when, on its polaroid. */
+const CAPTION_JOIN = " · ";
+
+/** A caption on her souvenir, at most: a memory's whole, its title and
+ *  when (server: gift.maxCaption). */
+export const CAPTION_MAX = MEMORY_TITLE_MAX + CAPTION_JOIN.length + MEMORY_WHEN_MAX;
+
 /** The words on a memory's polaroid: "Cassis · été 2019", or one of them,
  *  or nothing. */
 export function memoryCaption(p: { title: string; when: string }): string {
-  return [p.title, p.when].filter(Boolean).join(" · ");
+  return [p.title, p.when].filter(Boolean).join(CAPTION_JOIN);
 }
